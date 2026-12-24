@@ -10,7 +10,7 @@ Kestrel Outfitters, an invented outdoor shop, needs each support message turned 
 | --- | --- | --- |
 | 00 | [Prompt, RAG or fine-tune?](concepts/00-prompt-rag-or-fine-tune.md) | ready |
 | 01 | [Baseline first](concepts/01-baseline-first.md) | ready |
-| 02 | Training data | in progress |
+| 02 | [Training data](concepts/02-training-data.md) | ready |
 | 03 | How training works | planned |
 | 04 | LoRA and QLoRA | planned |
 | 05 | Did it work? | planned |
@@ -18,3 +18,14 @@ Kestrel Outfitters, an invented outdoor shop, needs each support message turned 
 | 07 | Learning from a bigger model | planned |
 | 08 | Compress, serve, roll back | planned |
 | 09 | Capstone: was it worth it? | planned |
+
+## Setup
+
+You need [uv](https://docs.astral.sh/uv/). Everything except running a model works on any computer:
+
+```bash
+uv sync
+uv run tuney score runs/*.jsonl      # recompute chapter 01's scores from the saved replies
+```
+
+To run the models yourself you need an Apple Silicon Mac (`uv sync --extra mlx`), and [Ollama](https://ollama.com) with `ollama pull llama3.2:3b`.
