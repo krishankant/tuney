@@ -1,0 +1,32 @@
+# Labelling rules
+
+Every message gets three labels. When a message is unclear, follow the rules here, not your instinct, so two people label it the same way.
+
+## `intent`: what the customer wants us to do
+
+| Label | Use it when the customer | Examples |
+| --- | --- | --- |
+| `order_status` | wants to know where an order is or when it comes, including one marked delivered that isn't there | "Where is 1001?" · "The courier says it was delivered but it isn't here." |
+| `return_request` | wants to send something back, swap it, or get a refund, when nothing is wrong with the item | "It's too small, can I return it?" · "Can I swap these for a size 10?" |
+| `damaged_item` | reports something broken, faulty or worn out too soon | "The zip broke." · "It arrived cracked, I want a refund." |
+| `wrong_item` | received something other than what they ordered | "I ordered blue and got red." · "This is someone else's parcel." |
+| `product_question` | asks about a product, its care or its use | "Is it waterproof?" · "How do I clean the boots from 1488?" |
+| `cancel_order` | wants an order, or part of one, stopped before it is sent | "Cancel 1083." · "Take the stove off my order before it ships." |
+
+**If two fit, label the cause.** Broken and wants a refund: `damaged_item`. Wrong item and wants to swap: `wrong_item`. Late, so wants to cancel: `cancel_order`, because that is what we must do now.
+
+## `order_id`: the order number
+
+- The digits as text (`"1042"`), or `null` when the message has none.
+- Prices, sizes, weights, quantities, dates and model names are never order numbers: "my £80 back" → `null`; "the 60 litre pack" → `null`.
+
+## `urgency`: `high` or `normal`
+
+`high` when at least one of these is true:
+- **The customer needs something by a time in the next few days:** "we leave on Saturday" · "cancel it before noon".
+- **Someone could get hurt:** "it's leaking gas" · "the buckle came loose while climbing".
+
+Everything else is `normal`:
+- **Time already waited isn't urgent:** "it's been nine days" · "I ordered on Monday".
+- **Tone isn't urgent:** "This is ridiculous!!!" · "Please help ASAP" with no date or danger.
+- **A far-off date isn't urgent:** "our trip is in three months" · "I need it for next summer".

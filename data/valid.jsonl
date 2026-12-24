@@ -1,0 +1,12 @@
+{"id": "v-01", "message": "Is 1322 out for delivery?", "intent": "order_status", "order_id": "1322", "urgency": "normal"}
+{"id": "v-02", "message": "We go camping on Wednesday and still no tent, where is it?", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "v-03", "message": "How do I post back the trousers from 2708?", "intent": "return_request", "order_id": "2708", "urgency": "normal"}
+{"id": "v-04", "message": "These socks are itchy, I'd like a refund.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "v-05", "message": "The torch from 3819 flickers and then dies.", "intent": "damaged_item", "order_id": "3819", "urgency": "normal"}
+{"id": "v-06", "message": "My stove flared up and nearly burned me!", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "v-07", "message": "1604 came with a green tarp, I chose grey.", "intent": "wrong_item", "order_id": "1604", "urgency": "normal"}
+{"id": "v-08", "message": "I was sent one pole when I ordered a pair of trail shoes.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "v-09", "message": "Is the 40 litre pack OK as hand luggage?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "v-10", "message": "What fuel does the big stove use?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "v-11", "message": "I won't be needing 2556, please call it off.", "intent": "cancel_order", "order_id": "2556", "urgency": "normal"}
+{"id": "v-12", "message": "Please halt my order, it leaves the depot in an hour.", "intent": "cancel_order", "order_id": null, "urgency": "high"}

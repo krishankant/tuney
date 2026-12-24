@@ -1,0 +1,48 @@
+{"id": "dev-001", "message": "It's been nine days. What's happening with 5012?", "intent": "order_status", "order_id": "5012", "urgency": "normal"}
+{"id": "dev-002", "message": "Our expedition starts Monday and 5127 is nowhere to be seen.", "intent": "order_status", "order_id": "5127", "urgency": "high"}
+{"id": "dev-003", "message": "Did my package get lost? The website just says processing.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "dev-004", "message": "Morning! ETA on purchase number 5233?", "intent": "order_status", "order_id": "5233", "urgency": "normal"}
+{"id": "dev-005", "message": "My daughter's camp begins tomorrow and her rucksack hasn't turned up.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "dev-006", "message": "5348 has been sitting in the Leeds depot since the 14th.", "intent": "order_status", "order_id": "5348", "urgency": "normal"}
+{"id": "dev-007", "message": "I bought 3 lanterns on the 2nd and nobody has told me when they'll come.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "dev-008", "message": "Who is the courier for 5461 and what day will they come?", "intent": "order_status", "order_id": "5461", "urgency": "normal"}
+{"id": "dev-009", "message": "The trousers I got under 5019 are too long, what are my options for getting a refund?", "intent": "return_request", "order_id": "5019", "urgency": "normal"}
+{"id": "dev-010", "message": "My wife already has this lamp so I need to give it back to you.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "dev-011", "message": "Could the 45 litre bag from 5134 be exchanged for the 60 litre?", "intent": "return_request", "order_id": "5134", "urgency": "normal"}
+{"id": "dev-012", "message": "If I don't post 5240 back by tonight I lose the refund, where's my label?", "intent": "return_request", "order_id": "5240", "urgency": "high"}
+{"id": "dev-013", "message": "Unused crampons, still boxed. Will you take them back?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "dev-014", "message": "5355: money for the returned mat still not in my account.", "intent": "return_request", "order_id": "5355", "urgency": "normal"}
+{"id": "dev-015", "message": "It works fine, I just don't like it. Can I have my £80 back?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "dev-016", "message": "The size 7s on 5468 are a bit tight, would like 8s instead.", "intent": "return_request", "order_id": "5468", "urgency": "normal"}
+{"id": "dev-017", "message": "Opened 5026 and the cooking pot has a big dent in the side.", "intent": "damaged_item", "order_id": "5026", "urgency": "normal"}
+{"id": "dev-018", "message": "After one wash the coating on my waterproof is flaking away.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-019", "message": "The rope from 5141 has a cut halfway along it. I nearly trusted my life to it.", "intent": "damaged_item", "order_id": "5141", "urgency": "high"}
+{"id": "dev-020", "message": "One of the 6 pegs in 5247 arrived bent.", "intent": "damaged_item", "order_id": "5247", "urgency": "normal"}
+{"id": "dev-021", "message": "My camping heater is giving off fumes and I feel dizzy.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "dev-022", "message": "The compass needle in order 5362 is stuck.", "intent": "damaged_item", "order_id": "5362", "urgency": "normal"}
+{"id": "dev-023", "message": "My airbed goes flat overnight, every night.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-024", "message": "Tent from 5475 has a split seam and we're off on Thursday, help!", "intent": "damaged_item", "order_id": "5475", "urgency": "high"}
+{"id": "dev-025", "message": "I opened 5033 to find a frying pan. I bought a kettle.", "intent": "wrong_item", "order_id": "5033", "urgency": "normal"}
+{"id": "dev-026", "message": "The picture showed a black rucksack but an orange one came.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-027", "message": "5148 was meant to be 4 mugs, I have 4 bowls.", "intent": "wrong_item", "order_id": "5148", "urgency": "normal"}
+{"id": "dev-028", "message": "You've packed ski gloves rather than climbing gloves in 5254 and I need them for tomorrow.", "intent": "wrong_item", "order_id": "5254", "urgency": "high"}
+{"id": "dev-029", "message": "There's a stranger's name on the invoice and their boots in my box.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-030", "message": "I asked for a 50m rope on 5369 and this one is 30m.", "intent": "wrong_item", "order_id": "5369", "urgency": "normal"}
+{"id": "dev-031", "message": "I've been given a child's life jacket in place of an adult one, and we sail on Sunday.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "dev-032", "message": "Medium ordered, extra large received. It's 5482.", "intent": "wrong_item", "order_id": "5482", "urgency": "normal"}
+{"id": "dev-033", "message": "Would the 3-season bag be OK at minus 5?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-034", "message": "Is there a lighter version of the 2 kg tent?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-035", "message": "What's the right way to clean the boots I bought in 5155?", "intent": "product_question", "order_id": "5155", "urgency": "normal"}
+{"id": "dev-036", "message": "Quick one, I'm packing tonight: can your gas canisters go on a plane?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "dev-037", "message": "Does the Trail 30 have a pocket for a laptop?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-038", "message": "How many hours does the lantern last on one charge?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-039", "message": "Are the crampons from 5376 compatible with soft boots?", "intent": "product_question", "order_id": "5376", "urgency": "normal"}
+{"id": "dev-040", "message": "Do you make this coat in a tall fit?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-041", "message": "I'd rather not go ahead with 5040 after all.", "intent": "cancel_order", "order_id": "5040", "urgency": "normal"}
+{"id": "dev-042", "message": "Can you scrap the order I made an hour ago?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "dev-043", "message": "5162 mustn't go out! The van collects at noon and I've moved house.", "intent": "cancel_order", "order_id": "5162", "urgency": "high"}
+{"id": "dev-044", "message": "Kindly void 5268, I pressed buy by mistake.", "intent": "cancel_order", "order_id": "5268", "urgency": "normal"}
+{"id": "dev-045", "message": "We've decided on a hotel, so no need to send the 4-person tent.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "dev-046", "message": "Please take 5383 off my account before it's dispatched.", "intent": "cancel_order", "order_id": "5383", "urgency": "normal"}
+{"id": "dev-047", "message": "Is it too late to pull my order? It says it ships within the hour.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "dev-048", "message": "Withdraw order 5496 please, I got one as a gift.", "intent": "cancel_order", "order_id": "5496", "urgency": "normal"}
