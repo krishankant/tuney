@@ -11,7 +11,7 @@ Kestrel Outfitters, an invented outdoor shop, needs each support message turned 
 | 00 | [Prompt, RAG or fine-tune?](concepts/00-prompt-rag-or-fine-tune.md) | ready |
 | 01 | [Baseline first](concepts/01-baseline-first.md) | ready |
 | 02 | [Training data](concepts/02-training-data.md) | ready |
-| 03 | How training works | planned |
+| 03 | [How training works](concepts/03-how-training-works.md) | ready |
 | 04 | LoRA and QLoRA | planned |
 | 05 | Did it work? | planned |
 | 06 | What did it break? | planned |

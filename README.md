@@ -19,4 +19,4 @@ uv run tuney data check    # the labelled messages: balance, and leaks between s
 | `uv run tuney data check` | balance, and leaks between sets | 02 |
 | `uv run tuney data review final` | check the proposed labels, one message at a time; `--id` to look at one again | 02 |
 
-The first trial of the idea is kept in [`trial/`](trial/README.md). Status: chapters 00–02 ready.
+The first trial of the idea is kept in [`trial/`](trial/README.md) (it gives away what chapter 05 finds). Status: chapters 00–03 ready.
