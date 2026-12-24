@@ -1,0 +1,6 @@
+/var/
+/_site/
+.venv/
+__pycache__/
+.superpowers/
+.DS_Store

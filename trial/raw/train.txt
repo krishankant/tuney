@@ -1,0 +1,102 @@
+order_status|1001|n|Where is order 1001? It said shipped last week.
+order_status|1018|n|Any update on #1018 please
+order_status|-|n|My tent hasn't arrived yet and I can't find the tracking link.
+order_status|2230|h|Order 2230 has to be here by Friday, we fly out Saturday. Where is it?
+order_status|1177|n|tracking for 1177 hasnt moved in 4 days
+order_status|-|h|I leave for the Alps tomorrow and my boots still aren't here!
+order_status|3405|n|Hello, could you tell me when 3405 will be delivered? Thanks.
+order_status|1290|n|The courier says 1290 was delivered but there's nothing at my door.
+order_status|-|n|How long until my parcel gets here? I ordered on Monday.
+order_status|4412|h|Need order 4412 before Thursday's hike, is it on its way?
+order_status|2087|n|Has 2087 left the warehouse?
+order_status|-|n|I got a confirmation email but no shipping email. Is something wrong?
+order_status|1550|n|Just checking on 1550, no rush.
+order_status|3921|h|The scout trip is in two days and order 3921 is stuck in transit.
+order_status|2764|n|Can you see where parcel 2764 is right now?
+order_status|-|n|Still waiting on two sleeping mats, what's the delivery date?
+order_status|1839|n|Order no. 1839: half of it came, when does the rest arrive?
+return_request|1102|n|I'd like to send back the jacket from order 1102, it's too small.
+return_request|-|n|How do I return a backpack I bought last week?
+return_request|2045|n|Return for 2045 please, changed my mind.
+return_request|3310|n|The boots in 3310 pinch my toes. Can I get my money back?
+return_request|-|n|I want a refund on the stove, I haven't opened it.
+return_request|1788|h|My return window for 1788 ends tomorrow, please send the label now.
+return_request|2519|n|please email me a return label for order 2519
+return_request|-|n|The colour isn't what I expected so I'd like to return the fleece.
+return_request|4006|n|Got the tent from 4006 but it's bigger than I need. Returning it.
+return_request|1365|n|Can I swap the size 9 boots in 1365 for a size 10?
+return_request|-|h|Today is the last day I can return this sleeping bag, what do I do?
+return_request|2891|n|I sent 2891 back ten days ago and still have no refund.
+return_request|3672|n|Would like to exchange the gloves on order 3672 for a medium.
+return_request|-|n|Do I have to pay postage if I send the poles back?
+return_request|1924|n|Two hats came in 1924, I only want to keep one. Refund for the other?
+return_request|4150|h|I need the refund for 4150 before Friday to pay for the replacement.
+return_request|2333|n|Not happy with the fit of the harness, order 2333, sending it back.
+damaged_item|1209|n|The tent pole in order 1209 was snapped when I opened the box.
+damaged_item|-|n|My new flask leaks from the lid.
+damaged_item|2148|h|Stove from 2148 is leaking gas, it smells terrible in here!
+damaged_item|3056|n|3056 turned up with a ripped seam on the sleeve.
+damaged_item|-|n|The zip on my sleeping bag broke the first time I used it.
+damaged_item|1671|h|Order 1671 arrived with a cracked helmet and we climb this weekend.
+damaged_item|2905|n|Lantern in 2905 doesn't turn on, tried new batteries.
+damaged_item|-|h|The harness buckle came loose while I was climbing, this is dangerous.
+damaged_item|4238|n|box for 4238 was crushed and the pan is dented
+damaged_item|1433|n|There's a hole in the groundsheet you sent, order 1433.
+damaged_item|-|n|One boot has the sole peeling off after a day.
+damaged_item|3587|n|Water filter from order 3587 is broken, the handle snapped.
+damaged_item|2612|h|Headlamp in 2612 is dead and I start a night hike tomorrow.
+damaged_item|-|n|The mattress won't hold air, there must be a puncture.
+damaged_item|1956|n|Straps on the 1956 rucksack were frayed out of the box.
+damaged_item|3144|n|Order 3144, the mug is chipped.
+damaged_item|4077|h|The carabiner in 4077 has a crack in it. Someone could get hurt.
+wrong_item|1140|n|I ordered a blue jacket and got a red one, order 1140.
+wrong_item|-|n|You sent me someone else's parcel.
+wrong_item|2276|n|2276 should have had a 2-person tent, this is a 1-person.
+wrong_item|3498|n|Got size 8 boots instead of size 11 in order 3498.
+wrong_item|-|n|This isn't what I ordered. I asked for a stove, not a lantern.
+wrong_item|1862|h|Order 1862 came with the wrong rope and our climb is on Saturday.
+wrong_item|2720|n|wrong colour hat in 2720
+wrong_item|-|h|You sent a summer sleeping bag, I ordered winter, and I leave tonight.
+wrong_item|4321|n|There was a kids' fleece in 4321, I bought an adult one.
+wrong_item|1597|n|My order 1597 had gas canisters for a different stove than the one listed.
+wrong_item|-|n|The box had left gloves only, two lefts.
+wrong_item|3233|n|The label says 3233 but what's inside is not my order.
+wrong_item|2401|h|2401 has the wrong tent poles, we set off in the morning.
+wrong_item|-|n|I paid for the 60 litre pack and received the 40 litre one.
+wrong_item|1715|n|Order 1715: received walking poles, I ordered tent pegs.
+wrong_item|3860|n|Someone packed the wrong model of headlamp in 3860.
+wrong_item|2968|n|Hi, 2968 contains a women's jacket. I ordered the men's.
+product_question|-|n|Is the Ridge tent waterproof?
+product_question|-|n|What temperature is the down sleeping bag good for?
+product_question|-|n|Do your boots run small? I'm usually a 42.
+product_question|-|h|Does the stove work at 3000 metres? I need to buy one today for a trip.
+product_question|-|n|How heavy is the 65 litre backpack?
+product_question|-|n|Can I machine wash the fleece?
+product_question|-|n|will the 230g gas canister fit the small stove
+product_question|1488|n|Can the jacket from order 1488 be tumble dried?
+product_question|-|n|Which of your tents fits four adults?
+product_question|-|n|Is the harness suitable for children under 10?
+product_question|-|h|Leaving tomorrow: which sleeping mat is warmest for snow?
+product_question|-|n|Do you sell spare poles for the 2-person tent?
+product_question|2653|n|How do I re-proof the tent I got in 2653?
+product_question|-|n|What's the difference between the two headlamps?
+product_question|-|n|Does the water filter remove viruses?
+product_question|-|n|Are the gloves touchscreen friendly?
+product_question|-|n|How long is the warranty on rucksacks?
+cancel_order|1083|n|Please cancel order 1083.
+cancel_order|-|n|I ordered twice by accident, can you cancel one?
+cancel_order|2194|n|cancel 2194 pls, found it cheaper
+cancel_order|3371|h|Stop order 3371 right now, it's shipping today to my old address!
+cancel_order|-|n|I don't want the tent any more, can you stop it before it ships?
+cancel_order|1746|n|Our trip is off, so please cancel 1746.
+cancel_order|2830|n|Can I still cancel 2830? It hasn't shipped.
+cancel_order|-|h|Cancel my order immediately please, it goes out this afternoon.
+cancel_order|4189|n|I'd like to call off order 4189 and get my money back.
+cancel_order|1524|n|Remove the stove from order 1524 before you send it, I don't need it.
+cancel_order|-|n|Changed my mind about yesterday's order. Please don't send it.
+cancel_order|3702|n|Order 3702 was a mistake, cancel it.
+cancel_order|2467|h|Need 2467 cancelled before 5pm today or my card gets charged.
+cancel_order|-|n|My son placed an order without asking, how do I cancel?
+cancel_order|1911|n|Hi, no longer need 1911. Kindly cancel.
+cancel_order|3029|n|If 3029 hasn't been packed yet, cancel it please.
+cancel_order|4265|n|Cancel the pre-order 4265.

@@ -1,0 +1,12 @@
+order_status|1322|n|Is 1322 out for delivery?
+order_status|-|h|We go camping on Wednesday and still no tent, where is it?
+return_request|2708|n|How do I post back the trousers from 2708?
+return_request|-|n|These socks are itchy, I'd like a refund.
+damaged_item|3819|n|The torch from 3819 flickers and then dies.
+damaged_item|-|h|My stove flared up and nearly burned me!
+wrong_item|1604|n|1604 came with a green tarp, I chose grey.
+wrong_item|-|n|I was sent one pole when I ordered a pair of trail shoes.
+product_question|-|n|Is the 40 litre pack OK as hand luggage?
+product_question|-|n|What fuel does the big stove use?
+cancel_order|2556|n|I won't be needing 2556, please call it off.
+cancel_order|-|h|Please halt my order, it leaves the depot in an hour.

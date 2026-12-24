@@ -1,0 +1,48 @@
+order_status|5012|n|It's been nine days. What's happening with 5012?
+order_status|5127|h|Our expedition starts Monday and 5127 is nowhere to be seen.
+order_status|-|n|Did my package get lost? The website just says processing.
+order_status|5233|n|Morning! ETA on purchase number 5233?
+order_status|-|h|My daughter's camp begins tomorrow and her rucksack hasn't turned up.
+order_status|5348|n|5348 has been sitting in the Leeds depot since the 14th.
+order_status|-|n|I bought 3 lanterns on the 2nd and nobody has told me when they'll come.
+order_status|5461|n|Who is the courier for 5461 and what day will they come?
+return_request|5019|n|The trousers I got under 5019 are too long, what are my options for getting a refund?
+return_request|-|n|My wife already has this lamp so I need to give it back to you.
+return_request|5134|n|Could the 45 litre bag from 5134 be exchanged for the 60 litre?
+return_request|5240|h|If I don't post 5240 back by tonight I lose the refund, where's my label?
+return_request|-|n|Unused crampons, still boxed. Will you take them back?
+return_request|5355|n|5355: money for the returned mat still not in my account.
+return_request|-|n|It works fine, I just don't like it. Can I have my £80 back?
+return_request|5468|n|The size 7s on 5468 are a bit tight, would like 8s instead.
+damaged_item|5026|n|Opened 5026 and the cooking pot has a big dent in the side.
+damaged_item|-|n|After one wash the coating on my waterproof is flaking away.
+damaged_item|5141|h|The rope from 5141 has a cut halfway along it. I nearly trusted my life to it.
+damaged_item|5247|n|One of the 6 pegs in 5247 arrived bent.
+damaged_item|-|h|My camping heater is giving off fumes and I feel dizzy.
+damaged_item|5362|n|The compass needle in order 5362 is stuck.
+damaged_item|-|n|My airbed goes flat overnight, every night.
+damaged_item|5475|h|Tent from 5475 has a split seam and we're off on Thursday, help!
+wrong_item|5033|n|I opened 5033 to find a frying pan. I bought a kettle.
+wrong_item|-|n|The picture showed a black rucksack but an orange one came.
+wrong_item|5148|n|5148 was meant to be 4 mugs, I have 4 bowls.
+wrong_item|5254|h|You've packed ski gloves rather than climbing gloves in 5254 and I need them for tomorrow.
+wrong_item|-|n|There's a stranger's name on the invoice and their boots in my box.
+wrong_item|5369|n|I asked for a 50m rope on 5369 and this one is 30m.
+wrong_item|-|h|I've been given a child's life jacket in place of an adult one, and we sail on Sunday.
+wrong_item|5482|n|Medium ordered, extra large received. It's 5482.
+product_question|-|n|Would the 3-season bag be OK at minus 5?
+product_question|-|n|Is there a lighter version of the 2 kg tent?
+product_question|5155|n|What's the right way to clean the boots I bought in 5155?
+product_question|-|h|Quick one, I'm packing tonight: can your gas canisters go on a plane?
+product_question|-|n|Does the Trail 30 have a pocket for a laptop?
+product_question|-|n|How many hours does the lantern last on one charge?
+product_question|5376|n|Are the crampons from 5376 compatible with soft boots?
+product_question|-|n|Do you make this coat in a tall fit?
+cancel_order|5040|n|I'd rather not go ahead with 5040 after all.
+cancel_order|-|n|Can you scrap the order I made an hour ago?
+cancel_order|5162|h|5162 mustn't go out! The van collects at noon and I've moved house.
+cancel_order|5268|n|Kindly void 5268, I pressed buy by mistake.
+cancel_order|-|n|We've decided on a hotel, so no need to send the 4-person tent.
+cancel_order|5383|n|Please take 5383 off my account before it's dispatched.
+cancel_order|-|h|Is it too late to pull my order? It says it ships within the hour.
+cancel_order|5496|n|Withdraw order 5496 please, I got one as a gift.

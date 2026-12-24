@@ -1,0 +1,833 @@
+[
+ {
+  "msg": "It's been nine days. What's happening with 5012?",
+  "gold": {
+   "intent": "order_status",
+   "order_id": "5012",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5012\",\n  \"urgency\": \"high\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"What is the product?\",\n  \"return_request\": \"return\",\n  \"cancelled\": false\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5012",
+   "urgency": "high",
+   "damage": "damaged_item",
+   "product_question": "What is the product?",
+   "return_request": "return",
+   "cancelled": false
+  }
+ },
+ {
+  "msg": "Our expedition starts Monday and 5127 is nowhere to be seen.",
+  "gold": {
+   "intent": "order_status",
+   "order_id": "5127",
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"order_status\",\n  \"order_id\": \"5127\",\n  \"urgency\": \"high\",\n  \"damage\": \"none\",\n  \"product_question\": \"Where is the order number?\",\n  \"cancel_order\": \"none\",\n  \"wrong_item\": \"none\",\n  \"return_request\": \"none\",\n  \"return\": \"none\",\n  \"urgent\": \"high\"\n}\n```",
+  "got": {
+   "intent": "order_status",
+   "order_id": "5127",
+   "urgency": "high",
+   "damage": "none",
+   "product_question": "Where is the order number?",
+   "cancel_order": "none",
+   "wrong_item": "none",
+   "return_request": "none",
+   "return": "none",
+   "urgent": "high"
+  }
+ },
+ {
+  "msg": "Did my package get lost? The website just says processing.",
+  "gold": {
+   "intent": "order_status",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"normal\",\n  \"damaged_item\": false,\n  \"wrong_item\": false,\n  \"product_question\": false,\n  \"cancel_order\": false,\n  \"return_request\": true,\n  \"product_question\": false,\n  \"cancel_order\": false\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "123456",
+   "urgency": "normal",
+   "damaged_item": false,
+   "wrong_item": false,
+   "product_question": false,
+   "cancel_order": false,
+   "return_request": true
+  }
+ },
+ {
+  "msg": "Morning! ETA on purchase number 5233?",
+  "gold": {
+   "intent": "order_status",
+   "order_id": "5233",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5233\",\n  \"urgency\": \"normal\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"return\",\n  \"cancelled\": false,\n  \"wrong_item\": \"none\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5233",
+   "urgency": "normal",
+   "damage": "none",
+   "product_question": "What is the product name?",
+   "return_request": "return",
+   "cancelled": false,
+   "wrong_item": "none"
+  }
+ },
+ {
+  "msg": "My daughter's camp begins tomorrow and her rucksack hasn't turned up.",
+  "gold": {
+   "intent": "order_status",
+   "order_id": null,
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\",\n  \"damaged_item\": \"wrong_item\",\n  \"product_question\": \"What is the correct rucksack for her camp?\",\n  \"cancelled_order\": false,\n  \"return_request\": true,\n  \"wrong_item\": true\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "123456",
+   "urgency": "high",
+   "damaged_item": "wrong_item",
+   "product_question": "What is the correct rucksack for her camp?",
+   "cancelled_order": false,
+   "return_request": true,
+   "wrong_item": true
+  }
+ },
+ {
+  "msg": "5348 has been sitting in the Leeds depot since the 14th.",
+  "gold": {
+   "intent": "order_status",
+   "order_id": "5348",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"order_status\",\n  \"order_id\": \"5348\",\n  \"urgency\": \"normal\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"wrong_item\",\n  \"cancel_order\": \"cancel_order\",\n  \"return_request\": \"return_request\",\n  \"product_question\": \"wrong_item\",\n  \"order_id\": \"5348\",\n  \"urgency\": \"normal\"\n}\n```",
+  "got": {
+   "intent": "order_status",
+   "order_id": "5348",
+   "urgency": "normal",
+   "damage": "damaged_item",
+   "product_question": "wrong_item",
+   "cancel_order": "cancel_order",
+   "return_request": "return_request"
+  }
+ },
+ {
+  "msg": "I bought 3 lanterns on the 2nd and nobody has told me when they'll come.",
+  "gold": {
+   "intent": "order_status",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"3234567890\",\n  \"urgency\": \"normal\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the correct order number?\",\n  \"return_request\": \"return\",\n  \"cancelled\": false\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "3234567890",
+   "urgency": "normal",
+   "damage": "none",
+   "product_question": "What is the correct order number?",
+   "return_request": "return",
+   "cancelled": false
+  }
+ },
+ {
+  "msg": "Who is the courier for 5461 and what day will they come?",
+  "gold": {
+   "intent": "order_status",
+   "order_id": "5461",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5461\",\n  \"urgency\": \"high\",\n  \"damaged_item\": null,\n  \"wrong_item\": null,\n  \"product_question\": null,\n  \"cancel_order\": null,\n  \"return_request\": \"return\",\n  \"product_question\": null\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5461",
+   "urgency": "high",
+   "damaged_item": null,
+   "wrong_item": null,
+   "product_question": null,
+   "cancel_order": null,
+   "return_request": "return"
+  }
+ },
+ {
+  "msg": "The trousers I got under 5019 are too long, what are my options for getting a refund?",
+  "gold": {
+   "intent": "return_request",
+   "order_id": "5019",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5019\",\n  \"urgency\": \"high\",\n  \"damage\": \"damaged_item\",\n  \"return_request\": \"refund\",\n  \"product_question\": \"what are my options for getting a refund\",\n  \"product_question\": \"what are my options for getting a refund\",\n  \"product_question\": \"what are my options for getting a refund\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5019",
+   "urgency": "high",
+   "damage": "damaged_item",
+   "return_request": "refund",
+   "product_question": "what are my options for getting a refund"
+  }
+ },
+ {
+  "msg": "My wife already has this lamp so I need to give it back to you.",
+  "gold": {
+   "intent": "return_request",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"normal\",\n  \"damaged_item\": \"broken\",\n  \"product_question\": \"What is the correct lamp size?\",\n  \"cancelled_order\": false,\n  \"wrong_item\": false\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "123456",
+   "urgency": "normal",
+   "damaged_item": "broken",
+   "product_question": "What is the correct lamp size?",
+   "cancelled_order": false,
+   "wrong_item": false
+  }
+ },
+ {
+  "msg": "Could the 45 litre bag from 5134 be exchanged for the 60 litre?",
+  "gold": {
+   "intent": "return_request",
+   "order_id": "5134",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5134\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"Could the 45 litre bag from 5134 be exchanged for the 60 litre?\",\n  \"return_request\": \"exchange\",\n  \"product_question\": \"Could the 45 litre bag from 5134 be exchanged for the 60 litre?\",\n  \"damage\": \"broken\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5134",
+   "urgency": "high",
+   "damage": "broken",
+   "product_question": "Could the 45 litre bag from 5134 be exchanged for the 60 litre?",
+   "return_request": "exchange"
+  }
+ },
+ {
+  "msg": "If I don't post 5240 back by tonight I lose the refund, where's my label?",
+  "gold": {
+   "intent": "return_request",
+   "order_id": "5240",
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5240\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"Where is my label?\",\n  \"return_request\": \"refund\",\n  \"product_question\": \"Where is my label?\",\n  \"damage\": \"broken\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5240",
+   "urgency": "high",
+   "damage": "broken",
+   "product_question": "Where is my label?",
+   "return_request": "refund"
+  }
+ },
+ {
+  "msg": "Unused crampons, still boxed. Will you take them back?",
+  "gold": {
+   "intent": "return_request",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"normal\",\n  \"damaged_item\": \"broken\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"cancel_order\": false,\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle unused crampons?\",\n  \"product_question\": \"What is the correct way to handle",
+  "got": null
+ },
+ {
+  "msg": "5355: money for the returned mat still not in my account.",
+  "gold": {
+   "intent": "return_request",
+   "order_id": "5355",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5355\",\n  \"urgency\": \"normal\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"what is the product?\",\n  \"return_request\": \"return\",\n  \"wrong_item\": \"wrong_item\",\n  \"cancelled_order\": false,\n  \"product_question\": \"what is the product?\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5355",
+   "urgency": "normal",
+   "damage": "damaged_item",
+   "product_question": "what is the product?",
+   "return_request": "return",
+   "wrong_item": "wrong_item",
+   "cancelled_order": false
+  }
+ },
+ {
+  "msg": "It works fine, I just don't like it. Can I have my \u00a380 back?",
+  "gold": {
+   "intent": "return_request",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"80\",\n  \"urgency\": \"normal\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"question about a product\",\n  \"return_request\": \"yes\",\n  \"cancelled\": false\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "80",
+   "urgency": "normal",
+   "damage": "damaged_item",
+   "product_question": "question about a product",
+   "return_request": "yes",
+   "cancelled": false
+  }
+ },
+ {
+  "msg": "The size 7s on 5468 are a bit tight, would like 8s instead.",
+  "gold": {
+   "intent": "return_request",
+   "order_id": "5468",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"5468\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What size should I get?\",\n  \"return_request\": \"return\",\n  \"cancel_order\": \"cancel\",\n  \"product_question\": \"What size should I get?\",\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"5468\",\n  \"urgency\": \"high\"\n}\n```",
+  "got": {
+   "intent": "wrong_item",
+   "order_id": "5468",
+   "urgency": "high",
+   "damage": "broken",
+   "product_question": "What size should I get?",
+   "return_request": "return",
+   "cancel_order": "cancel"
+  }
+ },
+ {
+  "msg": "Opened 5026 and the cooking pot has a big dent in the side.",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": "5026",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"damaged_item\",\n  \"order_id\": \"5026\",\n  \"urgency\": \"high\",\n  \"damage\": \"dent in the side\",\n  \"product_question\": \"What is the damage to the cooking pot?\",\n  \"cancel_order\": false,\n  \"return_request\": false,\n  \"wrong_item\": false,\n  \"product_question\": \"What is the damage to the cooking pot?\",\n  \"order_status\": \"damaged_item\"\n}\n```",
+  "got": {
+   "intent": "damaged_item",
+   "order_id": "5026",
+   "urgency": "high",
+   "damage": "dent in the side",
+   "product_question": "What is the damage to the cooking pot?",
+   "cancel_order": false,
+   "return_request": false,
+   "wrong_item": false,
+   "order_status": "damaged_item"
+  }
+ },
+ {
+  "msg": "After one wash the coating on my waterproof is flaking away.",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct coating application technique?\",\n  \"return_request\": \"return\",\n  \"cancel_order\": \"cancel\",\n  \"product_question\": \"What is the correct coating application technique?\",\n  \"damage\": \"broken\",\n  \"return_request\": \"return\",\n  \"urgency\": \"high\"\n}\n```",
+  "got": {
+   "intent": "wrong_item",
+   "order_id": "123456",
+   "urgency": "high",
+   "damage": "broken",
+   "product_question": "What is the correct coating application technique?",
+   "return_request": "return",
+   "cancel_order": "cancel"
+  }
+ },
+ {
+  "msg": "The rope from 5141 has a cut halfway along it. I nearly trusted my life to it.",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": "5141",
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"5141\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct way to handle a rope with a cut?\",\n  \"cancel_order\": false,\n  \"return_request\": false,\n  \"product_question\": \"What is the correct way to handle a rope with a cut?\",\n  \"product_question\": \"What is the correct way to handle a rope with a cut?\",\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"5141\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct way to handle a rope with a cut?\",\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"5141\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct way to handle a rope with a cut?\",\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"5141\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct way to handle a rope with a cut?\",\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"5141\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct way to handle a rope with a cut?\",\n  \"intent\": \"wrong_item\",\n  \"order",
+  "got": null
+ },
+ {
+  "msg": "One of the 6 pegs in 5247 arrived bent.",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": "5247",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"damaged_item\",\n  \"order_id\": \"5247\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct action?\",\n  \"cancel_order\": false,\n  \"return_request\": false,\n  \"wrong_item\": false,\n  \"product_question\": \"What is the correct action?\",\n  \"order_status\": \"damaged_item\"\n}\n```",
+  "got": {
+   "intent": "damaged_item",
+   "order_id": "5247",
+   "urgency": "high",
+   "damage": "broken",
+   "product_question": "What is the correct action?",
+   "cancel_order": false,
+   "return_request": false,
+   "wrong_item": false,
+   "order_status": "damaged_item"
+  }
+ },
+ {
+  "msg": "My camping heater is giving off fumes and I feel dizzy.",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": null,
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"What is the cause of the fumes and dizziness?\",\n  \"return_request\": \"return\",\n  \"cancelled\": false\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "123456",
+   "urgency": "high",
+   "damage": "damaged_item",
+   "product_question": "What is the cause of the fumes and dizziness?",
+   "return_request": "return",
+   "cancelled": false
+  }
+ },
+ {
+  "msg": "The compass needle in order 5362 is stuck.",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": "5362",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"damaged_item\",\n  \"order_id\": \"5362\",\n  \"urgency\": \"high\",\n  \"damage\": \"stuck\",\n  \"product_question\": \"What is the cause of the compass needle sticking in order 5362?\",\n  \"cancel_order\": false,\n  \"return_request\": false,\n  \"wrong_item\": false,\n  \"product_question\": \"What is the cause of the compass needle sticking in order 5362?\",\n  \"product_question\": \"What is the cause of the compass needle sticking in order 5362?\",\n  \"product_question\": \"What is the cause of the compass needle sticking in order 5362?\"\n}\n```",
+  "got": {
+   "intent": "damaged_item",
+   "order_id": "5362",
+   "urgency": "high",
+   "damage": "stuck",
+   "product_question": "What is the cause of the compass needle sticking in order 5362?",
+   "cancel_order": false,
+   "return_request": false,
+   "wrong_item": false
+  }
+ },
+ {
+  "msg": "My airbed goes flat overnight, every night.",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"null\",\n  \"urgency\": \"normal\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct size for an airbed?\",\n  \"return_request\": \"return\",\n  \"cancel_order\": \"cancel_order\",\n  \"product_question\": \"What is the correct size for an airbed?\",\n  \"damage\": \"broken\",\n  \"return_request\": \"return\",\n  \"urgency\": \"normal\"\n}\n```",
+  "got": {
+   "intent": "wrong_item",
+   "order_id": "null",
+   "urgency": "normal",
+   "damage": "broken",
+   "product_question": "What is the correct size for an airbed?",
+   "return_request": "return",
+   "cancel_order": "cancel_order"
+  }
+ },
+ {
+  "msg": "Tent from 5475 has a split seam and we're off on Thursday, help!",
+  "gold": {
+   "intent": "damaged_item",
+   "order_id": "5475",
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"order_status\",\n  \"order_id\": \"5475\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct way to handle a split seam?\",\n  \"return_request\": \"none\",\n  \"cancel_order\": \"none\",\n  \"product_question\": \"What is the correct way to handle a split seam?\",\n  \"damage\": \"broken\",\n  \"return_request\": \"none\",\n  \"product_question\": \"What is the correct way to handle a split seam?\",\n  \"intent\": \"order_status\",\n  \"order_id\": \"5475\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"return_request\": \"none\",\n  \"product_question\": \"What is the correct way to handle a split seam?\",\n  \"intent\": \"order_status\",\n  \"order_id\": \"5475\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"return_request\": \"none\",\n  \"product_question\": \"What is the correct way to handle a split seam?\",\n  \"intent\": \"order_status\",\n  \"order_id\": \"5475\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"return_request\": \"none\",\n  \"product_question\": \"What is the correct way to handle a split seam?\",\n  \"intent",
+  "got": null
+ },
+ {
+  "msg": "I opened 5033 to find a frying pan. I bought a kettle.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": "5033",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"order_status\",\n  \"order_id\": \"5033\",\n  \"urgency\": \"high\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the name of the item you bought?\",\n  \"return_request\": \"none\",\n  \"cancel_order\": \"none\",\n  \"product_question\": \"What is the name of the item you bought?\",\n  \"damage\": \"none\",\n  \"return_request\": \"none\",\n  \"product_question\": \"What is the name of the item you bought?\",\n  \"order_id\": \"5033\",\n  \"urgency\": \"high\"\n}\n```",
+  "got": {
+   "intent": "order_status",
+   "order_id": "5033",
+   "urgency": "high",
+   "damage": "none",
+   "product_question": "What is the name of the item you bought?",
+   "return_request": "none",
+   "cancel_order": "none"
+  }
+ },
+ {
+  "msg": "The picture showed a black rucksack but an orange one came.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"normal\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the color of the rucksack?\",\n  \"cancel_order\": false,\n  \"return_request\": false,\n  \"damaged_item\": false,\n  \"wrong_item\": true\n}\n```",
+  "got": {
+   "intent": "wrong_item",
+   "order_id": "123456",
+   "urgency": "normal",
+   "damage": "none",
+   "product_question": "What is the color of the rucksack?",
+   "cancel_order": false,
+   "return_request": false,
+   "damaged_item": false,
+   "wrong_item": true
+  }
+ },
+ {
+  "msg": "5148 was meant to be 4 mugs, I have 4 bowls.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": "5148",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"4mugs\",\n  \"urgency\": \"high\",\n  \"damaged_item\": \"broken\",\n  \"product_question\": \"What is the correct size of the mug?\",\n  \"cancelled_order\": false,\n  \"wrong_item\": \"wrong_item\",\n  \"return_request\": true,\n  \"product_question\": \"What is the correct size of the mug?\",\n  \"order_id\": \"4mugs\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "4mugs",
+   "urgency": "high",
+   "damaged_item": "broken",
+   "product_question": "What is the correct size of the mug?",
+   "cancelled_order": false,
+   "wrong_item": "wrong_item",
+   "return_request": true
+  }
+ },
+ {
+  "msg": "You've packed ski gloves rather than climbing gloves in 5254 and I need them for tomorrow.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": "5254",
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5254\",\n  \"urgency\": \"high\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"wrong_item\",\n  \"return_request\": \"return\",\n  \"product_question\": \"wrong_item\",\n  \"damage\": \"damaged_item\",\n  \"intent\": \"return_request\",\n  \"order_id\": \"5254\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5254",
+   "urgency": "high",
+   "damage": "damaged_item",
+   "product_question": "wrong_item",
+   "return_request": "return"
+  }
+ },
+ {
+  "msg": "There's a stranger's name on the invoice and their boots in my box.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"wrong_item\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the name of the item?\",\n  \"cancel_order\": false,\n  \"return_request\": false,\n  \"damaged_item\": false,\n  \"wrong_item\": true\n}\n```",
+  "got": {
+   "intent": "wrong_item",
+   "order_id": "123456",
+   "urgency": "high",
+   "damage": "broken",
+   "product_question": "What is the name of the item?",
+   "cancel_order": false,
+   "return_request": false,
+   "damaged_item": false,
+   "wrong_item": true
+  }
+ },
+ {
+  "msg": "I asked for a 50m rope on 5369 and this one is 30m.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": "5369",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5369\",\n  \"urgency\": \"normal\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the length of the rope?\",\n  \"return_request\": \"return\",\n  \"wrong_item\": \"received something different\",\n  \"product_question\": \"What is the length of the rope?\",\n  \"damage\": \"broken\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5369",
+   "urgency": "normal",
+   "damage": "broken",
+   "product_question": "What is the length of the rope?",
+   "return_request": "return",
+   "wrong_item": "received something different"
+  }
+ },
+ {
+  "msg": "I've been given a child's life jacket in place of an adult one, and we sail on Sunday.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": null,
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\",\n  \"damaged_item\": \"broken\",\n  \"product_question\": \"What is the correct size of the life jacket?\",\n  \"cancelled_order\": false,\n  \"wrong_item\": \"received something different\",\n  \"product_question\": \"What is the correct size of the life jacket?\",\n  \"return_request\": true,\n  \"wrong_item\": \"received something different\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "123456",
+   "urgency": "high",
+   "damaged_item": "broken",
+   "product_question": "What is the correct size of the life jacket?",
+   "cancelled_order": false,
+   "wrong_item": "received something different",
+   "return_request": true
+  }
+ },
+ {
+  "msg": "Medium ordered, extra large received. It's 5482.",
+  "gold": {
+   "intent": "wrong_item",
+   "order_id": "5482",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"order_status\",\n  \"order_id\": \"5482\",\n  \"urgency\": \"high\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"wrong_item\",\n  \"return_request\": \"return_request\",\n  \"cancel_order\": \"cancel_order\",\n  \"product_question\": \"wrong_item\",\n  \"damage\": \"damaged_item\",\n  \"return_request\": \"return_request\",\n  \"urgency\": \"high\"\n}\n```",
+  "got": {
+   "intent": "order_status",
+   "order_id": "5482",
+   "urgency": "high",
+   "damage": "damaged_item",
+   "product_question": "wrong_item",
+   "return_request": "return_request",
+   "cancel_order": "cancel_order"
+  }
+ },
+ {
+  "msg": "Would the 3-season bag be OK at minus 5?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damaged_item\": null,\n  \"wrong_item\": null,\n  \"product_question\": \"Would the 3-season bag be OK at minus 5?\",\n  \"cancelled_order\": false,\n  \"return_request\": null,\n  \"return\": null,\n  \"cancel_order\": false\n}\n```",
+  "got": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal",
+   "damaged_item": null,
+   "wrong_item": null,
+   "product_question": "Would the 3-season bag be OK at minus 5?",
+   "cancelled_order": false,
+   "return_request": null,
+   "return": null,
+   "cancel_order": false
+  }
+ },
+ {
+  "msg": "Is there a lighter version of the 2 kg tent?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damaged_item\": null,\n  \"wrong_item\": null,\n  \"product_question\": \"Is there a lighter version of the 2 kg tent?\",\n  \"cancel_order\": null,\n  \"return_request\": null,\n  \"product_question\": \"Is there a lighter version of the 2 kg tent?\",\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"urgency\": \"normal\"\n}\n```",
+  "got": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal",
+   "damaged_item": null,
+   "wrong_item": null,
+   "product_question": "Is there a lighter version of the 2 kg tent?",
+   "cancel_order": null,
+   "return_request": null
+  }
+ },
+ {
+  "msg": "What's the right way to clean the boots I bought in 5155?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": "5155",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"product_question\",\n  \"order_id\": \"5155\",\n  \"urgency\": \"normal\",\n  \"damaged_item\": \"none\",\n  \"product_question\": \"What's the right way to clean the boots I bought in 5155?\",\n  \"cancelled_order\": false,\n  \"wrong_item\": false\n}\n```",
+  "got": {
+   "intent": "product_question",
+   "order_id": "5155",
+   "urgency": "normal",
+   "damaged_item": "none",
+   "product_question": "What's the right way to clean the boots I bought in 5155?",
+   "cancelled_order": false,
+   "wrong_item": false
+  }
+ },
+ {
+  "msg": "Quick one, I'm packing tonight: can your gas canisters go on a plane?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damage\": \"wrong_item\",\n  \"product_question\": \"can your gas canisters go on a plane?\",\n  \"cancel_order\": false,\n  \"product_question\": \"can your gas canisters go on a plane?\",\n  \"intent\": \"return_request\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damage\": \"wrong_item\",\n  \"product_question\": \"can your gas canisters go on a plane?\",\n  \"intent\": \"return_request\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damage\": \"wrong_item\",\n  \"product_question\": \"can your gas canisters go on a plane?\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": null,
+   "urgency": "normal",
+   "damage": "wrong_item",
+   "product_question": "can your gas canisters go on a plane?",
+   "cancel_order": false
+  }
+ },
+ {
+  "msg": "Does the Trail 30 have a pocket for a laptop?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damaged_item\": false,\n  \"wrong_item\": false,\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"cancelled_order\": false,\n  \"return_request\": false,\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for a laptop?\",\n  \"product_question\": \"Does the Trail 30 have a pocket for",
+  "got": null
+ },
+ {
+  "msg": "How many hours does the lantern last on one charge?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damaged_item\": null,\n  \"wrong_item\": null,\n  \"product_question\": \"How many hours does the lantern last on one charge?\",\n  \"cancelled_order\": false,\n  \"return_request\": null,\n  \"return\": null,\n  \"cancel_order\": false\n}\n```",
+  "got": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal",
+   "damaged_item": null,
+   "wrong_item": null,
+   "product_question": "How many hours does the lantern last on one charge?",
+   "cancelled_order": false,
+   "return_request": null,
+   "return": null,
+   "cancel_order": false
+  }
+ },
+ {
+  "msg": "Are the crampons from 5376 compatible with soft boots?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": "5376",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damaged_item\": \"wrong_item\",\n  \"product_question\": \"Are the crampons from 5376 compatible with soft boots?\",\n  \"damage\": \"wrong_item\",\n  \"product_question\": \"Are the crampons from 5376 compatible with soft boots?\",\n  \"intent\": \"product_question\"\n}\n```",
+  "got": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal",
+   "damaged_item": "wrong_item",
+   "product_question": "Are the crampons from 5376 compatible with soft boots?",
+   "damage": "wrong_item"
+  }
+ },
+ {
+  "msg": "Do you make this coat in a tall fit?",
+  "gold": {
+   "intent": "product_question",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"product_question\",\n  \"order_id\": null,\n  \"urgency\": \"normal\",\n  \"damaged_item\": null,\n  \"wrong_item\": null,\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"cancelled_order\": false,\n  \"return_request\": null,\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question\": \"Do you make this coat in a tall fit?\",\n  \"product_question",
+  "got": null
+ },
+ {
+  "msg": "I'd rather not go ahead with 5040 after all.",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": "5040",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5040\",\n  \"urgency\": \"normal\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"question about a product\",\n  \"return_request\": \"return\",\n  \"cancelled\": true\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5040",
+   "urgency": "normal",
+   "damage": "damaged_item",
+   "product_question": "question about a product",
+   "return_request": "return",
+   "cancelled": true
+  }
+ },
+ {
+  "msg": "Can you scrap the order I made an hour ago?",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"cancel_order\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the product name?\",\n  \"return_request\": \"none\",\n  \"damage\":",
+  "got": null
+ },
+ {
+  "msg": "5162 mustn't go out! The van collects at noon and I've moved house.",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": "5162",
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5162\",\n  \"urgency\": \"high\",\n  \"damage\": \"none\",\n  \"product_question\": \"What is the correct time to leave?\",\n  \"return_request\": \"return\",\n  \"cancel_order\": \"none\",\n  \"product_question\": \"What is the correct time to leave?\",\n  \"order_id\": \"5162\",\n  \"urgency\": \"high\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5162",
+   "urgency": "high",
+   "damage": "none",
+   "product_question": "What is the correct time to leave?",
+   "return_request": "return",
+   "cancel_order": "none"
+  }
+ },
+ {
+  "msg": "Kindly void 5268, I pressed buy by mistake.",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": "5268",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"cancel_order\",\n  \"order_id\": \"5268\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"What is the correct product?\",\n  \"return_request\": \"void\",\n  \"product_question\": \"What is the correct product?\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\": \"void\",\n  \"damage\": \"broken\",\n  \"return_request\":",
+  "got": null
+ },
+ {
+  "msg": "We've decided on a hotel, so no need to send the 4-person tent.",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": null,
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"normal\",\n  \"product_question\": \"What is the name of the tent?\",\n  \"damaged_item\": \"none\",\n  \"cancelled_order\": false,\n  \"return_request\": true,\n  \"wrong_item\": false,\n  \"product_question\": \"What is the name of the tent?\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"normal\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "123456",
+   "urgency": "normal",
+   "product_question": "What is the name of the tent?",
+   "damaged_item": "none",
+   "cancelled_order": false,
+   "return_request": true,
+   "wrong_item": false
+  }
+ },
+ {
+  "msg": "Please take 5383 off my account before it's dispatched.",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": "5383",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5383\",\n  \"urgency\": \"high\",\n  \"damaged_item\": false,\n  \"wrong_item\": false,\n  \"product_question\": false,\n  \"cancel_order\": true,\n  \"return_request\": true\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5383",
+   "urgency": "high",
+   "damaged_item": false,
+   "wrong_item": false,
+   "product_question": false,
+   "cancel_order": true,
+   "return_request": true
+  }
+ },
+ {
+  "msg": "Is it too late to pull my order? It says it ships within the hour.",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": null,
+   "urgency": "high"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\",\n  \"damage\": \"broken\",\n  \"product_question\": \"Is the item defective or faulty?\",\n  \"cancel_order\": \"Cancel\",\n  \"return_request\": \"return\",\n  \"wrong_item\": \"wrong\",\n  \"product_question\": \"Is the item defective or faulty?\",\n  \"intent\": \"return_request\",\n  \"order_id\": \"123456\",\n  \"urgency\": \"high\"\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "123456",
+   "urgency": "high",
+   "damage": "broken",
+   "product_question": "Is the item defective or faulty?",
+   "cancel_order": "Cancel",
+   "return_request": "return",
+   "wrong_item": "wrong"
+  }
+ },
+ {
+  "msg": "Withdraw order 5496 please, I got one as a gift.",
+  "gold": {
+   "intent": "cancel_order",
+   "order_id": "5496",
+   "urgency": "normal"
+  },
+  "raw": "```json\n{\n  \"intent\": \"return_request\",\n  \"order_id\": \"5496\",\n  \"urgency\": \"normal\",\n  \"damage\": \"damaged_item\",\n  \"product_question\": \"wrong_item\",\n  \"return_request\": \"return\",\n  \"cancelled\": false\n}\n```",
+  "got": {
+   "intent": "return_request",
+   "order_id": "5496",
+   "urgency": "normal",
+   "damage": "damaged_item",
+   "product_question": "wrong_item",
+   "return_request": "return",
+   "cancelled": false
+  }
+ }
+]
