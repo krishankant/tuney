@@ -1,0 +1,87 @@
+{
+ "settings": {
+  "data": "v2-same",
+  "steps": 300,
+  "seed": 1,
+  "model": "mlx-community/Qwen3-0.6B-4bit",
+  "learning_rate": 0.0001,
+  "layers": 8,
+  "rank": 8,
+  "scale": 20.0,
+  "batch": 1
+ },
+ "messages": 270,
+ "valid_messages": 40,
+ "data_sha": "5844982a50963335",
+ "valid_sha": "99c6284088d734cd",
+ "adapter_sha": "a6a29451910771ea",
+ "seconds": 129.6,
+ "peak_memory_gb": 0.78,
+ "losses": [
+  [
+   "valid",
+   0,
+   2.0575
+  ],
+  [
+   "valid",
+   49,
+   0.1511
+  ],
+  [
+   "train",
+   50,
+   0.2466
+  ],
+  [
+   "valid",
+   99,
+   0.0654
+  ],
+  [
+   "train",
+   100,
+   0.0985
+  ],
+  [
+   "valid",
+   149,
+   0.0564
+  ],
+  [
+   "train",
+   150,
+   0.0773
+  ],
+  [
+   "valid",
+   199,
+   0.0669
+  ],
+  [
+   "train",
+   200,
+   0.0437
+  ],
+  [
+   "valid",
+   249,
+   0.0384
+  ],
+  [
+   "train",
+   250,
+   0.0469
+  ],
+  [
+   "valid",
+   299,
+   0.0326
+  ],
+  [
+   "train",
+   300,
+   0.0558
+  ]
+ ]
+}

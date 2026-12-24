@@ -180,3 +180,14 @@ def test_score_can_split_by_intent(capsys):
 def test_score_of_a_folder_is_a_plain_message(capsys):
     assert cli.main(["score", "runs/"]) == 1
     assert "runs" in capsys.readouterr().err
+
+
+def test_a_tiny_p_is_never_shown_as_zero(tmp_path, capsys):
+    from tuney.data import load_set
+    dev = load_set("dev")
+    for name, right in (("good", True), ("bad", False)):
+        script = [(json.dumps(e.label) if right else "{}", "stop") for e in dev]
+        run(FakeModel(script), dev, [], tmp_path / f"{name}.jsonl", set_name="dev")
+    assert cli.main(["compare", str(tmp_path / "good.jsonl"), str(tmp_path / "bad.jsonl")]) == 0
+    out = capsys.readouterr().out
+    assert "p < 0.0001" in out and "p = 0.0000" not in out

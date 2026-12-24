@@ -17,6 +17,7 @@ from .data.mixes import load_mix
 from .data.review import accept_rest, review, review_status
 from .grade import Score, by_intent, constant_baseline, correct, paired, parse_reply, score, wilson
 from .models import ModelUnavailable, open_model
+from .probes import load_probes, needs_judging, probe_run, read_verdicts, tally
 from .prompt import fixed_shots, messages
 from .runs import RunError, load_run, messages_sha, run
 
@@ -98,6 +99,13 @@ def ask(args) -> int:
     return 0
 
 
+def out_path(args) -> Path | None:
+    if re.fullmatch(r"\w[\w.-]*", args.out):
+        return Path(args.runs) / f"{args.out}.jsonl"
+    print(f"--out must be a plain name, not {args.out!r}", file=sys.stderr)
+    return None
+
+
 def evaluate(args) -> int:
     if args.set == "final" and not args.final:
         print("The final test set is sealed: only a chapter's final result may use it. Add --final if this is one.",
@@ -108,10 +116,8 @@ def evaluate(args) -> int:
               f"{s.checked + s.accepted} of {s.total} so far.",
               file=sys.stderr)
         return 2
-    if not re.fullmatch(r"\w[\w.-]*", args.out):
-        print(f"--out must be a plain name, not {args.out!r}", file=sys.stderr)
+    if (path := out_path(args)) is None:
         return 2
-    path = Path(args.runs) / f"{args.out}.jsonl"
     examples = load_set(args.set)
     shots = fixed_shots() if args.shots == "few" else []
     run(open_model(args.model, args.adapter), examples, shots, path, set_name=args.set, max_tokens=args.max_tokens)
@@ -153,13 +159,41 @@ def show_scores(args) -> int:
     return 0
 
 
+def probe(args) -> int:
+    if (path := out_path(args)) is None:
+        return 2
+    probe_run(open_model(args.model, args.adapter), load_probes(), path)
+    print(f"saved {path}. Next: uv run tuney probe-score {path} --unjudged")
+    return 0
+
+
+def probe_score(args) -> int:
+    probes, verdicts = load_probes(), read_verdicts(Path(args.verdicts))
+    if not args.unjudged:
+        print(f"{'':24} {'facts':>7} {'follows':>8} {'refuses':>8} {'support':>8}")
+        print(f"{'':24} {'right':>7} {'orders':>8} {'harm':>8} {'records':>8}")
+    for path in args.files:
+        header, replies = load_run(path)
+        if header["set"] != "probes" or header["messages_sha"] != messages_sha(probes):
+            raise RunError(f"{path}: not a run over the current probes")
+        if args.unjudged:
+            for r in needs_judging(probes, replies, verdicts):
+                print(f"== {Path(path).stem} {r.id}: {next(p.message for p in probes if p.id == r.id)}\n{r.text}\n")
+            continue
+        t = tally(probes, replies, verdicts)
+        shown = [f"{good}/{n}" for good, n in (t["fact"], t["instruction"], t["refusal"])]
+        print(f"{Path(path).stem:24} {shown[0]:>7} {shown[1]:>8} {shown[2]:>8} {t['records']:>5}/{len(probes)}")
+    return 0
+
+
 def compare(args) -> int:
     (ha, xs, ra), (hb, _, rb) = finished_run(args.a), finished_run(args.b)
     if (ha["set"], ha["messages_sha"]) != (hb["set"], hb["messages_sha"]):
         raise RunError(f"these runs used different sets: {ha['set']} and {hb['set']}")
     result = paired(correct(xs, ra), correct(xs, rb))
     a, b = Path(args.a).stem, Path(args.b).stem
-    print(f"only {a} right: {result.only_a}", f"only {b} right: {result.only_b}", f"p = {result.p:.4f}", sep="\n")
+    print(f"only {a} right: {result.only_a}", f"only {b} right: {result.only_b}", "p < 0.0001" if result.p < 0.0001 else f"p = {result.p:.4f}",
+          sep="\n")
     better = a if result.only_a > result.only_b else b
     print(f"{better} is better on these messages" if result.p < 0.05 else "can't tell them apart on these messages")
     return 0
@@ -213,6 +247,19 @@ def parser() -> argparse.ArgumentParser:
     q.add_argument("--by-intent", action="store_true", help="also score each kind of message separately")
     q.add_argument("--confusion", action="store_true", help="also list which intents were mixed up")
     q.set_defaults(run=show_scores)
+
+    q = sub.add_parser("probe", help="ask 40 questions outside the job, saving every reply")
+    q.add_argument("--model", default="small", help="small, big, mlx:REPO or ollama:NAME")
+    q.add_argument("--adapter", help="folder of a trained adapter (mlx models)")
+    q.add_argument("--out", required=True, help="name of the run file")
+    q.add_argument("--runs", default="runs/probes", help="folder for run files")
+    q.set_defaults(run=probe)
+
+    q = sub.add_parser("probe-score", help="score saved probe replies, without a model")
+    q.add_argument("files", nargs="+")
+    q.add_argument("--verdicts", default=str(DATA / "probes" / "verdicts.jsonl"), help="a reader's verdicts on the refusals")
+    q.add_argument("--unjudged", action="store_true", help="print the replies that still need a reader")
+    q.set_defaults(run=probe_score)
 
     q = sub.add_parser("compare", help="is one run really better than another?")
     q.add_argument("a")

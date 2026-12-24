@@ -13,8 +13,8 @@ Kestrel Outfitters, an invented outdoor shop, needs each support message turned 
 | 02 | [Training data](concepts/02-training-data.md) | ready |
 | 03 | [How training works](concepts/03-how-training-works.md) | ready |
 | 04 | [LoRA and QLoRA](concepts/04-lora-and-qlora.md) | ready |
-| 05 | Did it work? | planned |
-| 06 | What did it break? | planned |
+| 05 | [Did it work?](concepts/05-did-it-work.md) | ready |
+| 06 | [What did it break?](concepts/06-what-did-it-break.md) | ready |
 | 07 | Learning from a bigger model | planned |
 | 08 | Compress, serve, roll back | planned |
 | 09 | Capstone: was it worth it? | planned |
