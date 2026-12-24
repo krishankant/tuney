@@ -131,3 +131,16 @@ def test_trial_scores_are_reproduced(name):
 def test_trial_comparison_is_reproduced():
     p = paired(correct(*trial("tuned")), correct(*trial("llama3b-few")))
     assert (p.only_a, p.only_b, round(p.p, 4)) == (14, 10, 0.5413)
+
+
+def test_scores_by_intent_cover_every_message_once():
+    from tuney.data import load_set
+    from tuney.grade import by_intent, constant_baseline
+    xs = load_set("dev")
+    replies = [Reply(e.id, json.dumps({**e.label, "urgency": "normal"}), "stop", 0.1) for e in xs]
+    parts = by_intent(xs, replies)
+    assert sum(s.n for s in parts.values()) == len(xs)
+    assert sum(s.urgent_total for s in parts.values()) == constant_baseline(xs).urgent_total
+    for intent, s in parts.items():
+        assert s.n == sum(e.intent == intent for e in xs)
+        assert (s.intent, s.urgent_caught, s.all_three) == (s.n, 0, s.n - s.urgent_total)

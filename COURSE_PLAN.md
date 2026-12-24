@@ -12,7 +12,7 @@ Kestrel Outfitters, an invented outdoor shop, needs each support message turned 
 | 01 | [Baseline first](concepts/01-baseline-first.md) | ready |
 | 02 | [Training data](concepts/02-training-data.md) | ready |
 | 03 | [How training works](concepts/03-how-training-works.md) | ready |
-| 04 | LoRA and QLoRA | planned |
+| 04 | [LoRA and QLoRA](concepts/04-lora-and-qlora.md) | ready |
 | 05 | Did it work? | planned |
 | 06 | What did it break? | planned |
 | 07 | Learning from a bigger model | planned |

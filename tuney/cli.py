@@ -10,10 +10,12 @@ import sys
 from pathlib import Path
 
 from . import data as sets_on_disk
+from . import train as training
 from .data import DATA, DataError, load, load_set
 from .data.check import balance, leaks
+from .data.mixes import load_mix
 from .data.review import accept_rest, review, review_status
-from .grade import Score, constant_baseline, correct, paired, parse_reply, score, wilson
+from .grade import Score, by_intent, constant_baseline, correct, paired, parse_reply, score, wilson
 from .models import ModelUnavailable, open_model
 from .prompt import fixed_shots, messages
 from .runs import RunError, load_run, messages_sha, run
@@ -117,17 +119,34 @@ def evaluate(args) -> int:
     return 0
 
 
+def train(args) -> int:
+    spec = training.Spec(data=args.data, steps=args.steps, seed=args.seed, learning_rate=args.learning_rate)
+    examples = load_mix(args.data)
+    valid = [e for name in args.valid.split(",") for e in load_set(name)]
+    rec = training.train_adapter(args.name, spec, examples, valid, adapters=Path(args.adapters), records=Path(args.records))
+    print(f"trained on {rec['messages']} messages for {args.steps} steps in {rec['seconds']:.0f} s, "
+          f"peak memory {rec['peak_memory_gb']} GB")
+    print(" step  training loss  validation loss")
+    for step, *pair in training.loss_table(rec["losses"]):
+        t, v = ("" if x is None else f"{x:.3f}" for x in pair)
+        print(f"{step:>5} {t:>14} {v:>16}")
+    print(f"adapter: {Path(args.adapters) / args.name}")
+    return 0
+
+
 def show_scores(args) -> int:
     last = None
     for path in args.files:
         line = run_line(path)
-        header, examples, _ = finished_run(path)
+        header, examples, replies = finished_run(path)
         if header["set"] != last:
             last = header["set"]
             print(f"set: {last}", HEAD, HEAD2, score_line("always the same answer", constant_baseline(examples)), sep="\n")
         print(line)
+        if args.by_intent:
+            for intent, s in by_intent(examples, replies).items():
+                print(score_line(f"  {intent}", s))
         if args.confusion:
-            _, examples, replies = finished_run(path)
             for (real, said), n in sorted(score(examples, replies).confusion.items()):
                 if real != said:
                     print(f"    {n:>3} x {real} answered as {said}")
@@ -178,8 +197,20 @@ def parser() -> argparse.ArgumentParser:
     q.add_argument("--runs", default="runs", help="folder for run files")
     q.set_defaults(run=evaluate)
 
+    q = sub.add_parser("train", help="train an adapter for the small model")
+    q.add_argument("name", help="a new name for this run")
+    q.add_argument("--data", default="v1", help="which training mix to use")
+    q.add_argument("--valid", default="valid", help="validation sets, separated by commas")
+    q.add_argument("--steps", type=int, default=300)
+    q.add_argument("--seed", type=int, default=0)
+    q.add_argument("--learning-rate", type=float, default=1e-4)
+    q.add_argument("--adapters", default="adapters", help="folder for adapters")
+    q.add_argument("--records", default="runs/train", help="folder for training records")
+    q.set_defaults(run=train)
+
     q = sub.add_parser("score", help="score saved runs, without a model")
     q.add_argument("files", nargs="+")
+    q.add_argument("--by-intent", action="store_true", help="also score each kind of message separately")
     q.add_argument("--confusion", action="store_true", help="also list which intents were mixed up")
     q.set_defaults(run=show_scores)
 
@@ -194,7 +225,7 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         return args.run(args)
-    except (DataError, RunError, ModelUnavailable, ValueError, FileNotFoundError) as e:
+    except (DataError, RunError, ModelUnavailable, ValueError, OSError) as e:
         print(e, file=sys.stderr)
         return 1
     except KeyboardInterrupt:

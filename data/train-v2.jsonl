@@ -1,0 +1,222 @@
+{"id": "t2-001", "message": "8001 has to reach me by Thursday evening or it misses the boat. Any sign of it?", "intent": "order_status", "order_id": "8001", "urgency": "high"}
+{"id": "t2-002", "message": "We head to Snowdon first thing tomorrow and the jackets still haven't come.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "t2-003", "message": "Will 8014 be here by Wednesday? That's when the coach leaves.", "intent": "order_status", "order_id": "8014", "urgency": "high"}
+{"id": "t2-004", "message": "My flight's on Sunday. Where has 8022 got to?", "intent": "order_status", "order_id": "8022", "urgency": "high"}
+{"id": "t2-005", "message": "Can you find out if my order is arriving today? I set off tonight.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "t2-006", "message": "The courier has lost 8035 and my trek begins the day after tomorrow.", "intent": "order_status", "order_id": "8035", "urgency": "high"}
+{"id": "t2-007", "message": "I need those walking boots by Friday lunchtime, are they on the van?", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "t2-008", "message": "8041 says delayed. We're camping from tomorrow, so when exactly?", "intent": "order_status", "order_id": "8041", "urgency": "high"}
+{"id": "t2-009", "message": "Still nothing from the courier, and the school expedition leaves on Tuesday morning.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "t2-010", "message": "Please tell me 8056 is coming tomorrow, it's my last day before the trip.", "intent": "order_status", "order_id": "8056", "urgency": "high"}
+{"id": "t2-011", "message": "Has my sleeping bag shipped? I'm sleeping outdoors on Saturday.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "t2-012", "message": "Is 8063 going to make it for this weekend? The hut is booked.", "intent": "order_status", "order_id": "8063", "urgency": "high"}
+{"id": "t2-013", "message": "I'm only at this address until Friday. Will the parcel come before that?", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "t2-014", "message": "8078 was meant to be here this morning and I'm leaving for the airport at six.", "intent": "order_status", "order_id": "8078", "urgency": "high"}
+{"id": "t2-015", "message": "8102, still in your warehouse or gone?", "intent": "order_status", "order_id": "8102", "urgency": "normal"}
+{"id": "t2-016", "message": "Has anyone looked into my missing parcel yet?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-017", "message": "It's been a fortnight and 8110 still says label created.", "intent": "order_status", "order_id": "8110", "urgency": "normal"}
+{"id": "t2-018", "message": "when will the poles get here", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-019", "message": "Do you know which depot 8119 is in?", "intent": "order_status", "order_id": "8119", "urgency": "normal"}
+{"id": "t2-020", "message": "Your email said two to three days. That was last week.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-021", "message": "Only one of the two boxes on 8126 has come.", "intent": "order_status", "order_id": "8126", "urgency": "normal"}
+{"id": "t2-022", "message": "Can I change the delivery day for 8133? Any day next month is fine.", "intent": "order_status", "order_id": "8133", "urgency": "normal"}
+{"id": "t2-023", "message": "8140 shows as delivered to a front porch. I live on the fourth floor.", "intent": "order_status", "order_id": "8140", "urgency": "normal"}
+{"id": "t2-024", "message": "Where do I look up my delivery if I've deleted the email?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-025", "message": "Third time asking!!! Where is 8151!!!", "intent": "order_status", "order_id": "8151", "urgency": "normal"}
+{"id": "t2-026", "message": "Is the hammock back in stock and on its way to me yet?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-027", "message": "I've got the pan from 8158 but not the lid that goes with it.", "intent": "order_status", "order_id": "8158", "urgency": "normal"}
+{"id": "t2-028", "message": "Does 8164 need a signature when it comes?", "intent": "order_status", "order_id": "8164", "urgency": "normal"}
+{"id": "t2-029", "message": "Hello again, still no parcel, still no reply.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-030", "message": "My order from the spring sale, 8170, hasn't moved since it was packed.", "intent": "order_status", "order_id": "8170", "urgency": "normal"}
+{"id": "t2-031", "message": "Did the parcel go to the right postcode?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-032", "message": "How far away is 8177?", "intent": "order_status", "order_id": "8177", "urgency": "normal"}
+{"id": "t2-033", "message": "The app has been stuck on \"preparing\" since Sunday.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-034", "message": "Which carrier has my rucksack?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-035", "message": "No hurry with 8185, I'd just like a rough date.", "intent": "order_status", "order_id": "8185", "urgency": "normal"}
+{"id": "t2-036", "message": "I ordered on the 9th and have heard nothing at all.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "t2-037", "message": "Is 8192 coming in one parcel or several?", "intent": "order_status", "order_id": "8192", "urgency": "normal"}
+{"id": "t2-038", "message": "The returns deadline on 8204 is midnight tonight and the form keeps crashing.", "intent": "return_request", "order_id": "8204", "urgency": "high"}
+{"id": "t2-039", "message": "I can only drop this parcel off today. Please send the returns label for 8211.", "intent": "return_request", "order_id": "8211", "urgency": "high"}
+{"id": "t2-040", "message": "My refund has to be in by Monday, that's when my rent is due. It's 8219.", "intent": "return_request", "order_id": "8219", "urgency": "high"}
+{"id": "t2-041", "message": "You said I have until tomorrow to send the coat back. Where do I send it?", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "t2-042", "message": "The exchange on 8226 has to happen by Thursday, we travel that night.", "intent": "return_request", "order_id": "8226", "urgency": "high"}
+{"id": "t2-043", "message": "Tomorrow is day 30 for 8233. How do I return it in time?", "intent": "return_request", "order_id": "8233", "urgency": "high"}
+{"id": "t2-044", "message": "I'm moving house on Saturday and need these boots collected before then.", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "t2-045", "message": "The trousers in 8240 are tight and the wedding is on Saturday. Is there time for a 34 waist?", "intent": "return_request", "order_id": "8240", "urgency": "high"}
+{"id": "t2-046", "message": "The courier comes for the return in an hour and there's no paperwork.", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "t2-047", "message": "My exchange window shuts this evening, I want the smaller jacket instead.", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "t2-048", "message": "I'm only near your shop today, so can I return 8252 at the desk?", "intent": "return_request", "order_id": "8252", "urgency": "high"}
+{"id": "t2-049", "message": "Last chance to return 8259 is today at 6, is your shop still open?", "intent": "return_request", "order_id": "8259", "urgency": "high"}
+{"id": "t2-050", "message": "Please approve my return today, the post office shuts for the holiday tomorrow.", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "t2-051", "message": "The gaiters don't fit and the race is on Sunday. Can you exchange 8266 by Saturday?", "intent": "return_request", "order_id": "8266", "urgency": "high"}
+{"id": "t2-052", "message": "I've got until noon tomorrow to post 8273 back. No label has come.", "intent": "return_request", "order_id": "8273", "urgency": "high"}
+{"id": "t2-053", "message": "The fleece from 8301 is nice, just not for me. How do I send it back?", "intent": "return_request", "order_id": "8301", "urgency": "normal"}
+{"id": "t2-054", "message": "Do refunds go to my card or my account with you?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-055", "message": "I bought the wrong gift, nobody's fault. Can I bring it back?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-056", "message": "8309: too short in the arms, please refund.", "intent": "return_request", "order_id": "8309", "urgency": "normal"}
+{"id": "t2-057", "message": "Could I have the larger rucksack in place of this one? Same colour if possible.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-058", "message": "Has the refund for 8316 been processed? I posted it on the 4th.", "intent": "return_request", "order_id": "8316", "urgency": "normal"}
+{"id": "t2-059", "message": "I've lost the box for the lamp. Can it still go back?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-060", "message": "Please swap the poles in 8324 for the shorter ones.", "intent": "return_request", "order_id": "8324", "urgency": "normal"}
+{"id": "t2-061", "message": "These trousers are fine but I've got three pairs already. Refund?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-062", "message": "How long does an exchange usually take?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-063", "message": "You refunded 8331 but forgot the postage.", "intent": "return_request", "order_id": "8331", "urgency": "normal"}
+{"id": "t2-064", "message": "I tried the shoes indoors once, they rub. Returning them.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-065", "message": "Is it possible to return only the lid from 8338?", "intent": "return_request", "order_id": "8338", "urgency": "normal"}
+{"id": "t2-066", "message": "sending 8345 back tmrw, just so you know", "intent": "return_request", "order_id": "8345", "urgency": "normal"}
+{"id": "t2-067", "message": "The purple is much brighter than I hoped. I'll be returning the hat.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-068", "message": "Who pays for sending back 8352, you or me?", "intent": "return_request", "order_id": "8352", "urgency": "normal"}
+{"id": "t2-069", "message": "I'd like a credit note for the unopened first aid kit.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-070", "message": "My sister loved the idea of the tent, less so the tent. 8359, refund please.", "intent": "return_request", "order_id": "8359", "urgency": "normal"}
+{"id": "t2-071", "message": "The return I sent weeks ago, 8366, still says in transit.", "intent": "return_request", "order_id": "8366", "urgency": "normal"}
+{"id": "t2-072", "message": "Can I exchange a gift without knowing the order number?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-073", "message": "The mug's lovely, but we moved to a tiny kitchen. Can I return it?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "t2-074", "message": "8373 is unworn with the tags on. I'd like my money back.", "intent": "return_request", "order_id": "8373", "urgency": "normal"}
+{"id": "t2-075", "message": "8403 is on fire, the burner, I mean. I've thrown it in the sink!", "intent": "damaged_item", "order_id": "8403", "urgency": "high"}
+{"id": "t2-076", "message": "The chest strap on my climbing harness tore while I was hanging on it.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "t2-077", "message": "8410 arrived with a dead battery pack and we set out tomorrow.", "intent": "damaged_item", "order_id": "8410", "urgency": "high"}
+{"id": "t2-078", "message": "The gas lamp keeps leaking and my head hurts.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "t2-079", "message": "My tent pole broke this morning and I'm camping again tonight. It's 8417.", "intent": "damaged_item", "order_id": "8417", "urgency": "high"}
+{"id": "t2-080", "message": "The helmet in 8424 has a split down one side, and my lesson is on Sunday.", "intent": "damaged_item", "order_id": "8424", "urgency": "high"}
+{"id": "t2-081", "message": "A metal splinter from the pan went into my son's finger.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "t2-082", "message": "The belay device from 8431 is bent and it slipped while I was holding someone.", "intent": "damaged_item", "order_id": "8431", "urgency": "high"}
+{"id": "t2-083", "message": "The heater from 8438 sparked and burnt a hole in the carpet.", "intent": "damaged_item", "order_id": "8438", "urgency": "high"}
+{"id": "t2-084", "message": "Water is getting through my new drysuit and we dive on Friday.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "t2-085", "message": "The buoyancy aid's zip has failed, and I'm kayaking this weekend.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "t2-086", "message": "8445: the fuel bottle has a pinhole and there's petrol all over my bag.", "intent": "damaged_item", "order_id": "8445", "urgency": "high"}
+{"id": "t2-087", "message": "The ladder hook snapped with me on it, I've hurt my back.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "t2-088", "message": "The lid on the cool box from 8502 won't shut.", "intent": "damaged_item", "order_id": "8502", "urgency": "normal"}
+{"id": "t2-089", "message": "My gloves have come apart at the thumb.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-090", "message": "8509 turned up with the handle missing.", "intent": "damaged_item", "order_id": "8509", "urgency": "normal"}
+{"id": "t2-091", "message": "The mat's valve is broken so it won't blow up.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-092", "message": "There's a scratch across the face of the watch in 8516.", "intent": "damaged_item", "order_id": "8516", "urgency": "normal"}
+{"id": "t2-093", "message": "The lamp hums and then goes off. Is that a fault?", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-094", "message": "The hinge on the box from 8523 is loose already.", "intent": "damaged_item", "order_id": "8523", "urgency": "normal"}
+{"id": "t2-095", "message": "My rucksack's rain cover ripped on its first outing.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-096", "message": "8530, the poles don't lock any more.", "intent": "damaged_item", "order_id": "8530", "urgency": "normal"}
+{"id": "t2-097", "message": "The jacket's hood has a hole in it the size of a coin.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-098", "message": "I opened 8537 and found the bowl in pieces.", "intent": "damaged_item", "order_id": "8537", "urgency": "normal"}
+{"id": "t2-099", "message": "Shoelace hooks on my boots keep falling off.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-100", "message": "The flask from 8544 smells of plastic and the seal is torn.", "intent": "damaged_item", "order_id": "8544", "urgency": "normal"}
+{"id": "t2-101", "message": "Bought a torch, used it twice, now it's dead.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-102", "message": "The stitching on the tent bag in 8551 has unravelled.", "intent": "damaged_item", "order_id": "8551", "urgency": "normal"}
+{"id": "t2-103", "message": "The print has washed off my T-shirt after a week.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-104", "message": "8558 came dented. I'd like my money back.", "intent": "damaged_item", "order_id": "8558", "urgency": "normal"}
+{"id": "t2-105", "message": "The chair creaks and the seat has started to tear.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-106", "message": "I think water got into the head torch from 8565, it's fogged up inside.", "intent": "damaged_item", "order_id": "8565", "urgency": "normal"}
+{"id": "t2-107", "message": "My socks have holes already!!! Rubbish!!!", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-108", "message": "The stove from 8572 won't light, the clicker's gone.", "intent": "damaged_item", "order_id": "8572", "urgency": "normal"}
+{"id": "t2-109", "message": "The camp table arrived with one leg shorter than the rest.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-110", "message": "The whistle doesn't make a sound.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-111", "message": "The spork from 8579 broke in a bowl of soup.", "intent": "damaged_item", "order_id": "8579", "urgency": "normal"}
+{"id": "t2-112", "message": "8603 has a beginner's kayak paddle in it, not my race one, and the race is tomorrow.", "intent": "wrong_item", "order_id": "8603", "urgency": "high"}
+{"id": "t2-113", "message": "You sent adult helmets for a children's group. We need the small ones by Friday.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-114", "message": "There's a tarp in the box, not a tent, and we camp tonight!", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-115", "message": "8611 should be snow chains. I got a tow rope, and I drive into the mountains tomorrow.", "intent": "wrong_item", "order_id": "8611", "urgency": "high"}
+{"id": "t2-116", "message": "Wrong size drysuit in 8618, my course begins on Monday.", "intent": "wrong_item", "order_id": "8618", "urgency": "high"}
+{"id": "t2-117", "message": "I received two left ski boots and we fly on Saturday.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-118", "message": "The rope you sent is for boats, not climbing. I'm on the wall this Sunday.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-119", "message": "8625 contains a lighter version of the sleeping bag I chose, and it's minus 15 where I'm going on Thursday.", "intent": "wrong_item", "order_id": "8625", "urgency": "high"}
+{"id": "t2-120", "message": "I ordered water tablets and got salt tablets. I set off in the morning.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-121", "message": "Someone else's crampons came in 8632. My guide is meeting me at 5am tomorrow.", "intent": "wrong_item", "order_id": "8632", "urgency": "high"}
+{"id": "t2-122", "message": "Got the gas for a lamp, not a stove. We're leaving in three hours.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-123", "message": "8639 is the wrong map sheet and the search exercise is on Wednesday.", "intent": "wrong_item", "order_id": "8639", "urgency": "high"}
+{"id": "t2-124", "message": "Not the harness I bought, this is a dog harness. I climb on Friday.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-125", "message": "You've given me 8646 in a medium, I need the XL for Saturday's wedding hike.", "intent": "wrong_item", "order_id": "8646", "urgency": "high"}
+{"id": "t2-126", "message": "You mixed up the tents, ours sleeps two and there are five of us going tomorrow.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "t2-127", "message": "8701 was a green flask on the website and a white one in the box. I picked green.", "intent": "wrong_item", "order_id": "8701", "urgency": "normal"}
+{"id": "t2-128", "message": "I bought gloves, you posted mittens.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-129", "message": "There's a stranger's order in with mine, 8708.", "intent": "wrong_item", "order_id": "8708", "urgency": "normal"}
+{"id": "t2-130", "message": "Received the previous model of the lamp and not the one I chose.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-131", "message": "The parcel had a blanket in it. I've never ordered a blanket.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-132", "message": "8715 should be a pack of ten, I have a pack of two.", "intent": "wrong_item", "order_id": "8715", "urgency": "normal"}
+{"id": "t2-133", "message": "Hi, the boots are the right size but the wrong make.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-134", "message": "Why is there a cycling helmet in 8722? I don't own a bike.", "intent": "wrong_item", "order_id": "8722", "urgency": "normal"}
+{"id": "t2-135", "message": "Ordered long sleeves, got short sleeves.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-136", "message": "8729 has the zip on the wrong side, I chose the other version.", "intent": "wrong_item", "order_id": "8729", "urgency": "normal"}
+{"id": "t2-137", "message": "What came is a pillowcase. What I paid for is a pillow.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-138", "message": "8736 has the kids' poles inside. We wanted adult ones.", "intent": "wrong_item", "order_id": "8736", "urgency": "normal"}
+{"id": "t2-139", "message": "I was given decaf when I ordered the normal camping coffee.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-140", "message": "The jacket in 8743 is a man's cut, I chose the woman's.", "intent": "wrong_item", "order_id": "8743", "urgency": "normal"}
+{"id": "t2-141", "message": "Instead of a blue rope bag there's a blue shopping bag.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-142", "message": "My invoice says Smith. I'm not Smith.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-143", "message": "8750: strawberry energy bars, not the peanut ones on my order.", "intent": "wrong_item", "order_id": "8750", "urgency": "normal"}
+{"id": "t2-144", "message": "It says large on the bag but the shirt inside is small, and I ordered large.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-145", "message": "I got a tent peg mallet in place of a hatchet, 8757.", "intent": "wrong_item", "order_id": "8757", "urgency": "normal"}
+{"id": "t2-146", "message": "One of the hats is right and the other isn't the one I asked for.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-147", "message": "Was expecting a double mat from 8764. A single turned up.", "intent": "wrong_item", "order_id": "8764", "urgency": "normal"}
+{"id": "t2-148", "message": "The book you sent is in German. I ordered the English one.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "t2-149", "message": "Setting off at noon. Does the Trail 30 fit under a plane seat?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-150", "message": "We're at the campsite now and can't light the stove from 8803. Which way does the valve turn?", "intent": "product_question", "order_id": "8803", "urgency": "high"}
+{"id": "t2-151", "message": "My dog has just eaten one of your fire lighters. What's in them?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-152", "message": "Which of your ropes should I get today for a rescue course tomorrow?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-153", "message": "I'm packing for tomorrow's flight. Are the hand warmers from 8810 allowed on board?", "intent": "product_question", "order_id": "8810", "urgency": "high"}
+{"id": "t2-154", "message": "The carabiner gate feels stiff and I'm climbing this afternoon. Should I oil it?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-155", "message": "I've got bear spray in my eyes, what does the label on 8817 say to do?", "intent": "product_question", "order_id": "8817", "urgency": "high"}
+{"id": "t2-156", "message": "Is the sleeping bag warm enough for minus 8? We go up tonight.", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-157", "message": "Need an answer before Friday's trip: can the filter handle salt water?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-158", "message": "We sail in the morning. How do I re-arm the lifejacket from 8824?", "intent": "product_question", "order_id": "8824", "urgency": "high"}
+{"id": "t2-159", "message": "I've inhaled some of the waterproofing spray and feel sick. Is it toxic?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-160", "message": "How long do the batteries in 8831 last? I'm guiding a cave trip tomorrow.", "intent": "product_question", "order_id": "8831", "urgency": "high"}
+{"id": "t2-161", "message": "My tent is up in a storm right now, how strong a wind can it take?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-162", "message": "Which boots can I pick up today that won't need breaking in? I walk 20 miles on Saturday.", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-163", "message": "Our bus leaves in two hours. How do you fold the pop-up tent from 8838?", "intent": "product_question", "order_id": "8838", "urgency": "high"}
+{"id": "t2-164", "message": "Someone here is allergic to latex and we travel tomorrow. Does the dry bag contain any?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "t2-165", "message": "Are the straps on the 8902 rucksack replaceable?", "intent": "product_question", "order_id": "8902", "urgency": "normal"}
+{"id": "t2-166", "message": "How long does the gas last on a small canister?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-167", "message": "Do the boots come in half sizes?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-168", "message": "What's the down in the jacket from 8909, duck or goose?", "intent": "product_question", "order_id": "8909", "urgency": "normal"}
+{"id": "t2-169", "message": "Can a beginner put up the Ridge tent alone?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-170", "message": "Is the blue mat thicker than the red one?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-171", "message": "does the torch take normal batteries", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-172", "message": "What does IPX7 mean on the lamp I bought, 8916?", "intent": "product_question", "order_id": "8916", "urgency": "normal"}
+{"id": "t2-173", "message": "Which rucksack would suit a short back?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-174", "message": "Is there a repair kit for the mat in 8923?", "intent": "product_question", "order_id": "8923", "urgency": "normal"}
+{"id": "t2-175", "message": "Can the water bottle go in the dishwasher?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-176", "message": "Do you sell gift cards?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-177", "message": "How do I get candle wax off the table from 8930?", "intent": "product_question", "order_id": "8930", "urgency": "normal"}
+{"id": "t2-178", "message": "Will these gaiters fit over ski boots?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-179", "message": "What's the packed size of the four person tent?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-180", "message": "Is the wool in your socks from this country?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-181", "message": "Can I iron the shirt I got in 8937?", "intent": "product_question", "order_id": "8937", "urgency": "normal"}
+{"id": "t2-182", "message": "How many litres is a good size for a weekend?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-183", "message": "Would the stove work with alcohol fuel?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-184", "message": "Are the poles from 8944 made of carbon or aluminium?", "intent": "product_question", "order_id": "8944", "urgency": "normal"}
+{"id": "t2-185", "message": "Does mud ruin canvas?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "t2-186", "message": "Hold 9003 back, please! The lorry loads at three today.", "intent": "cancel_order", "order_id": "9003", "urgency": "high"}
+{"id": "t2-187", "message": "I land in hospital tomorrow for an operation, so please don't send my order.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "t2-188", "message": "Pull 9010 before it goes out tonight, wrong card.", "intent": "cancel_order", "order_id": "9010", "urgency": "high"}
+{"id": "t2-189", "message": "It ships in the next hour and I've picked the wrong house number. Please stop it.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "t2-190", "message": "My payment for 9017 is taken on Friday. I need the order gone by then.", "intent": "cancel_order", "order_id": "9017", "urgency": "high"}
+{"id": "t2-191", "message": "We leave the country tomorrow, nobody will be here for 9024. Don't send it.", "intent": "cancel_order", "order_id": "9024", "urgency": "high"}
+{"id": "t2-192", "message": "The order goes to my ex's address this afternoon!! Please keep it back!!", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "t2-193", "message": "You close at 5 today, so please void 9031 before then.", "intent": "cancel_order", "order_id": "9031", "urgency": "high"}
+{"id": "t2-194", "message": "Take the rope off my order before today's dispatch.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "t2-195", "message": "I have until midnight to get out of this purchase, 9038. Please do it now.", "intent": "cancel_order", "order_id": "9038", "urgency": "high"}
+{"id": "t2-196", "message": "Don't let 9045 leave the building this morning, it's a duplicate.", "intent": "cancel_order", "order_id": "9045", "urgency": "high"}
+{"id": "t2-197", "message": "The trip on Saturday is off. Please keep 9052 there, it ships tomorrow.", "intent": "cancel_order", "order_id": "9052", "urgency": "high"}
+{"id": "t2-198", "message": "Can you catch my parcel before the 6pm collection? I don't want it any more.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "t2-199", "message": "9059 is due out first thing tomorrow and I can't pay for it. Please drop it.", "intent": "cancel_order", "order_id": "9059", "urgency": "high"}
+{"id": "t2-200", "message": "Someone used my account to order 9066 and it ships today. Block it, please.", "intent": "cancel_order", "order_id": "9066", "urgency": "high"}
+{"id": "t2-201", "message": "I won't need 9101 after all.", "intent": "cancel_order", "order_id": "9101", "urgency": "normal"}
+{"id": "t2-202", "message": "Please scrap yesterday's order.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-203", "message": "Could you take the gloves out of 9108 before it's packed?", "intent": "cancel_order", "order_id": "9108", "urgency": "normal"}
+{"id": "t2-204", "message": "We bought the same tent twice, so just send one.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-205", "message": "9115 can go back on the shelf, I haven't paid yet.", "intent": "cancel_order", "order_id": "9115", "urgency": "normal"}
+{"id": "t2-206", "message": "I've gone off the idea of the stove. Don't bother sending it.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-207", "message": "No longer going to Wales, so forget 9122.", "intent": "cancel_order", "order_id": "9122", "urgency": "normal"}
+{"id": "t2-208", "message": "My wife has already ordered one. Please don't post mine.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-209", "message": "Is it too late to back out of 9129?", "intent": "cancel_order", "order_id": "9129", "urgency": "normal"}
+{"id": "t2-210", "message": "Kindly withdraw my pre-order for the winter boots.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-211", "message": "I'd like 9136 stopped, I've found a used one.", "intent": "cancel_order", "order_id": "9136", "urgency": "normal"}
+{"id": "t2-212", "message": "If it's still in the warehouse, please leave it there.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-213", "message": "Wrong size on 9143, I'll reorder. Please delete this one.", "intent": "cancel_order", "order_id": "9143", "urgency": "normal"}
+{"id": "t2-214", "message": "I can't afford the jacket this month. Can you undo it?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-215", "message": "9150 is taking for ever, so I'm out. Refund it please.", "intent": "cancel_order", "order_id": "9150", "urgency": "normal"}
+{"id": "t2-216", "message": "Never mind the hammock, my neighbour gave me hers.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-217", "message": "Skip the lantern on 9157, everything else is still fine.", "intent": "cancel_order", "order_id": "9157", "urgency": "normal"}
+{"id": "t2-218", "message": "About Sunday's purchase: let's leave it, I've thought better of it.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-219", "message": "9164 was my toddler playing with my phone. Sorry! Please ignore it.", "intent": "cancel_order", "order_id": "9164", "urgency": "normal"}
+{"id": "t2-220", "message": "Please don't go ahead with the tent.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-221", "message": "The order says 12 flasks. I meant 1. Can we stop it and start again?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "t2-222", "message": "9171, no thanks, changed my plans.", "intent": "cancel_order", "order_id": "9171", "urgency": "normal"}

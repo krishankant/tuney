@@ -12,6 +12,9 @@ class MlxModel:
         except ImportError:
             raise ModelUnavailable("This model needs MLX, on an Apple Silicon Mac: uv sync --extra mlx") from None
         self.name, self.adapter, self._stream = name, adapter, stream_generate
+        if adapter:
+            from ..train import adapter_sha
+            self.adapter_sha = adapter_sha(adapter)
         self._model, self._tokenizer = load(name, adapter_path=adapter)
 
     def reply(self, messages: list[dict], max_tokens: int) -> tuple[str, str]:

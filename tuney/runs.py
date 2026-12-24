@@ -26,9 +26,11 @@ def sha(value: object) -> str:
     return hashlib.sha256(json.dumps(value, ensure_ascii=False).encode()).hexdigest()[:16]
 
 
-def settings(model, examples: list[Example], shots: list[Example], set_name: str, max_tokens: int) -> dict:
-    return {"set": set_name, "model": model.name, "adapter": model.adapter, "shots": len(shots),
-            "prompt_sha": sha(messages("", shots)), "messages_sha": messages_sha(examples), "max_tokens": max_tokens}
+def settings(model, examples: list[Example], shots: list[Example], set_name: str, max_tokens: int,
+             to_messages=messages) -> dict:
+    return {"set": set_name, "model": model.name, "adapter": model.adapter,
+            "adapter_sha": getattr(model, "adapter_sha", None), "shots": len(shots),
+            "prompt_sha": sha(to_messages("", shots)), "messages_sha": messages_sha(examples), "max_tokens": max_tokens}
 
 
 def messages_sha(examples: list[Example]) -> str:
@@ -63,9 +65,9 @@ def load_run(path: Path | str) -> tuple[dict, list[Reply]]:
 
 
 def run(model, examples: list[Example], shots: list[Example], path: Path, *, set_name: str,
-        max_tokens: int = 300) -> None:
+        max_tokens: int = 300, to_messages=messages) -> None:
     """Ask about every message not already answered in `path`, saving each reply as it arrives."""
-    want = settings(model, examples, shots, set_name, max_tokens)
+    want = settings(model, examples, shots, set_name, max_tokens, to_messages)
     header, replies = read(path) if path.exists() else (None, [])
     if header is not None:
         differs = [k for k in want if header.get(k) != want[k]]
@@ -80,5 +82,5 @@ def run(model, examples: list[Example], shots: list[Example], path: Path, *, set
             if e.id in done:
                 continue
             start = time.perf_counter()
-            text, finish = model.reply(messages(e.message, shots), max_tokens)
+            text, finish = model.reply(to_messages(e.message, shots), max_tokens)
             add(asdict(Reply(e.id, text, finish, round(time.perf_counter() - start, 3))))

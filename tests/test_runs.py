@@ -169,3 +169,14 @@ def test_ask_prints_the_reply_and_what_was_read(capsys, fake):
     assert cli.main(["ask", "Where is it?", "--model", "small"]) == 0
     out = capsys.readouterr().out
     assert "```json" in out and json.dumps(json.loads(GOOD)) in out
+
+
+def test_score_can_split_by_intent(capsys):
+    assert cli.main(["score", "--by-intent", "runs/ch01-big-few.jsonl"]) == 0
+    out = capsys.readouterr().out
+    assert "damaged_item" in out and "17" in out
+
+
+def test_score_of_a_folder_is_a_plain_message(capsys):
+    assert cli.main(["score", "runs/"]) == 1
+    assert "runs" in capsys.readouterr().err

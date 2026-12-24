@@ -79,6 +79,13 @@ def score(examples: list[Example], replies: list[Reply]) -> Score:
     )
 
 
+def by_intent(examples: list[Example], replies: list[Reply]) -> dict[str, Score]:
+    """The same scores, for one kind of message at a time."""
+    rows = matched(examples, replies)
+    return {i: score([e for e, _, _ in rows if e.intent == i], [r for e, r, _ in rows if e.intent == i])
+            for i in INTENTS if any(e.intent == i for e in examples)}
+
+
 def constant_baseline(examples: list[Example]) -> Score:
     """What you'd score by giving every message the same answer: the commonest value of each field."""
     label = {f: Counter(e.label[f] for e in examples).most_common(1)[0][0] for f in FIELDS}

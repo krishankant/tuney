@@ -1,0 +1,28 @@
+{"id": "v2-001", "message": "Our canoe weekend starts tomorrow and the dry bags aren't here. Where's 9501?", "intent": "order_status", "order_id": "9501", "urgency": "high"}
+{"id": "v2-002", "message": "Has 9502 been handed to the courier yet?", "intent": "order_status", "order_id": "9502", "urgency": "normal"}
+{"id": "v2-003", "message": "I can't see my purchase in my account, did it go through?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "v2-004", "message": "What day do you deliver to the islands?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "v2-005", "message": "It's the final day for returning 9503 and I can't find your address.", "intent": "return_request", "order_id": "9503", "urgency": "high"}
+{"id": "v2-006", "message": "You're collecting my return at 4 today, right? I go away tonight.", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "v2-007", "message": "The cap makes my ears look silly. Refund please!", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "v2-008", "message": "Can 9504 be swapped for the same thing in red?", "intent": "return_request", "order_id": "9504", "urgency": "normal"}
+{"id": "v2-009", "message": "I have a spare tent now, may I send 9505 back?", "intent": "return_request", "order_id": "9505", "urgency": "normal"}
+{"id": "v2-010", "message": "The tent heater scorched my sleeping bag and filled the place with smoke.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "v2-011", "message": "9506 has a buckle missing.", "intent": "damaged_item", "order_id": "9506", "urgency": "normal"}
+{"id": "v2-012", "message": "The clip on my bottle snapped off on day one.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "v2-013", "message": "The scales I got say everything weighs nothing.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "v2-014", "message": "9507 came with the box torn open and a broken plate.", "intent": "damaged_item", "order_id": "9507", "urgency": "normal"}
+{"id": "v2-015", "message": "9508 is a summer jacket, I chose the winter one, and I'm off to Finland on Friday.", "intent": "wrong_item", "order_id": "9508", "urgency": "high"}
+{"id": "v2-016", "message": "I asked for a compass and you've sent a whistle.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "v2-017", "message": "9509: two forks, no knife. The set should have one of each.", "intent": "wrong_item", "order_id": "9509", "urgency": "normal"}
+{"id": "v2-018", "message": "These laces are 90 cm. I ordered 150 cm.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "v2-019", "message": "The wool hat turned out to be a baby's one, mine should be adult.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "v2-020", "message": "Which crampons do I need for tomorrow's ice climb?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "v2-021", "message": "Do you make a cover for the tent in 9510?", "intent": "product_question", "order_id": "9510", "urgency": "normal"}
+{"id": "v2-022", "message": "Can children use the small axe?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "v2-023", "message": "How often should I wax my boots?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "v2-024", "message": "9511 leaves you at 1 pm and I've broken my leg. Please keep it.", "intent": "cancel_order", "order_id": "9511", "urgency": "high"}
+{"id": "v2-025", "message": "Please remove my name from the pre-order list for the new lamp.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "v2-026", "message": "9512 isn't wanted now, my brother lent me his.", "intent": "cancel_order", "order_id": "9512", "urgency": "normal"}
+{"id": "v2-027", "message": "I hit order by accident while looking. Can you ignore it?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "v2-028", "message": "We're staying at home this summer, so leave out the tent in 9513 and refund it.", "intent": "cancel_order", "order_id": "9513", "urgency": "normal"}
