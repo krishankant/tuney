@@ -4,10 +4,17 @@ version = "0.1.0"
 description = "tuney: the lab for the tuney course on fine-tuning small language models"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "httpx>=0.28",
+]
 
 [project.scripts]
 tuney = "tuney.cli:main"
+
+[project.optional-dependencies]
+mlx = [
+    "mlx-lm==0.32.2 ; platform_machine == 'arm64' and sys_platform == 'darwin'",
+]
 
 [dependency-groups]
 dev = ["pytest>=9.2"]

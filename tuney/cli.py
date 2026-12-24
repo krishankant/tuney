@@ -3,11 +3,21 @@
 from __future__ import annotations
 
 import argparse
+import json
+import re
+import statistics
 import sys
 from pathlib import Path
 
 from .data import DATA, DataError, load
 from .data.check import balance, leaks
+from .grade import Score, constant_baseline, correct, paired, parse_reply, score, wilson
+from .models import ModelUnavailable, open_model
+from .prompt import fixed_shots, messages
+from .runs import RunError, load_run, messages_sha, run
+
+HEAD = f"{'':24} {'all three':>9} {'95% range':>10} {'intent':>7} {'id':>7} {'urgency':>7} {'urgent':>7} {'false':>6} {'cut':>4} {'sec/':>6}"
+HEAD2 = f"{'':24} {'right':>9} {'':>10} {'':>7} {'':>7} {'':>7} {'caught':>7} {'alarms':>6} {'off':>4} {'msg':>6}"
 
 
 def data_files(folder: Path) -> dict[str, Path]:
@@ -30,6 +40,82 @@ def data_check(args) -> int:
     return 1 if found else 0
 
 
+def score_line(name: str, s: Score, seconds: float | None = None) -> str:
+    lo, hi = wilson(s.all_three, s.n)
+    speed = "" if seconds is None else f"{seconds:.2f}"
+    return (f"{name:24} {f'{s.all_three}/{s.n}':>9} {f'{lo:.0%}-{hi:.0%}':>10} {s.intent:>7} {s.order_id:>7} "
+            f"{s.urgency:>7} {f'{s.urgent_caught}/{s.urgent_total}':>7} {s.false_alarms:>6} {s.cut_off:>4} {speed:>6}")
+
+
+def finished_run(path: str):
+    """A saved run with its messages, refusing one that is unfinished or was made from other messages."""
+    header, replies = load_run(path)
+    examples = load(DATA / f"{header['set']}.jsonl")
+    if messages_sha(examples) != header["messages_sha"]:
+        raise RunError(f"{path}: data/{header['set']}.jsonl has different messages now, so this run can't be scored")
+    if len(replies) < len(examples):
+        raise RunError(f"{path}: unfinished, {len(replies)} of {len(examples)} messages answered")
+    return header, examples, replies
+
+
+def run_line(path: str) -> str:
+    _, examples, replies = finished_run(path)
+    return score_line(Path(path).stem, score(examples, replies), statistics.median(r.seconds for r in replies))
+
+
+def ask(args) -> int:
+    shots = fixed_shots() if args.shots == "few" else []
+    text, finish = open_model(args.model, args.adapter).reply(messages(args.text, shots), args.max_tokens)
+    print(text)
+    print(f"-- read as: {json.dumps(parse_reply(text).label)}" + (" (cut off)" if finish == "length" else ""))
+    return 0
+
+
+def evaluate(args) -> int:
+    if args.set == "final" and not args.final:
+        print("The final test set is sealed: only a chapter's final result may use it. Add --final if this is one.",
+              file=sys.stderr)
+        return 2
+    if not re.fullmatch(r"\w[\w.-]*", args.out):
+        print(f"--out must be a plain name, not {args.out!r}", file=sys.stderr)
+        return 2
+    path = Path(args.runs) / f"{args.out}.jsonl"
+    examples = load(DATA / f"{args.set}.jsonl")
+    shots = fixed_shots() if args.shots == "few" else []
+    run(open_model(args.model, args.adapter), examples, shots, path, set_name=args.set, max_tokens=args.max_tokens)
+    print(HEAD, HEAD2, run_line(str(path)), sep="\n")
+    return 0
+
+
+def show_scores(args) -> int:
+    last = None
+    for path in args.files:
+        line = run_line(path)
+        header, examples, _ = finished_run(path)
+        if header["set"] != last:
+            last = header["set"]
+            print(f"set: {last}", HEAD, HEAD2, score_line("always the same answer", constant_baseline(examples)), sep="\n")
+        print(line)
+        if args.confusion:
+            _, examples, replies = finished_run(path)
+            for (real, said), n in sorted(score(examples, replies).confusion.items()):
+                if real != said:
+                    print(f"    {n:>3} x {real} answered as {said}")
+    return 0
+
+
+def compare(args) -> int:
+    (ha, xs, ra), (hb, _, rb) = finished_run(args.a), finished_run(args.b)
+    if (ha["set"], ha["messages_sha"]) != (hb["set"], hb["messages_sha"]):
+        raise RunError(f"these runs used different sets: {ha['set']} and {hb['set']}")
+    result = paired(correct(xs, ra), correct(xs, rb))
+    a, b = Path(args.a).stem, Path(args.b).stem
+    print(f"only {a} right: {result.only_a}", f"only {b} right: {result.only_b}", f"p = {result.p:.4f}", sep="\n")
+    better = a if result.only_a > result.only_b else b
+    print(f"{better} is better on these messages" if result.p < 0.05 else "can't tell them apart on these messages")
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     p = argparse.ArgumentParser(prog="tuney", description="The lab for the tuney course.")
     sub = p.add_subparsers(required=True, metavar="command")
@@ -37,6 +123,35 @@ def parser() -> argparse.ArgumentParser:
     check = data.add_parser("check", help="balance, and leaks between sets")
     check.add_argument("--dir", default=str(DATA))
     check.set_defaults(run=data_check)
+
+    def model_options(q) -> None:
+        q.add_argument("--model", default="small", help="small, big, mlx:REPO or ollama:NAME")
+        q.add_argument("--adapter", help="folder of a trained adapter (mlx models)")
+        q.add_argument("--shots", choices=["zero", "few"], default="zero", help="few: show six worked examples first")
+        q.add_argument("--max-tokens", type=int, default=300)
+
+    q = sub.add_parser("ask", help="label one message")
+    q.add_argument("text")
+    model_options(q)
+    q.set_defaults(run=ask)
+
+    q = sub.add_parser("eval", help="label a whole set, saving every reply")
+    model_options(q)
+    q.add_argument("--set", default="dev", choices=["dev", "valid", "final"])
+    q.add_argument("--final", action="store_true", help="unseal the final test set")
+    q.add_argument("--out", required=True, help="name of the run file")
+    q.add_argument("--runs", default="runs", help="folder for run files")
+    q.set_defaults(run=evaluate)
+
+    q = sub.add_parser("score", help="score saved runs, without a model")
+    q.add_argument("files", nargs="+")
+    q.add_argument("--confusion", action="store_true", help="also list which intents were mixed up")
+    q.set_defaults(run=show_scores)
+
+    q = sub.add_parser("compare", help="is one run really better than another?")
+    q.add_argument("a")
+    q.add_argument("b")
+    q.set_defaults(run=compare)
     return p
 
 
@@ -44,6 +159,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser().parse_args(argv)
     try:
         return args.run(args)
-    except DataError as e:
+    except (DataError, RunError, ModelUnavailable, ValueError, FileNotFoundError) as e:
         print(e, file=sys.stderr)
         return 1
+    except KeyboardInterrupt:
+        print("\nStopped. Run the same command again to carry on.", file=sys.stderr)
+        return 130
