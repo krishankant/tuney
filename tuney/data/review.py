@@ -2,10 +2,10 @@
 
 from __future__ import annotations
 
-import json
 from dataclasses import asdict, dataclass, replace
 from pathlib import Path
 
+from ..lines import DamagedFile, adding_to, read_lines
 from . import FIELDS, INTENTS, DataError, Example, problem
 
 
@@ -18,34 +18,34 @@ class Status:
 
 
 def read_decisions(path: Path) -> list[dict]:
-    """Rows of {"id", "label"}; a label of null means skipped for now."""
+    """Rows of {"id", "message", "label"}; a label of null means skipped for now."""
     if not path.exists():
         return []
-    rows = []
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        try:
-            row = json.loads(line)
-        except ValueError:
-            row = None
-        if not isinstance(row, dict) or set(row) != {"id", "label"}:
+    try:
+        rows = read_lines(path, '{"id"')
+    except DamagedFile as e:
+        raise DataError(f"not a review file, or a damaged one: {e}") from None
+    for n, row in rows:
+        if not isinstance(row, dict) or set(row) != {"id", "message", "label"}:
             raise DataError(f"{path}:{n}: not a review decision")
-        rows.append(row)
-    return rows
+    return [row for _, row in rows]
 
 
 def latest(examples: list[Example], decisions: list[dict]) -> dict[str, dict | None]:
+    """The last decision for each message. One made about different wording doesn't count."""
     by_id, out = {e.id: e for e in examples}, {}
     for d in decisions:
         if d["id"] not in by_id:
             raise DataError(f"review decision for unknown message {d['id']!r}")
-        label = d["label"]
+        label, e = d["label"], by_id[d["id"]]
         if label is not None:
             why = ("a label needs " + ", ".join(FIELDS)
                    if not isinstance(label, dict) or set(label) != set(FIELDS)
-                   else problem({**asdict(by_id[d["id"]]), **label}))
+                   else problem({**asdict(e), **label}))
             if why:
                 raise DataError(f"review decision for {d['id']}: {why}")
-        out[d["id"]] = label
+        if d["message"] == e.message:
+            out[d["id"]] = label
     return out
 
 
@@ -78,27 +78,56 @@ def ask_order_id(ask) -> str | None:
             return answer
 
 
-def review(examples: list[Example], path: Path, ask=input, say=print) -> None:
-    """Show every message that hasn't been checked. Stopping at any point keeps what was done."""
+def decide(e: Example, n: int, total: int, ask, say) -> Example | str:
+    """The checked label, or "s" (skip), "b" (back) or "q" (quit)."""
+    while True:
+        say(f"\n[{n}/{total}] {e.message}")
+        say(f"  intent: {e.intent}   order id: {e.order_id or 'none'}   urgency: {e.urgency}")
+        choice = ask("  Enter = right, i/o/u = change intent/order id/urgency, b = back, s = skip, q = quit: ").strip().lower()
+        if choice == "":
+            return e
+        if choice in ("s", "b", "q"):
+            return choice
+        if choice == "i":
+            e = replace(e, intent=ask_intent(ask, say))
+        elif choice == "o":
+            e = replace(e, order_id=ask_order_id(ask))
+        elif choice == "u":
+            e = replace(e, urgency="normal" if e.urgency == "high" else "high")
+
+
+def review(examples: list[Example], path: Path, ask=input, say=print, only: str | None = None) -> None:
+    """Show every message that hasn't been checked. Stopping at any point keeps what was done.
+
+    `only` shows one message again, checked or not.
+    """
     labels = latest(examples, read_decisions(path))
-    todo = [(n, e) for n, e in enumerate(examples, 1) if not labels.get(e.id)]
+    passed: set[str] = set()  # skipped in this sitting
+
+    def next_from(start: int) -> int | None:
+        return next((i for i in range(start, len(examples))
+                     if not labels.get(examples[i].id) and examples[i].id not in passed), None)
+
+    if only is None:
+        at = next_from(0)
+    else:
+        at = next((i for i, e in enumerate(examples) if e.id == only), None)
+        if at is None:
+            raise DataError(f"no message with id {only!r}")
     try:
-        with path.open("a", encoding="utf-8") as f:
-            for n, e in todo:
-                now, choice = e, "?"
-                while choice not in ("", "s"):
-                    say(f"\n[{n}/{len(examples)}] {e.message}")
-                    say(f"  intent: {now.intent}   order id: {now.order_id or 'none'}   urgency: {now.urgency}")
-                    choice = ask("  Enter = right, i/o/u = change intent/order id/urgency, s = skip, q = quit: ").strip().lower()
-                    if choice == "q":
-                        return
-                    if choice == "i":
-                        now = replace(now, intent=ask_intent(ask, say))
-                    elif choice == "o":
-                        now = replace(now, order_id=ask_order_id(ask))
-                    elif choice == "u":
-                        now = replace(now, urgency="normal" if now.urgency == "high" else "high")
-                f.write(json.dumps({"id": e.id, "label": None if choice == "s" else now.label}) + "\n")
-                f.flush()
+        with adding_to(path) as add:
+            while at is not None:
+                e = examples[at]
+                got = decide(replace(e, **(labels.get(e.id) or {})), at + 1, len(examples), ask, say)
+                if got == "q":
+                    return
+                if got == "b":
+                    at = max(0, at - 1)
+                    continue
+                if got == "s":
+                    passed.add(e.id)
+                labels[e.id] = None if got == "s" else got.label
+                add({"id": e.id, "message": e.message, "label": labels[e.id]})
+                at = None if only else next_from(at + 1)
     except (KeyboardInterrupt, EOFError):
         say("")

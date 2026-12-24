@@ -106,3 +106,10 @@ def test_set_sizes_and_mix():
     assert dev["n"] == 98 and final["n"] == 150
     assert set(final["intent"].values()) == {25}
     assert final["urgency"]["high"] >= 45 and final["no_order_id"] == 60
+
+
+@pytest.mark.parametrize("char", ["\u2028", "\u0085"])
+def test_unusual_line_characters_in_a_message_are_kept(tmp_path, char):
+    p = tmp_path / "d.jsonl"
+    p.write_text(json.dumps({**GOOD, "message": f"a{char}b"}, ensure_ascii=False) + "\n", encoding="utf-8")
+    assert load(p)[0].message == f"a{char}b"

@@ -27,7 +27,8 @@ def data_files(folder: Path) -> dict[str, Path]:
 
 
 def data_check(args) -> int:
-    sets = {name: load(p) for name, p in data_files(Path(args.dir)).items()}
+    folder = Path(args.dir)
+    sets = {name: load_set(name, folder) for name in data_files(folder)}
     if not sets:
         print(f"no data files in {args.dir}")
         return 1
@@ -50,11 +51,12 @@ def set_status(name: str):
 def data_review(args) -> int:
     folder = sets_on_disk.DATA
     print("Rules: data/LABELLING.md. Judge by the rules, not by the label shown.")
-    review(load(folder / f"{args.set}.jsonl"), folder / f"{args.set}.review.jsonl", ask=input)
+    review(load(folder / f"{args.set}.jsonl"), folder / f"{args.set}.review.jsonl", ask=input, only=args.id)
     s = set_status(args.set)
     print(f"{s.checked} of {s.total} checked, {s.changed} changed, {s.skipped} skipped")
     if s.checked < s.total:
         print(f"Carry on any time with: uv run tuney data review {args.set}")
+    print(f"To look at one again: uv run tuney data review {args.set} --id {args.set}-001")
     return 0
 
 
@@ -147,6 +149,7 @@ def parser() -> argparse.ArgumentParser:
     check.set_defaults(run=data_check)
     look = data.add_parser("review", help="check the proposed labels, one message at a time")
     look.add_argument("set", choices=["final", "dev", "valid"])
+    look.add_argument("--id", help="check this one message again")
     look.set_defaults(run=data_review)
 
     def model_options(q) -> None:

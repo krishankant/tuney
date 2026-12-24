@@ -77,11 +77,12 @@ def test_skipped_messages_come_back(tmp_path):
 
 
 def test_last_decision_for_a_message_wins():
-    a, b = ({"id": "f-0", "label": {**XS[0].label, "urgency": u}} for u in ("high", "normal"))
+    a, b = ({"id": "f-0", "message": "message 0", "label": {**XS[0].label, "urgency": u}} for u in ("high", "normal"))
     assert apply_review(XS, [a, b])[0].urgency == "normal"
 
 
-@pytest.mark.parametrize("row", ['{"id": "f-9", "label": null}', '{"id": "f-0", "label": {"intent": "x"}}', "oops", "[]"])
+@pytest.mark.parametrize("row", ['{"id": "f-9", "message": "x", "label": null}', '{"id": "f-0", "message": "message 0", "label": {"intent": "x"}}',
+                                 "oops", "[]", '{"id": "f-0", "label": null}'])
 def test_a_damaged_review_file_is_refused(tmp_path, row):
     p = tmp_path / "f.review.jsonl"
     p.write_text(row + "\n")
@@ -93,7 +94,7 @@ def test_corrections_reach_everything_that_reads_the_set(tmp_path, monkeypatch):
     monkeypatch.setattr(data, "DATA", tmp_path)
     (tmp_path / "f.jsonl").write_text("".join(e.to_json() + "\n" for e in XS))
     assert load_set("f") == XS
-    row = {"id": "f-1", "label": {**XS[1].label, "urgency": "high"}}
+    row = {"id": "f-1", "message": "message 1", "label": {**XS[1].label, "urgency": "high"}}
     (tmp_path / "f.review.jsonl").write_text(json.dumps(row) + "\n")
     assert [e.urgency for e in load_set("f")] == ["normal", "high", "normal"]
 
@@ -113,3 +114,62 @@ def test_review_command_reports_progress(tmp_path, monkeypatch, capsys):
     monkeypatch.setattr("builtins.input", keys("", "q"))
     assert cli.main(["data", "review", "final"]) == 0
     assert "1 of 3 checked" in capsys.readouterr().out
+
+
+@pytest.mark.parametrize("cut", [0, 1, 10, 60])
+def test_a_file_cut_off_mid_line_can_be_carried_on(tmp_path, cut):
+    p = tmp_path / "f.review.jsonl"
+    review(XS, p, keys("", "", "q"), quiet)
+    p.write_bytes(p.read_bytes()[:-1 - cut])
+    for _ in range(2):  # and again after that
+        done = review_status(XS, p).checked
+        review(XS, p, keys(*[""] * (3 - done)), quiet)
+        assert review_status(XS, p).checked == 3
+
+
+def test_b_goes_back_to_fix_a_slip(tmp_path):
+    p = tmp_path / "f.review.jsonl"
+    ask = keys("", "b", "u", "", "", "")
+    review(XS, p, ask, quiet)
+    assert [e.urgency for e in apply_review(XS, read_decisions(p))] == ["high", "normal", "normal"]
+    assert ask.left == [] and review_status(XS, p).checked == 3
+
+
+def test_b_works_after_a_restart_and_shows_the_label_as_corrected(tmp_path):
+    p = tmp_path / "f.review.jsonl"
+    review(XS, p, keys("u", "", "q"), quiet)
+    shown = []
+    review(XS, p, keys("b", "q"), lambda *a: shown.append(" ".join(map(str, a))))
+    assert any("message 0" in s for s in shown) and "urgency: high" in shown[-1]
+
+
+def test_b_on_the_first_message_stays_there(tmp_path):
+    p = tmp_path / "f.review.jsonl"
+    review(XS, p, keys("b", "", "q"), quiet)
+    assert review_status(XS, p).checked == 1
+
+
+def test_one_message_can_be_checked_again_by_id(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(data, "DATA", tmp_path)
+    (tmp_path / "final.jsonl").write_text("".join(e.to_json() + "\n" for e in XS))
+    monkeypatch.setattr("builtins.input", keys("", "", ""))
+    cli.main(["data", "review", "final"])
+    monkeypatch.setattr("builtins.input", keys("u", ""))
+    assert cli.main(["data", "review", "final", "--id", "f-1"]) == 0
+    assert [e.urgency for e in load_set("final")] == ["normal", "high", "normal"]
+    assert cli.main(["data", "review", "final", "--id", "nope"]) == 1
+
+
+def test_a_reworded_message_must_be_checked_again(tmp_path):
+    p = tmp_path / "f.review.jsonl"
+    review(XS, p, keys("u", "", "", ""), quiet)
+    changed = [Example("f-0", "something else", "order_status", None, "normal"), *XS[1:]]
+    assert review_status(changed, p).checked == 2
+    assert apply_review(changed, read_decisions(p)) == changed
+
+
+def test_data_check_counts_corrected_labels(tmp_path, capsys):
+    (tmp_path / "f.jsonl").write_text("".join(e.to_json() + "\n" for e in XS))
+    review(XS, tmp_path / "f.review.jsonl", keys("u", "", "q"), quiet)
+    assert cli.main(["data", "check", "--dir", str(tmp_path)]) == 0
+    assert "f: 3 messages, 1 urgent" in capsys.readouterr().out

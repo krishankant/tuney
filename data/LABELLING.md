@@ -13,6 +13,13 @@ Every message gets three labels. When a message is unclear, follow the rules her
 | `product_question` | asks about a product, its care or its use | "Is it waterproof?" · "How do I clean the boots from 1488?" |
 | `cancel_order` | wants an order, or part of one, stopped before it is sent | "Cancel 1083." · "Take the stove off my order before it ships." |
 
+Some cases that are easy to get wrong:
+- **Where is my refund, or did my return arrive?** `return_request`.
+- **Part of an order hasn't come:** `order_status`.
+- **What does the warranty cover?** `product_question`.
+- **It isn't like the picture, but it is the item they ordered:** `return_request`.
+- **Someone else's name or order number is on the parcel:** `wrong_item`.
+
 **If two fit, label the cause.** Broken and wants a refund: `damaged_item`. Wrong item and wants to swap: `wrong_item`. Late, so wants to cancel: `cancel_order`, because that is what we must do now.
 
 ## `order_id`: the order number
@@ -24,9 +31,10 @@ Every message gets three labels. When a message is unclear, follow the rules her
 
 `high` when at least one of these is true:
 - **The customer needs something by a time in the next few days:** "we leave on Saturday" · "cancel it before noon".
-- **Someone could get hurt:** "it's leaking gas" · "the buckle came loose while climbing".
+- **The customer describes a danger:** someone was hurt or nearly hurt; there is fire, gas, fumes or fuel; or kit that keeps people safe has failed, such as a rope, harness, helmet or lifejacket. "It's leaking gas" · "the buckle came loose while climbing".
 
 Everything else is `normal`:
 - **Time already waited isn't urgent:** "it's been nine days" · "I ordered on Monday".
 - **Tone isn't urgent:** "This is ridiculous!!!" · "Please help ASAP" with no date or danger.
+- **A danger you have to imagine isn't urgent:** "the kettle handle came off" · "can I use this stove in a tent porch?"
 - **A far-off date isn't urgent:** "our trip is in three months" · "I need it for next summer".

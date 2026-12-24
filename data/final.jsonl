@@ -15,7 +15,7 @@
 {"id": "final-015", "message": "6003 is a present that didn't fit. What do I do next?", "intent": "return_request", "order_id": "6003", "urgency": "normal"}
 {"id": "final-016", "message": "pls dont post my order i want to pick different colours", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
 {"id": "final-017", "message": "Bought a thermos. Coffee's cold in an hour. Is mine faulty?", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
-{"id": "final-018", "message": "6097 smells strongly of petrol. I haven't used it, it came like that.", "intent": "damaged_item", "order_id": "6097", "urgency": "normal"}
+{"id": "final-018", "message": "6097 smells strongly of petrol. I haven't used it, it came like that.", "intent": "damaged_item", "order_id": "6097", "urgency": "high"}
 {"id": "final-019", "message": "The mat in 6018 is fine but too thick for my bag, I'd like my money back.", "intent": "return_request", "order_id": "6018", "urgency": "normal"}
 {"id": "final-020", "message": "6007 was supposed to be the grey tent. This one is bright pink.", "intent": "wrong_item", "order_id": "6007", "urgency": "normal"}
 {"id": "final-021", "message": "Do the walking poles fold small enough for a suitcase?", "intent": "product_question", "order_id": null, "urgency": "normal"}

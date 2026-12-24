@@ -51,7 +51,7 @@ def problem(row: object) -> str | None:
 
 def load(path: Path | str) -> list[Example]:
     path, out, seen = Path(path), [], set()
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
+    for n, line in enumerate(path.read_text(encoding="utf-8").split("\n"), 1):
         if not line.strip():
             continue
         try:
@@ -66,7 +66,8 @@ def load(path: Path | str) -> list[Example]:
     return out
 
 
-def load_set(name: str) -> list[Example]:
+def load_set(name: str, folder: Path | None = None) -> list[Example]:
     """A named set from data/, with any corrections from its label review applied."""
     from .review import apply_review, read_decisions
-    return apply_review(load(DATA / f"{name}.jsonl"), read_decisions(DATA / f"{name}.review.jsonl"))
+    folder = folder or DATA
+    return apply_review(load(folder / f"{name}.jsonl"), read_decisions(folder / f"{name}.review.jsonl"))

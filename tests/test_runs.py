@@ -82,6 +82,25 @@ def test_a_broken_line_in_the_middle_is_an_error(tmp_path):
         load_run(p)
 
 
+@pytest.mark.parametrize("char", ["\u2028", "\u0085", "\x0c", "\r"])
+def test_unusual_line_characters_in_a_reply_are_kept(tmp_path, char):
+    p = tmp_path / "r.jsonl"
+    run(FakeModel([(f"a{char}b", "stop")] * 5), XS, [], p, set_name="dev")
+    assert [r.text for r in load_run(p)[1]] == [f"a{char}b"] * 5
+
+
+def test_a_run_can_be_cut_anywhere_twice_and_still_finish(tmp_path):
+    p = tmp_path / "r.jsonl"
+    run(FakeModel([(GOOD, "stop")]), XS[:1], [], p, set_name="dev")
+    whole = p.read_bytes()
+    for cut in range(len(whole)):
+        for extra in (b"", b"\n", b'\n{"resu', b'\n{"resumed": true}'):
+            p.write_bytes(whole[:cut] + extra)
+            for _ in range(2):
+                run(FakeModel([(GOOD, "stop")]), XS[:1], [], p, set_name="dev")
+                assert ids(p) == ["d-0"], (cut, extra)
+
+
 # the commands
 
 @pytest.fixture

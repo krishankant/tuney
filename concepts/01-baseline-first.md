@@ -87,7 +87,7 @@ ch01-big-few                 52/98    43%-63%      74      98      73   18/23   
 **How to read it:**
 - **“Always the same answer”** gives every message the commonest value of each field. It gets 75 of 98 urgencies right while catching no urgent message at all. Remember that when an urgency score looks good.
 - **The small model struggles.** Six examples took it from 18 to 21, which could easily be chance.
-- **The bigger model with examples is best:** 52 of 98. It reads every order id correctly, and still gets almost half the messages wrong somewhere.
+- **The bigger model with examples is best:** 52 of 98. It reads every order id correctly, and still gets almost half the messages wrong somewhere. It isn't best at everything: it caught 18 of 23 urgent messages, while the same model without examples caught 21, at the cost of 33 false alarms instead of 20.
 
 ### Trap 1: the reply limit
 
@@ -169,7 +169,7 @@ Three patterns stand out:
 - **A real danger can sound calm.** “My son's helmet from 7160 split when he bumped his head” was called `normal`.
 - **A question sounds like a product question.** “Who is the courier for 5461?” is about an order.
 
-The small model has a stranger habit: **it copies or invents order numbers.** Without examples it wrote `123456` for 18 messages that contained no such number. With examples it wrote `3371` for 11 of them, a number taken from one of the examples in its prompt.
+The small model has a stranger habit: **it copies or invents order numbers.** Without examples it wrote `123456` for 18 messages that contained no such number. With examples it wrote `3371` for 11 messages that don't contain it: the number comes from one of the examples in its prompt.
 
 ### The number to beat
 

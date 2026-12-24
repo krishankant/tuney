@@ -60,7 +60,7 @@ Nothing here needs a model, so it runs on any computer.
 
 Is this message urgent? *“It's been nine days. What's happening with 5012?”* The customer is annoyed, but names no deadline and no danger. Two people could easily disagree, and then the model would learn a mixture of both opinions.
 
-So `data/LABELLING.md` settles it before any labelling: `high` means the customer needs something in the next few days, or someone could get hurt. Time already waited doesn't count, and neither does an angry tone. That message is `normal`.
+So `data/LABELLING.md` settles it before any labelling: `high` means the customer needs something in the next few days, or describes a danger. Time already waited doesn't count, and neither does an angry tone. That message is `normal`.
 
 Rules also settle the overlaps. *“It arrived cracked, I want a refund”* is about damage and a refund. The rule is to label the cause, so it's `damaged_item`.
 
@@ -88,7 +88,7 @@ uv run tuney data check
 ```text
 dev: 98 messages, 23 urgent, 42 without an order id
    cancel_order 17, damaged_item 17, order_status 16, product_question 16, return_request 16, wrong_item 16
-final: 150 messages, 46 urgent, 60 without an order id
+final: 150 messages, 47 urgent, 60 without an order id
    cancel_order 25, damaged_item 25, order_status 25, product_question 25, return_request 25, wrong_item 25
 train-v1: 102 messages, 20 urgent, 40 without an order id
    cancel_order 17, damaged_item 17, order_status 17, product_question 17, return_request 17, wrong_item 17
@@ -120,7 +120,7 @@ Here's the exam-paper mistake. To show it clearly, we use **Copycat**, a labelle
         nearest = max(self.examples, key=lambda e: similarity(message, e.message))  # a tie goes to the earlier one
 ```
 
-The script slips 20 of the 98 dev messages into the training data, changing only the order number:
+The script slips 20 of the 98 dev messages into the training data. Twelve of them have an order number, and it changes that number:
 
 ```bash
 uv run python examples/ch02/leak.py
@@ -149,7 +149,7 @@ With a real model a leak is worse, because you wouldn't know. The score goes up 
 
 ### Step 6: catch it
 
-The copies have new order numbers, so a check for identical messages would miss them. Our check ignores which digits a number has, ignores case and punctuation, and then compares three-letter groups:
+Twelve of the 20 copies have a new order number, so a check for identical messages would miss those. Our check ignores which digits a number has, ignores case and punctuation, and then compares three-letter groups:
 
 ```python title="tuney/data/check.py"
 def similarity(a: str, b: str) -> float:

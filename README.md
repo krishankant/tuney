@@ -17,6 +17,6 @@ uv run tuney data check    # the labelled messages: balance, and leaks between s
 | `uv run tuney score FILE…` | score saved replies, without a model; `--confusion` | 01 |
 | `uv run tuney compare A B` | is one run really better than another? | 01 |
 | `uv run tuney data check` | balance, and leaks between sets | 02 |
-| `uv run tuney data review final` | check the proposed labels, one message at a time | 02 |
+| `uv run tuney data review final` | check the proposed labels, one message at a time; `--id` to look at one again | 02 |
 
 The first trial of the idea is kept in [`trial/`](trial/README.md). Status: chapters 00–02 ready.

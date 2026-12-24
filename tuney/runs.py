@@ -14,9 +14,8 @@ from pathlib import Path
 
 from .data import Example
 from .grade import Reply
+from .lines import DamagedFile, adding_to, read_lines
 from .prompt import messages
-
-RESUMED = {"resumed": True}  # follows a line that was cut off when a run was interrupted
 
 
 class RunError(Exception):
@@ -38,29 +37,21 @@ def messages_sha(examples: list[Example]) -> str:
 
 
 def read(path: Path) -> tuple[dict | None, list[Reply]]:
-    header, replies, lines = None, [], path.read_text(encoding="utf-8", errors="replace").splitlines()
-    rows: list[object] = []
-    for line in lines:
+    try:
+        rows = read_lines(path, '{"set"')
+    except DamagedFile as e:
+        raise RunError(f"not a run file, or a damaged one: {e}") from None
+    if not rows:
+        return None, []
+    (_, header), *rest = rows
+    if not isinstance(header, dict) or "messages_sha" not in header:
+        raise RunError(f"{path}: not a run file")
+    replies = []
+    for n, row in rest:
         try:
-            rows.append(json.loads(line))
-        except ValueError:
-            rows.append(None)
-    for n, row in enumerate(rows):
-        if row is None:
-            cut_off = n + 1 == len(rows) or rows[n + 1] == RESUMED
-            if not cut_off or (header is None and not lines[n].startswith('{"set"')):
-                raise RunError(f"{path}:{n + 1}: not a run file, or a damaged one")
-        elif row == RESUMED:
-            continue
-        elif header is None:
-            if not isinstance(row, dict) or "messages_sha" not in row:
-                raise RunError(f"{path}: not a run file")
-            header = row
-        else:
-            try:
-                replies.append(Reply(**row))
-            except TypeError:
-                raise RunError(f"{path}:{n + 1}: not a run file, or a damaged one") from None
+            replies.append(Reply(**row))
+        except TypeError:
+            raise RunError(f"{path}:{n}: not a run file, or a damaged one") from None
     return header, replies
 
 
@@ -82,15 +73,7 @@ def run(model, examples: list[Example], shots: list[Example], path: Path, *, set
             k = differs[0]
             raise RunError(f"{path} was made with a different {k} ({header.get(k)}, now {want[k]}). Use a new name.")
     done = {r.id for r in replies}
-    old = path.read_bytes() if path.exists() else b""
-    path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("a", encoding="utf-8") as f:
-        def add(row: dict) -> None:
-            f.write(json.dumps(row, ensure_ascii=False) + "\n")
-            f.flush()
-        if old and not old.endswith(b"\n"):
-            f.write("\n")
-            add(RESUMED)
+    with adding_to(path) as add:
         if header is None:
             add(want)
         for e in examples:
