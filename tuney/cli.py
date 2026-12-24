@@ -12,7 +12,7 @@ from pathlib import Path
 from . import data as sets_on_disk
 from .data import DATA, DataError, load, load_set
 from .data.check import balance, leaks
-from .data.review import review, review_status
+from .data.review import accept_rest, review, review_status
 from .grade import Score, constant_baseline, correct, paired, parse_reply, score, wilson
 from .models import ModelUnavailable, open_model
 from .prompt import fixed_shots, messages
@@ -50,10 +50,15 @@ def set_status(name: str):
 
 def data_review(args) -> int:
     folder = sets_on_disk.DATA
-    print("Rules: data/LABELLING.md. Judge by the rules, not by the label shown.")
-    review(load(folder / f"{args.set}.jsonl"), folder / f"{args.set}.review.jsonl", ask=input, only=args.id)
+    examples, path = load(folder / f"{args.set}.jsonl"), folder / f"{args.set}.review.jsonl"
+    if args.accept_rest:
+        accept_rest(examples, path)
+    else:
+        print("Rules: data/LABELLING.md. Judge by the rules, not by the label shown.")
+        review(examples, path, ask=input, only=args.id)
     s = set_status(args.set)
-    print(f"{s.checked} of {s.total} checked, {s.changed} changed, {s.skipped} skipped")
+    print(f"{s.checked} of {s.total} checked, {s.changed} changed, {s.skipped} skipped"
+          + (f", {s.accepted} accepted without an individual check" if s.accepted else ""))
     if s.checked < s.total:
         print(f"Carry on any time with: uv run tuney data review {args.set}")
     print(f"To look at one again: uv run tuney data review {args.set} --id {args.set}-001")
@@ -96,8 +101,9 @@ def evaluate(args) -> int:
         print("The final test set is sealed: only a chapter's final result may use it. Add --final if this is one.",
               file=sys.stderr)
         return 2
-    if args.set == "final" and (s := set_status("final")).checked < s.total:
-        print(f"The final test set is sealed until a person has checked every label: {s.checked} of {s.total} so far.",
+    if args.set == "final" and (s := set_status("final")).checked + s.accepted < s.total:
+        print(f"The final test set is sealed until a person has checked or accepted every label: "
+              f"{s.checked + s.accepted} of {s.total} so far.",
               file=sys.stderr)
         return 2
     if not re.fullmatch(r"\w[\w.-]*", args.out):
@@ -150,6 +156,7 @@ def parser() -> argparse.ArgumentParser:
     look = data.add_parser("review", help="check the proposed labels, one message at a time")
     look.add_argument("set", choices=["final", "dev", "valid"])
     look.add_argument("--id", help="check this one message again")
+    look.add_argument("--accept-rest", action="store_true", help="accept every unchecked label, recorded as unchecked")
     look.set_defaults(run=data_review)
 
     def model_options(q) -> None:

@@ -4,7 +4,8 @@ import pytest
 
 from tuney import cli, data
 from tuney.data import DataError, Example, load_set
-from tuney.data.review import apply_review, read_decisions, review, review_status
+from tuney.models import FakeModel
+from tuney.data.review import accept_rest, apply_review, read_decisions, review, review_status
 
 XS = [Example(f"f-{i}", f"message {i}", "order_status", None, "normal") for i in range(3)]
 
@@ -173,3 +174,53 @@ def test_data_check_counts_corrected_labels(tmp_path, capsys):
     review(XS, tmp_path / "f.review.jsonl", keys("u", "", "q"), quiet)
     assert cli.main(["data", "check", "--dir", str(tmp_path)]) == 0
     assert "f: 3 messages, 1 urgent" in capsys.readouterr().out
+
+
+def test_accepting_the_rest_is_kept_apart_from_checking(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(data, "DATA", tmp_path)
+    (tmp_path / "final.jsonl").write_text("".join(e.to_json() + "\n" for e in XS))
+    monkeypatch.setattr("builtins.input", keys("u", "", "q"))
+    cli.main(["data", "review", "final"])
+    capsys.readouterr()
+    for _ in range(2):  # doing it twice changes nothing
+        assert cli.main(["data", "review", "final", "--accept-rest"]) == 0
+        assert "1 of 3 checked, 1 changed, 0 skipped, 2 accepted without an individual check" in capsys.readouterr().out
+    s = review_status(XS, tmp_path / "final.review.jsonl")
+    assert (s.checked, s.accepted) == (1, 2)
+    assert [e.urgency for e in load_set("final")] == ["high", "normal", "normal"]
+
+
+def test_an_accepted_label_can_still_be_checked_later(tmp_path):
+    p = tmp_path / "f.review.jsonl"
+    accept_rest(XS, p)
+    ask = keys("u", "", "q")
+    review(XS, p, ask, quiet)
+    s = review_status(XS, p)
+    assert (s.checked, s.accepted, s.changed) == (1, 2, 1)
+
+
+def test_an_accepted_label_for_reworded_text_does_not_count(tmp_path):
+    p = tmp_path / "f.review.jsonl"
+    accept_rest(XS, p)
+    changed = [Example("f-0", "something else", "order_status", None, "normal"), *XS[1:]]
+    assert review_status(changed, p).accepted == 2
+
+
+@pytest.mark.parametrize("value", ["false", '"yes"', "1", "null"])
+def test_accepted_must_be_exactly_true(tmp_path, value):
+    p = tmp_path / "f.review.jsonl"
+    row = json.dumps({"id": "f-0", "message": "message 0", "label": XS[0].label})
+    p.write_text(row[:-1] + f', "accepted": {value}}}\n')
+    with pytest.raises(DataError):
+        read_decisions(p)
+
+
+def test_the_final_set_opens_once_every_label_is_checked_or_accepted(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(data, "DATA", tmp_path)
+    (tmp_path / "final.jsonl").write_text("".join(e.to_json() + "\n" for e in XS))
+    review(XS, tmp_path / "final.review.jsonl", keys("", "q"), quiet)
+    monkeypatch.setattr(cli, "open_model", lambda *a: FakeModel([("{}", "stop")] * 3))
+    go = ["eval", "--set", "final", "--final", "--out", "x", "--runs", str(tmp_path / "r")]
+    assert cli.main(go) == 2
+    accept_rest(XS, tmp_path / "final.review.jsonl")
+    assert cli.main(go) == 0

@@ -176,7 +176,11 @@ uv run tuney eval --set final --out peek
 The final test set is sealed: only a chapter's final result may use it. Add --final if this is one.
 ```
 
-A person also has to check all 150 labels before the lab will use them. The messages and labels in this course were drafted by an AI model, and a test is only as good as its answers.
+The set also stays sealed until a person has dealt with every label. The messages and labels in this course were drafted by an AI model, and a test is only as good as its answers. You can check them one at a time with `uv run tuney data review final`, or accept the rest unchecked with `--accept-rest`, which the lab records as exactly that.
+
+**In this course, a person checked 8 of the 150 labels and accepted the other 142 without checking each one.** So an error the model made in drafting the labels could still be there. Keep that in mind when chapter 05 uses this set. If you check them all yourself, your result is worth more than ours.
+
+> If you run `tuney data check` on the finished course, you'll also see `train-v2` and `valid-v2`. Chapter 05 adds those.
 
 ## Self-check
 

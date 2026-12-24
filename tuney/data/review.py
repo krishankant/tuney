@@ -15,10 +15,14 @@ class Status:
     changed: int
     skipped: int
     total: int
+    accepted: int = 0  # taken as they were, without anyone checking each one
 
 
 def read_decisions(path: Path) -> list[dict]:
-    """Rows of {"id", "message", "label"}; a label of null means skipped for now."""
+    """Rows of {"id", "message", "label"}; a label of null means skipped for now.
+
+    `"accepted": true` marks a label that was accepted without an individual check.
+    """
     if not path.exists():
         return []
     try:
@@ -26,12 +30,13 @@ def read_decisions(path: Path) -> list[dict]:
     except DamagedFile as e:
         raise DataError(f"not a review file, or a damaged one: {e}") from None
     for n, row in rows:
-        if not isinstance(row, dict) or set(row) != {"id", "message", "label"}:
+        if (not isinstance(row, dict) or set(row) - {"accepted"} != {"id", "message", "label"}
+                or row.get("accepted", True) is not True):
             raise DataError(f"{path}:{n}: not a review decision")
     return [row for _, row in rows]
 
 
-def latest(examples: list[Example], decisions: list[dict]) -> dict[str, dict | None]:
+def latest(examples: list[Example], decisions: list[dict]) -> dict[str, dict]:
     """The last decision for each message. One made about different wording doesn't count."""
     by_id, out = {e.id: e for e in examples}, {}
     for d in decisions:
@@ -45,20 +50,38 @@ def latest(examples: list[Example], decisions: list[dict]) -> dict[str, dict | N
             if why:
                 raise DataError(f"review decision for {d['id']}: {why}")
         if d["message"] == e.message:
-            out[d["id"]] = label
+            out[d["id"]] = d
     return out
 
 
 def apply_review(examples: list[Example], decisions: list[dict]) -> list[Example]:
-    labels = latest(examples, decisions)
-    return [replace(e, **(labels.get(e.id) or {})) for e in examples]
+    last = latest(examples, decisions)
+    return [replace(e, **label_in(last.get(e.id))) for e in examples]
+
+
+def label_in(decision: dict | None) -> dict:
+    return (decision or {}).get("label") or {}
+
+
+def is_checked(decision: dict | None) -> bool:
+    return bool(label_in(decision)) and not decision.get("accepted")
 
 
 def review_status(examples: list[Example], path: Path) -> Status:
-    labels = latest(examples, read_decisions(path))
-    checked = [e for e in examples if labels.get(e.id)]
-    return Status(len(checked), sum(labels[e.id] != e.label for e in checked),
-                  sum(v is None for v in labels.values()), len(examples))
+    last = latest(examples, read_decisions(path))
+    checked = [e for e in examples if is_checked(last.get(e.id))]
+    return Status(len(checked), sum(label_in(last[e.id]) != e.label for e in checked),
+                  sum(d["label"] is None for d in last.values()), len(examples),
+                  sum(d.get("accepted", False) for d in last.values()))
+
+
+def accept_rest(examples: list[Example], path: Path) -> None:
+    """Accept every label nobody has checked, and record that nobody did."""
+    last = latest(examples, read_decisions(path))
+    with adding_to(path) as add:
+        for e in examples:
+            if not label_in(last.get(e.id)):
+                add({"id": e.id, "message": e.message, "label": e.label, "accepted": True})
 
 
 def ask_intent(ask, say) -> str:
@@ -101,12 +124,12 @@ def review(examples: list[Example], path: Path, ask=input, say=print, only: str 
 
     `only` shows one message again, checked or not.
     """
-    labels = latest(examples, read_decisions(path))
+    last = latest(examples, read_decisions(path))
     passed: set[str] = set()  # skipped in this sitting
 
     def next_from(start: int) -> int | None:
         return next((i for i in range(start, len(examples))
-                     if not labels.get(examples[i].id) and examples[i].id not in passed), None)
+                     if not is_checked(last.get(examples[i].id)) and examples[i].id not in passed), None)
 
     if only is None:
         at = next_from(0)
@@ -118,7 +141,7 @@ def review(examples: list[Example], path: Path, ask=input, say=print, only: str 
         with adding_to(path) as add:
             while at is not None:
                 e = examples[at]
-                got = decide(replace(e, **(labels.get(e.id) or {})), at + 1, len(examples), ask, say)
+                got = decide(replace(e, **label_in(last.get(e.id))), at + 1, len(examples), ask, say)
                 if got == "q":
                     return
                 if got == "b":
@@ -126,8 +149,8 @@ def review(examples: list[Example], path: Path, ask=input, say=print, only: str 
                     continue
                 if got == "s":
                     passed.add(e.id)
-                labels[e.id] = None if got == "s" else got.label
-                add({"id": e.id, "message": e.message, "label": labels[e.id]})
+                last[e.id] = {"id": e.id, "message": e.message, "label": None if got == "s" else got.label}
+                add(last[e.id])
                 at = None if only else next_from(at + 1)
     except (KeyboardInterrupt, EOFError):
         say("")
