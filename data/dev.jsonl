@@ -46,3 +46,53 @@
 {"id": "dev-046", "message": "Please take 5383 off my account before it's dispatched.", "intent": "cancel_order", "order_id": "5383", "urgency": "normal"}
 {"id": "dev-047", "message": "Is it too late to pull my order? It says it ships within the hour.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
 {"id": "dev-048", "message": "Withdraw order 5496 please, I got one as a gift.", "intent": "cancel_order", "order_id": "5496", "urgency": "normal"}
+{"id": "dev-049", "message": "Hiya, any news on 7004? Ordered it for my birthday in June so plenty of time.", "intent": "order_status", "order_id": "7004", "urgency": "normal"}
+{"id": "dev-050", "message": "This is ridiculous!!! Three emails and nobody can tell me where my parcel is", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "dev-051", "message": "7019 was due yesterday. I'm at the trailhead on Sunday morning with or without it.", "intent": "order_status", "order_id": "7019", "urgency": "high"}
+{"id": "dev-052", "message": "Tracking says 7033 was signed for by \"Dave\". There is no Dave here.", "intent": "order_status", "order_id": "7033", "urgency": "normal"}
+{"id": "dev-053", "message": "Will the snowshoes come before the weekend? We drive up on Friday night.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "dev-054", "message": "Could you check whether both parcels for 7048 were sent together?", "intent": "order_status", "order_id": "7048", "urgency": "normal"}
+{"id": "dev-055", "message": "i paid extra for next day and its been 3 days", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "dev-056", "message": "My neighbour got his order after me and mine, 7052, still says packed.", "intent": "order_status", "order_id": "7052", "urgency": "normal"}
+{"id": "dev-057", "message": "Can 7061 go back? The rucksack is lovely but it's too heavy for my mum.", "intent": "return_request", "order_id": "7061", "urgency": "normal"}
+{"id": "dev-058", "message": "What's your policy if I've taken the tags off but not worn it?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "dev-059", "message": "I fly home tomorrow, so I need to hand 7075 back to your courier today.", "intent": "return_request", "order_id": "7075", "urgency": "high"}
+{"id": "dev-060", "message": "I'd like to trade the green beanie from 7080 for the navy one.", "intent": "return_request", "order_id": "7080", "urgency": "normal"}
+{"id": "dev-061", "message": "You took the tent back two weeks ago. When do I see my £240?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "dev-062", "message": "Bought two pairs on 7096 to compare sizes, sending the 43s back.", "intent": "return_request", "order_id": "7096", "urgency": "normal"}
+{"id": "dev-063", "message": "gift from my uncle, not my style, no receipt. can i return it", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "dev-064", "message": "The 30 days on 7103 run out on Wednesday and your returns page won't load.", "intent": "return_request", "order_id": "7103", "urgency": "high"}
+{"id": "dev-065", "message": "Kettle from 7118 whistles fine but the handle came off in my hand.", "intent": "damaged_item", "order_id": "7118", "urgency": "normal"}
+{"id": "dev-066", "message": "The gas canister is hissing and I can't get it to stop.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "dev-067", "message": "I want a refund for 7124, the rain jacket lets in rain.", "intent": "damaged_item", "order_id": "7124", "urgency": "normal"}
+{"id": "dev-068", "message": "7139: pole section 3 of 4 is bent like a banana", "intent": "damaged_item", "order_id": "7139", "urgency": "normal"}
+{"id": "dev-069", "message": "Laces snapped the second time I tied them. Poor quality.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-070", "message": "The head torch from 7141 keeps cutting out and I'm guiding a night walk tomorrow.", "intent": "damaged_item", "order_id": "7141", "urgency": "high"}
+{"id": "dev-071", "message": "There's mould inside the water bladder you sent me, still sealed in its bag.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-072", "message": "Buckle on the 7157 rucksack is cracked. Do you send spare parts?", "intent": "damaged_item", "order_id": "7157", "urgency": "normal"}
+{"id": "dev-073", "message": "My son's helmet from 7160 split when he bumped his head. Please warn other people.", "intent": "damaged_item", "order_id": "7160", "urgency": "high"}
+{"id": "dev-074", "message": "Invoice for 7176 says trekking poles. The box says trekking poles. It's a frying pan.", "intent": "wrong_item", "order_id": "7176", "urgency": "normal"}
+{"id": "dev-075", "message": "Got the ladies' version, needed the men's.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-076", "message": "I'm missing nothing from 7182 but the mat is the short one, not the long one I paid for.", "intent": "wrong_item", "order_id": "7182", "urgency": "normal"}
+{"id": "dev-077", "message": "7199 has 8mm cord in it, I ordered 11mm rope, and the course starts tomorrow at 9.", "intent": "wrong_item", "order_id": "7199", "urgency": "high"}
+{"id": "dev-078", "message": "Can I swap these? I ordered a size 6 and you sent a 9.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "dev-079", "message": "Why have I got two left-hand mittens in 7205", "intent": "wrong_item", "order_id": "7205", "urgency": "normal"}
+{"id": "dev-080", "message": "You sent the wrong map and we set off on the walk this Saturday.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "dev-081", "message": "Order 7213, asked for unscented wipes and these are lavender.", "intent": "wrong_item", "order_id": "7213", "urgency": "normal"}
+{"id": "dev-082", "message": "Would you pick the 45 or the 60 litre for a five day walk?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-083", "message": "I have the stove from 7228. Can I use it inside a tent porch?", "intent": "product_question", "order_id": "7228", "urgency": "normal"}
+{"id": "dev-084", "message": "Does \"3 season\" include a mild winter?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-085", "message": "Heading out this evening. Do these heat packs work below minus 10?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "dev-086", "message": "Do the poles in 7234 come with rubber tips?", "intent": "product_question", "order_id": "7234", "urgency": "normal"}
+{"id": "dev-087", "message": "What's the return on investment of a £400 down jacket over a £90 one, honestly?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-088", "message": "is the blue one the same material as the grey one", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-089", "message": "I'm 5 foot 2. Will the regular sleeping bag be too long?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "dev-090", "message": "Hold fire on 7240 please, my friend is lending me hers.", "intent": "cancel_order", "order_id": "7240", "urgency": "normal"}
+{"id": "dev-091", "message": "I typed 10 instead of 1 for the tent pegs. Can you undo the order?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "dev-092", "message": "7256 is late and I've bought one in town. Just cancel it.", "intent": "cancel_order", "order_id": "7256", "urgency": "normal"}
+{"id": "dev-093", "message": "Cancel 7261 before the 4pm pickup today or it goes to an empty house.", "intent": "cancel_order", "order_id": "7261", "urgency": "high"}
+{"id": "dev-094", "message": "Please drop the lantern from my order and send the rest.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "dev-095", "message": "Is there still time to stop 7277? No drama if not.", "intent": "cancel_order", "order_id": "7277", "urgency": "normal"}
+{"id": "dev-096", "message": "Don't dispatch 7282 tomorrow! I'm in hospital and nobody can sign for it.", "intent": "cancel_order", "order_id": "7282", "urgency": "high"}
+{"id": "dev-097", "message": "I've been charged for a pre-order I no longer want, please end it.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "dev-098", "message": "cancel cancel cancel!!! 7298!!! wrong address!!!", "intent": "cancel_order", "order_id": "7298", "urgency": "normal"}

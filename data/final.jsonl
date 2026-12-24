@@ -1,0 +1,150 @@
+{"id": "final-001", "message": "Is the 10,000 mAh battery enough for a week?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-002", "message": "You've sent a left-handed knife in 6090. I'm right-handed and ordered right-handed.", "intent": "wrong_item", "order_id": "6090", "urgency": "normal"}
+{"id": "final-003", "message": "Can you tell me what stage 6001 is at?", "intent": "order_status", "order_id": "6001", "urgency": "normal"}
+{"id": "final-004", "message": "Doctor says no hiking this year, so 6115 isn't needed.", "intent": "cancel_order", "order_id": "6115", "urgency": "normal"}
+{"id": "final-005", "message": "End my pre-order for the Ridge 3 tent please.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "final-006", "message": "How do I follow my order? I checked out as a guest.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "final-007", "message": "Parcel 6071 is showing in Belgium. I live in Bristol.", "intent": "order_status", "order_id": "6071", "urgency": "normal"}
+{"id": "final-008", "message": "We have the wrong charger for the GPS, and we need it working for Saturday's rescue drill.", "intent": "wrong_item", "order_id": null, "urgency": "high"}
+{"id": "final-009", "message": "where do i print the label for sending 6049 back", "intent": "return_request", "order_id": "6049", "urgency": "normal"}
+{"id": "final-010", "message": "What size tent pegs would replace the ones in 6028?", "intent": "product_question", "order_id": "6028", "urgency": "normal"}
+{"id": "final-011", "message": "My order came but my husband had already bought the same lamp. Who do I talk to?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "final-012", "message": "The compass points south. Confidently.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "final-013", "message": "My parcel had a cookbook in it. I bought a cooker.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "final-014", "message": "Received EU plugs, needed UK ones.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "final-015", "message": "6003 is a present that didn't fit. What do I do next?", "intent": "return_request", "order_id": "6003", "urgency": "normal"}
+{"id": "final-016", "message": "pls dont post my order i want to pick different colours", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "final-017", "message": "Bought a thermos. Coffee's cold in an hour. Is mine faulty?", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "final-018", "message": "6097 smells strongly of petrol. I haven't used it, it came like that.", "intent": "damaged_item", "order_id": "6097", "urgency": "normal"}
+{"id": "final-019", "message": "The mat in 6018 is fine but too thick for my bag, I'd like my money back.", "intent": "return_request", "order_id": "6018", "urgency": "normal"}
+{"id": "final-020", "message": "6007 was supposed to be the grey tent. This one is bright pink.", "intent": "wrong_item", "order_id": "6007", "urgency": "normal"}
+{"id": "final-021", "message": "Do the walking poles fold small enough for a suitcase?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-022", "message": "Lovely lantern in 6136. Shame I ordered a head torch.", "intent": "wrong_item", "order_id": "6136", "urgency": "normal"}
+{"id": "final-023", "message": "The jacket in 6109 looks nothing like it did on my screen, more mustard than yellow. Returning.", "intent": "return_request", "order_id": "6109", "urgency": "normal"}
+{"id": "final-024", "message": "I love the bottle from 6047. Is it safe for boiling water?", "intent": "product_question", "order_id": "6047", "urgency": "normal"}
+{"id": "final-025", "message": "You sent gas for a screw-fit stove, mine is clip-on, 6024. We leave at dawn.", "intent": "wrong_item", "order_id": "6024", "urgency": "high"}
+{"id": "final-026", "message": "What's the warmest hat you sell? I'm going to Norway next winter.", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-027", "message": "Your shop said 6054 has to be posted by 5pm today to count. Which address?", "intent": "return_request", "order_id": "6054", "urgency": "high"}
+{"id": "final-028", "message": "What I got in 6169: trail mix. What I bought: trail shoes.", "intent": "wrong_item", "order_id": "6169", "urgency": "normal"}
+{"id": "final-029", "message": "These aren't the insoles I picked, they're for running shoes.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "final-030", "message": "6077 goes out at 2 o'clock and I need it not to. Please cancel now.", "intent": "cancel_order", "order_id": "6077", "urgency": "high"}
+{"id": "final-031", "message": "My mug came in four pieces.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "final-032", "message": "Do you do free returns or is it £4.99?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "final-033", "message": "asked for matt black got shiny black 6068", "intent": "wrong_item", "order_id": "6068", "urgency": "normal"}
+{"id": "final-034", "message": "6014 - shipped on the 3rd, still no knock on the door.", "intent": "order_status", "order_id": "6014", "urgency": "normal"}
+{"id": "final-035", "message": "The tent in 6036 has a tear in the roof, and rain is forecast for our trip tomorrow.", "intent": "damaged_item", "order_id": "6036", "urgency": "high"}
+{"id": "final-036", "message": "Can I put the socks from 6009 in the dryer?", "intent": "product_question", "order_id": "6009", "urgency": "normal"}
+{"id": "final-037", "message": "Is the 2025 version of the Summit boot wider than the old one?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-038", "message": "Is it worth paying more for titanium?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-039", "message": "I'd like a refund on 6042, the pump doesn't pump.", "intent": "damaged_item", "order_id": "6042", "urgency": "normal"}
+{"id": "final-040", "message": "How tight should the straps be on the baby carrier I bought (order 6064)?", "intent": "product_question", "order_id": "6064", "urgency": "normal"}
+{"id": "final-041", "message": "Our ferry is on Friday morning. Will 6022 make it?", "intent": "order_status", "order_id": "6022", "urgency": "high"}
+{"id": "final-042", "message": "Regretting 6138 a little. It's £300 and I'll hardly use it. Can it go back?", "intent": "return_request", "order_id": "6138", "urgency": "normal"}
+{"id": "final-043", "message": "Refund on 6031 came through £15 short.", "intent": "return_request", "order_id": "6031", "urgency": "normal"}
+{"id": "final-044", "message": "Need to buy a rope this afternoon for a course tomorrow. 9.5 or 10 mm for a beginner?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "final-045", "message": "Which way up does the filter go in the bottle from 6130? I'm drinking river water through it tonight.", "intent": "product_question", "order_id": "6130", "urgency": "high"}
+{"id": "final-046", "message": "Wrong inhaler case and wrong first aid kit in 6151. I need the right kit by tomorrow for a school group.", "intent": "wrong_item", "order_id": "6151", "urgency": "high"}
+{"id": "final-047", "message": "How many days do I get to send something back?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "final-048", "message": "Does the warranty on 6099 cover normal wear?", "intent": "product_question", "order_id": "6099", "urgency": "normal"}
+{"id": "final-049", "message": "I'd like to exchange the bag from 6033, it's the 20 litre and I chose the 30.", "intent": "wrong_item", "order_id": "6033", "urgency": "normal"}
+{"id": "final-050", "message": "Size on the box: 42. Size on the boots: 39. Order 6016.", "intent": "wrong_item", "order_id": "6016", "urgency": "normal"}
+{"id": "final-051", "message": "You're about to ship my order and I'm flying out tomorrow. Please don't, nobody's home.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "final-052", "message": "swap 6121 for next size up pls", "intent": "return_request", "order_id": "6121", "urgency": "normal"}
+{"id": "final-053", "message": "I think you mixed up two orders, I've got a dog coat and I don't have a dog.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "final-054", "message": "The race is on Sunday and 6134 has my shoes in it. Please chase the courier.", "intent": "order_status", "order_id": "6134", "urgency": "high"}
+{"id": "final-055", "message": "Smoke came out of the battery pack from 6011 while it was charging.", "intent": "damaged_item", "order_id": "6011", "urgency": "high"}
+{"id": "final-056", "message": "My little girl swallowed a silica packet from your boot box. Is it poisonous?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "final-057", "message": "Got a tarp with 6144 instead of a groundsheet, and we pitch camp tomorrow night.", "intent": "wrong_item", "order_id": "6144", "urgency": "high"}
+{"id": "final-058", "message": "I'd prefer store credit for the hat in 6066 if a refund isn't possible.", "intent": "return_request", "order_id": "6066", "urgency": "normal"}
+{"id": "final-059", "message": "I need the swap on 6150 done by Friday, the bigger boots are for this weekend's walk.", "intent": "return_request", "order_id": "6150", "urgency": "high"}
+{"id": "final-060", "message": "The kids' waterproofs haven't come and their school trip is the day after tomorrow.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "final-061", "message": "Courier is collecting my 6116 return this afternoon and I still have no label.", "intent": "return_request", "order_id": "6116", "urgency": "high"}
+{"id": "final-062", "message": "Take the 2 mugs off 6056, keep the rest.", "intent": "cancel_order", "order_id": "6056", "urgency": "normal"}
+{"id": "final-063", "message": "I never got a tracking number. Should I have?", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "final-064", "message": "Picked up 6104 and it's the wrong tent. The festival opens on Thursday, what can you do?", "intent": "wrong_item", "order_id": "6104", "urgency": "high"}
+{"id": "final-065", "message": "The stove knob from 6081 came off with the flame still on!", "intent": "damaged_item", "order_id": "6081", "urgency": "high"}
+{"id": "final-066", "message": "Someone says they left it with a neighbour. I've asked all of them. Nothing.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "final-067", "message": "6070 has a child's harness instead of mine and I'm booked to climb tomorrow.", "intent": "wrong_item", "order_id": "6070", "urgency": "high"}
+{"id": "final-068", "message": "Has the backordered part of 6140 come into stock yet?", "intent": "order_status", "order_id": "6140", "urgency": "normal"}
+{"id": "final-069", "message": "Will the waterproof spray work on suede?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-070", "message": "My lifejacket from 6102 didn't inflate when I tested it. We're on the water on Saturday.", "intent": "damaged_item", "order_id": "6102", "urgency": "high"}
+{"id": "final-071", "message": "I've got a carbon monoxide alarm going off next to your tent heater. Is it meant to be used indoors?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "final-072", "message": "I haven't had a dispatch email so I assume I can still cancel?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "final-073", "message": "Returned 6079 on the 1st. It's now the 20th.", "intent": "return_request", "order_id": "6079", "urgency": "normal"}
+{"id": "final-074", "message": "Please kill 6020 before tonight's dispatch, the address is wrong.", "intent": "cancel_order", "order_id": "6020", "urgency": "high"}
+{"id": "final-075", "message": "I have changed my mind about the hammock that came yesterday.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "final-076", "message": "Somebody else's order number is on my box. Mine is 6111.", "intent": "wrong_item", "order_id": "6111", "urgency": "normal"}
+{"id": "final-077", "message": "There is a crack in the lid of the cool box, order 6119, about 10 cm long.", "intent": "damaged_item", "order_id": "6119", "urgency": "normal"}
+{"id": "final-078", "message": "The name on the delivery note in 6051 isn't mine, nor are the trousers.", "intent": "wrong_item", "order_id": "6051", "urgency": "normal"}
+{"id": "final-079", "message": "Can two of the single sleeping bags zip together?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-080", "message": "Do you deliver on Sundays? Mine says \"out for delivery\" and it's Sunday.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "final-081", "message": "Urgent: stop 6161 today, it's a surprise gift going to the wrong house.", "intent": "cancel_order", "order_id": "6161", "urgency": "high"}
+{"id": "final-082", "message": "My card was used without my permission to buy a kayak from you. Don't send it.", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "final-083", "message": "The bank takes the payment for 6100 tomorrow. Cancel it before then, please.", "intent": "cancel_order", "order_id": "6100", "urgency": "high"}
+{"id": "final-084", "message": "The cancel button for 6155 is greyed out and it ships this afternoon. Help.", "intent": "cancel_order", "order_id": "6155", "urgency": "high"}
+{"id": "final-085", "message": "I'm only in the country until Monday. Can someone pick up my return before that?", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "final-086", "message": "Box 6057 was soaked, the maps inside are ruined and our trek starts on Friday.", "intent": "damaged_item", "order_id": "6057", "urgency": "high"}
+{"id": "final-087", "message": "Which is quieter to sleep on, the foam mat or the air mat?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-088", "message": "the light on 6060 only works if you hit it", "intent": "damaged_item", "order_id": "6060", "urgency": "normal"}
+{"id": "final-089", "message": "I'd like to give back 1 of the 3 dry bags I bought.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "final-090", "message": "Found the same jacket for £40 less. Please drop 6093.", "intent": "cancel_order", "order_id": "6093", "urgency": "normal"}
+{"id": "final-091", "message": "The third of the 4 chairs in 6125 has a leg that won't lock.", "intent": "damaged_item", "order_id": "6125", "urgency": "normal"}
+{"id": "final-092", "message": "If 6041 is still going to take six weeks, forget it and refund me.", "intent": "cancel_order", "order_id": "6041", "urgency": "normal"}
+{"id": "final-093", "message": "Stitching on the left glove is coming undone.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "final-094", "message": "Please could I exchange a medium for a large? Never worn.", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "final-095", "message": "Three pairs of socks ordered, three hats delivered.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "final-096", "message": "I was told Tuesday, then Thursday, and now it's the next Tuesday.", "intent": "order_status", "order_id": null, "urgency": "normal"}
+{"id": "final-097", "message": "The colour from the new socks ran and dyed my feet blue.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "final-098", "message": "Your driver left a card for 6059 but the number on it doesn't work.", "intent": "order_status", "order_id": "6059", "urgency": "normal"}
+{"id": "final-099", "message": "The set should have 6 plates, mine has 6 bowls.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "final-100", "message": "After two trips the sleeping bag from 6132 leaks feathers everywhere.", "intent": "damaged_item", "order_id": "6132", "urgency": "normal"}
+{"id": "final-101", "message": "6146 is packed for the noon truck. Pull it off, I can't afford it any more.", "intent": "cancel_order", "order_id": "6146", "urgency": "high"}
+{"id": "final-102", "message": "Could you confirm you've received the trousers I sent back from 6143?", "intent": "return_request", "order_id": "6143", "urgency": "normal"}
+{"id": "final-103", "message": "Never mind about 6128, I'll buy it in the shop.", "intent": "cancel_order", "order_id": "6128", "urgency": "normal"}
+{"id": "final-104", "message": "In 6040 I got last year's model, not the new one on your site.", "intent": "wrong_item", "order_id": "6040", "urgency": "normal"}
+{"id": "final-105", "message": "How many people can the £89 stove cook for?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-106", "message": "I no longer want 6002, please stop it.", "intent": "cancel_order", "order_id": "6002", "urgency": "normal"}
+{"id": "final-107", "message": "Still no crampons. The guide wants our kit checked tomorrow evening!", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "final-108", "message": "Stop my parcel! It leaves this evening and I've just been told we're moving out.", "intent": "cancel_order", "order_id": null, "urgency": "high"}
+{"id": "final-109", "message": "Refund please: 6086 should be wool and the label says polyester.", "intent": "wrong_item", "order_id": "6086", "urgency": "normal"}
+{"id": "final-110", "message": "My flight is tonight. Is the camping knife allowed in checked luggage?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "final-111", "message": "Where are your tents made?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-112", "message": "I go into hospital tomorrow. Can someone collect the 6095 return today?", "intent": "return_request", "order_id": "6095", "urgency": "high"}
+{"id": "final-113", "message": "Is it possible to back out of an order placed this morning?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "final-114", "message": "My mistake, I ordered 6013 in the wrong size. Cancel it and I'll start over.", "intent": "cancel_order", "order_id": "6013", "urgency": "normal"}
+{"id": "final-115", "message": "My daughter cut her hand on a sharp edge sticking out of the camp table.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "final-116", "message": "I'd like to withdraw from the purchase under 6139.", "intent": "cancel_order", "order_id": "6139", "urgency": "normal"}
+{"id": "final-117", "message": "One of the lenses in the 6029 sunglasses has a scratch right across it.", "intent": "damaged_item", "order_id": "6029", "urgency": "normal"}
+{"id": "final-118", "message": "The last day to send back my boots is tomorrow and I've lost the form!", "intent": "return_request", "order_id": null, "urgency": "high"}
+{"id": "final-119", "message": "I've ordered the same thing on 6062 and another one. You can bin 6062.", "intent": "cancel_order", "order_id": "6062", "urgency": "normal"}
+{"id": "final-120", "message": "We're crossing a glacier on Saturday. Are your 10-point crampons enough or do we need 12?", "intent": "product_question", "order_id": null, "urgency": "high"}
+{"id": "final-121", "message": "Need help today: the pump from 6147 has died and it's our only clean water out here.", "intent": "damaged_item", "order_id": "6147", "urgency": "high"}
+{"id": "final-122", "message": "Did 6037 go to my old flat by any chance?", "intent": "order_status", "order_id": "6037", "urgency": "normal"}
+{"id": "final-123", "message": "I move abroad on Thursday and need to return 6026 before I go.", "intent": "return_request", "order_id": "6026", "urgency": "high"}
+{"id": "final-124", "message": "hi whens 6045 coming", "intent": "order_status", "order_id": "6045", "urgency": "normal"}
+{"id": "final-125", "message": "The zip on the tent from 6005 is stuck halfway and won't budge.", "intent": "damaged_item", "order_id": "6005", "urgency": "normal"}
+{"id": "final-126", "message": "The ice axe head from 6166 wobbles. If it had come off on the slope I'd have fallen.", "intent": "damaged_item", "order_id": "6166", "urgency": "high"}
+{"id": "final-127", "message": "6153. Dead on arrival. Won't charge, won't switch on.", "intent": "damaged_item", "order_id": "6153", "urgency": "normal"}
+{"id": "final-128", "message": "6035 can be called off, thank you", "intent": "cancel_order", "order_id": "6035", "urgency": "normal"}
+{"id": "final-129", "message": "A climbing sling you sold me is fraying in the middle. I don't feel safe on it.", "intent": "damaged_item", "order_id": null, "urgency": "high"}
+{"id": "final-130", "message": "Bought the 2-person, wish I'd bought the 3-person. Can I switch?", "intent": "return_request", "order_id": null, "urgency": "normal"}
+{"id": "final-131", "message": "I need 6106 for a wedding present next spring, just making sure it's on its way.", "intent": "order_status", "order_id": "6106", "urgency": "normal"}
+{"id": "final-132", "message": "What does 20D nylon mean?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-133", "message": "No sign of 6158. ASAP please.", "intent": "order_status", "order_id": "6158", "urgency": "normal"}
+{"id": "final-134", "message": "Could you replace the pole from 6074? The locking bit has sheared off.", "intent": "damaged_item", "order_id": "6074", "urgency": "normal"}
+{"id": "final-135", "message": "Where's 6113? It's my only warm bag and I'm camping tonight.", "intent": "order_status", "order_id": "6113", "urgency": "high"}
+{"id": "final-136", "message": "do u have the ridge jacket in kids sizes", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-137", "message": "Are any of your sleeping bags vegan?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-138", "message": "I need to know in the next hour if my parcel is coming today, I have to go to work.", "intent": "order_status", "order_id": null, "urgency": "high"}
+{"id": "final-139", "message": "I'm away from Saturday for a month, so please say 6063 is coming before then.", "intent": "order_status", "order_id": "6063", "urgency": "high"}
+{"id": "final-140", "message": "Six weeks old and the soles are smooth already. That can't be right.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "final-141", "message": "We won't be going camping after all. Can you call off the tent and the stove?", "intent": "cancel_order", "order_id": null, "urgency": "normal"}
+{"id": "final-142", "message": "Tracking for 6092 just says \"exception\" and I set off on Thursday. Is it coming?", "intent": "order_status", "order_id": "6092", "urgency": "high"}
+{"id": "final-143", "message": "I ordered the down jacket on 6122 but this has a synthetic filling.", "intent": "wrong_item", "order_id": "6122", "urgency": "normal"}
+{"id": "final-144", "message": "If 6162 isn't here by Wednesday we go up the mountain without a tent.", "intent": "order_status", "order_id": "6162", "urgency": "high"}
+{"id": "final-145", "message": "Sorry to mess you about, but could 6084 be cancelled?", "intent": "cancel_order", "order_id": "6084", "urgency": "normal"}
+{"id": "final-146", "message": "It's been 12 days since I placed 6127 and I've had 0 updates.", "intent": "order_status", "order_id": "6127", "urgency": "normal"}
+{"id": "final-147", "message": "The gloves from 6088 came. Where are the socks?", "intent": "order_status", "order_id": "6088", "urgency": "normal"}
+{"id": "final-148", "message": "How do you get the smell of smoke out of a tent?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "final-149", "message": "Nothing wrong with the stove from 6083, I just bought a van with a kitchen.", "intent": "return_request", "order_id": "6083", "urgency": "normal"}
+{"id": "final-150", "message": "Wrong size wetsuit came and the triathlon is this Sunday.", "intent": "wrong_item", "order_id": null, "urgency": "high"}

@@ -64,3 +64,9 @@ def load(path: Path | str) -> list[Example]:
         seen.add(row["id"])
         out.append(Example(**row))
     return out
+
+
+def load_set(name: str) -> list[Example]:
+    """A named set from data/, with any corrections from its label review applied."""
+    from .review import apply_review, read_decisions
+    return apply_review(load(DATA / f"{name}.jsonl"), read_decisions(DATA / f"{name}.review.jsonl"))

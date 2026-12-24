@@ -99,3 +99,10 @@ def test_check_command_fails_when_there_is_nothing_to_check(tmp_path, capsys):
     from tuney.cli import main
     assert main(["data", "check", "--dir", str(tmp_path)]) == 1
     assert "no data files" in capsys.readouterr().out
+
+
+def test_set_sizes_and_mix():
+    dev, final = (balance(load(ROOT / "data" / f"{n}.jsonl")) for n in ("dev", "final"))
+    assert dev["n"] == 98 and final["n"] == 150
+    assert set(final["intent"].values()) == {25}
+    assert final["urgency"]["high"] >= 45 and final["no_order_id"] == 60

@@ -9,8 +9,10 @@ import statistics
 import sys
 from pathlib import Path
 
-from .data import DATA, DataError, load
+from . import data as sets_on_disk
+from .data import DATA, DataError, load, load_set
 from .data.check import balance, leaks
+from .data.review import review, review_status
 from .grade import Score, constant_baseline, correct, paired, parse_reply, score, wilson
 from .models import ModelUnavailable, open_model
 from .prompt import fixed_shots, messages
@@ -40,6 +42,22 @@ def data_check(args) -> int:
     return 1 if found else 0
 
 
+def set_status(name: str):
+    folder = sets_on_disk.DATA
+    return review_status(load(folder / f"{name}.jsonl"), folder / f"{name}.review.jsonl")
+
+
+def data_review(args) -> int:
+    folder = sets_on_disk.DATA
+    print("Rules: data/LABELLING.md. Judge by the rules, not by the label shown.")
+    review(load(folder / f"{args.set}.jsonl"), folder / f"{args.set}.review.jsonl", ask=input)
+    s = set_status(args.set)
+    print(f"{s.checked} of {s.total} checked, {s.changed} changed, {s.skipped} skipped")
+    if s.checked < s.total:
+        print(f"Carry on any time with: uv run tuney data review {args.set}")
+    return 0
+
+
 def score_line(name: str, s: Score, seconds: float | None = None) -> str:
     lo, hi = wilson(s.all_three, s.n)
     speed = "" if seconds is None else f"{seconds:.2f}"
@@ -50,7 +68,7 @@ def score_line(name: str, s: Score, seconds: float | None = None) -> str:
 def finished_run(path: str):
     """A saved run with its messages, refusing one that is unfinished or was made from other messages."""
     header, replies = load_run(path)
-    examples = load(DATA / f"{header['set']}.jsonl")
+    examples = load_set(header['set'])
     if messages_sha(examples) != header["messages_sha"]:
         raise RunError(f"{path}: data/{header['set']}.jsonl has different messages now, so this run can't be scored")
     if len(replies) < len(examples):
@@ -76,11 +94,15 @@ def evaluate(args) -> int:
         print("The final test set is sealed: only a chapter's final result may use it. Add --final if this is one.",
               file=sys.stderr)
         return 2
+    if args.set == "final" and (s := set_status("final")).checked < s.total:
+        print(f"The final test set is sealed until a person has checked every label: {s.checked} of {s.total} so far.",
+              file=sys.stderr)
+        return 2
     if not re.fullmatch(r"\w[\w.-]*", args.out):
         print(f"--out must be a plain name, not {args.out!r}", file=sys.stderr)
         return 2
     path = Path(args.runs) / f"{args.out}.jsonl"
-    examples = load(DATA / f"{args.set}.jsonl")
+    examples = load_set(args.set)
     shots = fixed_shots() if args.shots == "few" else []
     run(open_model(args.model, args.adapter), examples, shots, path, set_name=args.set, max_tokens=args.max_tokens)
     print(HEAD, HEAD2, run_line(str(path)), sep="\n")
@@ -123,6 +145,9 @@ def parser() -> argparse.ArgumentParser:
     check = data.add_parser("check", help="balance, and leaks between sets")
     check.add_argument("--dir", default=str(DATA))
     check.set_defaults(run=data_check)
+    look = data.add_parser("review", help="check the proposed labels, one message at a time")
+    look.add_argument("set", choices=["final", "dev", "valid"])
+    look.set_defaults(run=data_review)
 
     def model_options(q) -> None:
         q.add_argument("--model", default="small", help="small, big, mlx:REPO or ollama:NAME")
