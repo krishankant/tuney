@@ -1,11 +1,13 @@
 """Which urgent messages do the tuned models miss: the ones with a date, or the ones that only describe a danger?"""
 
+import os
 from collections import Counter
 
 from tuney.data import load_set
 from tuney.grade import parse_reply
 from tuney.runs import load_run
 
+RUNS = os.environ.get("RUNS", "runs")
 # Urgent messages that name no day or time, sorted by hand: the danger is the only clue.
 DANGER = {"dev": ("dev-019", "dev-021", "dev-066", "dev-073"),
           "final": ("final-018", "final-055", "final-056", "final-065", "final-071", "final-115", "final-126", "final-129")}
@@ -27,6 +29,6 @@ def show(title: str, name: str, paths: list[str]) -> None:
             print(f"    missed by {n} of {len(paths)}: {texts[i]}")
 
 
-show("dev, nine tuned models", "dev", [f"runs/ch05-{m}-s{s}.jsonl" for m in ("v1", "v2-same", "v2-urgent") for s in range(3)])
-show("final, tuned", "final", ["runs/ch05-final-tuned.jsonl"])
-show("final, 3B", "final", ["runs/ch05-final-big-few.jsonl"])
+show("dev, nine tuned models", "dev", [f"{RUNS}/ch05-{m}-s{s}.jsonl" for m in ("v1", "v2-same", "v2-urgent") for s in range(3)])
+show("final, tuned", "final", [f"{RUNS}/ch05-final-tuned.jsonl"])
+show("final, 3B", "final", [f"{RUNS}/ch05-final-big-few.jsonl"])

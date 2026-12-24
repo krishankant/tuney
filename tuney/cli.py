@@ -128,7 +128,10 @@ def evaluate(args) -> int:
 def train(args) -> int:
     spec = training.Spec(data=args.data, steps=args.steps, seed=args.seed, learning_rate=args.learning_rate)
     examples = load_mix(args.data)
-    valid = [e for name in args.valid.split(",") for e in load_set(name)]
+    names = args.valid.split(",")
+    if not set(names) <= {"valid", "valid-v2"}:
+        raise ValueError("--valid takes valid, valid-v2 or both, never a test set")
+    valid = [e for name in names for e in load_set(name)]
     rec = training.train_adapter(args.name, spec, examples, valid, adapters=Path(args.adapters), records=Path(args.records))
     print(f"trained on {rec['messages']} messages for {args.steps} steps in {rec['seconds']:.0f} s, "
           f"peak memory {rec['peak_memory_gb']} GB")
@@ -137,6 +140,9 @@ def train(args) -> int:
         t, v = ("" if x is None else f"{x:.3f}" for x in pair)
         print(f"{step:>5} {t:>14} {v:>16}")
     print(f"adapter: {Path(args.adapters) / args.name}")
+    if "same_as_record" in rec:
+        print("the weights are identical to the recorded run" if rec["same_as_record"] else
+              "the weights differ from the recorded run, so expect slightly different replies: save them in another folder")
     return 0
 
 
@@ -276,5 +282,6 @@ def main(argv: list[str] | None = None) -> int:
         print(e, file=sys.stderr)
         return 1
     except KeyboardInterrupt:
-        print("\nStopped. Run the same command again to carry on.", file=sys.stderr)
+        again = "start from the beginning" if args.run is train else "carry on"
+        print(f"\nStopped. Run the same command again to {again}.", file=sys.stderr)
         return 130

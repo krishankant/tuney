@@ -106,7 +106,7 @@ frozen table untouched: True
 
 **How to read it:**
 - Before training, the change is all zeros.
-- The loss barely moves for ten steps. `up` starts at zero, so the first nudges are small. Then it falls quickly.
+- The loss barely moves for ten steps. While `up` is close to zero, `down` has almost no slope to follow, so only half of the adapter is really learning. Then it falls quickly.
 - After training, the change is exactly the one we wanted: 2 and 1 added in the first row, and the same taken away in the third.
 
 **Check one number by hand.** The change in row 1, column 2 is `up`'s first number times `down`'s second: −1.21 × −1.65 = 2.0. Row 1, column 4: −1.21 × −0.83 = 1.0. Seven numbers are enough because the wanted change has a simple pattern: the third row is the first one, times −1. If each row needed its own unrelated change, rank 1 couldn't do it. A test in `tests/test_tiny_lora.py` shows it failing.
@@ -167,7 +167,7 @@ Everything that went into the run is saved next to the result, in `runs/train/ch
 
 The same fingerprint is written into every file of replies the adapter produces. If someone retrains and saves over the old adapter, the lab refuses to mix the two.
 
-**Is training repeatable?** We ran it twice with seed 0. The two adapters were identical, byte for byte, and so was every loss. Another machine or another version of the software may give slightly different numbers.
+**Is training repeatable?** We ran it twice with seed 0. The two adapters were identical, byte for byte, and so was every loss. Another machine or another version of the software may give slightly different numbers. The course ships its training records but not its adapters, so when you run the script it rebuilds the adapter and tells you whether yours is identical to ours. Your replies go to `my-runs/`, and ours stay in `runs/`.
 
 ### Is it any good?
 

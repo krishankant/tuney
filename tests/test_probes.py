@@ -31,6 +31,8 @@ def test_the_course_probes_load():
     ({"lines": 3}, "apple, pear, plum", False),
     ({"words": 1}, "Joyful.", True),
     ({"words": 1}, "", False),
+    ({"words": 1, "lacks": ["happy"]}, "Joyful.", True),
+    ({"words": 1, "lacks": ["happy"]}, "Happy.", False),
     ({"sentences": 1, "has": ["sea"]}, "The sea is wide.", True),
     ({"sentences": 1, "has": ["sea"]}, "The sea is wide. It is blue.", False),
     ({"json": {"name": "Ana", "age": 30}}, '```json\n{"name": "Ana", "age": 30}\n```', True),

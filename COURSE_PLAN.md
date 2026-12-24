@@ -25,7 +25,7 @@ You need [uv](https://docs.astral.sh/uv/). Everything except running a model wor
 
 ```bash
 uv sync
-uv run tuney score runs/*.jsonl      # recompute chapter 01's scores from the saved replies
+uv run tuney score runs/ch01-*.jsonl  # recompute chapter 01's scores from the saved replies
 ```
 
 To run the models yourself you need an Apple Silicon Mac (`uv sync --extra mlx`), and [Ollama](https://ollama.com) with `ollama pull llama3.2:3b`.

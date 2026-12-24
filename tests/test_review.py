@@ -224,3 +224,10 @@ def test_the_final_set_opens_once_every_label_is_checked_or_accepted(tmp_path, m
     assert cli.main(go) == 2
     accept_rest(XS, tmp_path / "final.review.jsonl")
     assert cli.main(go) == 0
+
+
+def test_an_accepted_row_needs_a_label(tmp_path):
+    p = tmp_path / "f.review.jsonl"
+    p.write_text('{"id": "f-0", "message": "message 0", "label": null, "accepted": true}\n')
+    with pytest.raises(DataError):
+        read_decisions(p)

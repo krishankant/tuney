@@ -150,3 +150,77 @@ def test_validation_just_before_a_step_shares_its_row():
     losses = [["valid", 0, 2.0], ["valid", 49, 0.2], ["train", 50, 0.3], ["valid", 59, 0.1], ["train", 60, 0.25]]
     assert loss_table(losses) == [(0, None, 2.0), (50, 0.3, 0.2), (60, 0.25, 0.1)]
     assert loss_table([["train", 1, 0.5], ["valid", 0, 2.0]]) == [(0, None, 2.0), (1, 0.5, None)]
+
+
+def course_records():
+    from pathlib import Path
+    return sorted(Path("runs/train").glob("*.json"))
+
+
+@pytest.mark.parametrize("record", course_records(), ids=lambda p: p.stem)
+def test_every_adapter_in_the_course_can_be_rebuilt_from_a_fresh_copy(tmp_path, record):
+    from tuney.data import load_set
+    from tuney.data.mixes import load_mix
+    saved = json.loads(record.read_text())
+    (tmp_path / "rec").mkdir()
+    copy = tmp_path / "rec" / record.name
+    copy.write_bytes(record.read_bytes())
+    valid = load_set("valid") + (load_set("valid-v2") if saved["valid_messages"] == 40 else [])
+
+    def fake(spec, data_dir, adapter_dir, report):
+        adapter_dir.mkdir()
+        (adapter_dir / "adapters.safetensors").write_bytes(b"another machine")
+
+    spec = Spec(**saved["settings"])
+    rec = train_adapter(record.stem, spec, load_mix(spec.data), valid, adapters=tmp_path / "a", records=tmp_path / "rec",
+                        backend=fake)
+    assert rec["same_as_record"] is False
+    assert (tmp_path / "a" / record.stem / "adapters.safetensors").exists()
+    assert copy.read_bytes() == record.read_bytes()
+
+
+def test_a_rebuild_says_when_the_weights_are_identical(tmp_path):
+    import shutil
+    go(tmp_path)
+    shutil.rmtree(tmp_path / "adapters" / "a")
+    assert go(tmp_path)["same_as_record"] is True
+
+
+def test_a_rebuild_with_other_settings_or_data_is_refused(tmp_path):
+    import shutil
+    go(tmp_path)
+    shutil.rmtree(tmp_path / "adapters" / "a")
+    with pytest.raises(TrainError, match="settings"):
+        go(tmp_path, spec=Spec(data="v1", steps=21, seed=3))
+    with pytest.raises(TrainError, match="data_sha"):
+        train_adapter("a", SPEC, XS[:2], VS, adapters=tmp_path / "adapters", records=tmp_path / "rec", backend=backend)
+
+
+def test_if_the_record_cannot_be_saved_there_is_no_adapter_without_one(tmp_path, monkeypatch):
+    from pathlib import Path
+    real = Path.write_text
+
+    def full(self, *a, **k):
+        if self.parent.name == "rec":
+            raise OSError("disk full")
+        return real(self, *a, **k)
+
+    monkeypatch.setattr(Path, "write_text", full)
+    with pytest.raises(OSError):
+        go(tmp_path)
+    assert not (tmp_path / "adapters" / "a").exists()
+
+
+@pytest.mark.parametrize("sets", ["final", "dev", "valid,final", ""])
+def test_only_validation_sets_can_be_used_while_training(tmp_path, monkeypatch, capsys, sets):
+    monkeypatch.setattr(train, "mlx_backend", lambda *a: pytest.fail("should not train"))
+    assert cli.main(["train", "x", "--valid", sets, "--adapters", str(tmp_path), "--records", str(tmp_path)]) == 1
+    assert "valid" in capsys.readouterr().err
+
+
+def test_stopping_training_does_not_promise_to_carry_on(tmp_path, monkeypatch, capsys):
+    def stop(*a):
+        raise KeyboardInterrupt
+    monkeypatch.setattr(train, "mlx_backend", stop)
+    assert cli.main(["train", "x", "--adapters", str(tmp_path / "a"), "--records", str(tmp_path / "r")]) == 130
+    assert "from the beginning" in capsys.readouterr().err

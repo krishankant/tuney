@@ -31,7 +31,7 @@ def read_decisions(path: Path) -> list[dict]:
         raise DataError(f"not a review file, or a damaged one: {e}") from None
     for n, row in rows:
         if (not isinstance(row, dict) or set(row) - {"accepted"} != {"id", "message", "label"}
-                or row.get("accepted", True) is not True):
+                or row.get("accepted", True) is not True or ("accepted" in row and row["label"] is None)):
             raise DataError(f"{path}:{n}: not a review decision")
     return [row for _, row in rows]
 

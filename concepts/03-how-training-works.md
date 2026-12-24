@@ -69,7 +69,7 @@ All weights start at 0, so at first every message gets 50%.
 Take a single training message, “tomorrow”, which is urgent. Two weights matter: the one for “tomorrow” and the one added to every message. Both are 0.
 
 1. **Guess.** Total 0 + 0 = 0, so the chance of urgent is 0.5.
-2. **Loss.** The loss is −log(the chance given to the right answer) = −log(0.5) = **0.693**. If the model had said 0.99 the loss would be 0.01. If it had said 0.01, the loss would be 4.6. Being confidently wrong costs a lot.
+2. **Loss.** The loss is −log(the chance given to the right answer) = −log(0.5) = **0.693**. (This is the natural logarithm, `math.log` in Python.) If the model had said 0.99 the loss would be 0.01. If it had said 0.01, the loss would be 4.6. Being confidently wrong costs a lot.
 3. **Slope.** For this kind of model it's simply guess − answer = 0.5 − 1 = −0.5 for each word that's present. Negative means: raise this weight and the loss falls.
 4. **Nudge.** New weight = old weight − learning rate × slope. With a learning rate of 1: 0 − 1 × (−0.5) = **0.5**, for both weights.
 5. **Guess again.** Total 0.5 + 0.5 = 1, which squashes to 0.73. The loss is now −log(0.73) = **0.313**.
@@ -121,7 +121,7 @@ A good rate (learning rate 1.0)
 **How to read it:**
 - **Both losses fall.** What it learns from 102 messages helps with messages it has never seen.
 - **The weights make sense.** “Tomorrow” and “today” push towards urgent, and “cancel” and “back” push towards normal. Nobody wrote those rules.
-- **Some of it is luck.** “This” and “and” aren't signs of urgency. They happened to appear in urgent training messages. With only 20 urgent examples, the model can't tell a real clue from a coincidence.
+- **Some of it is luck.** “And” isn't a sign of urgency. It just happened to appear in a lot of the urgent training messages. With only 20 urgent examples, the model can't tell a real clue from a coincidence.
 - **Look at the first ten steps.** The loss almost halves while the model catches **none** of the 23 urgent messages. It first learns the easiest thing there is to learn: most messages are normal. **A falling loss doesn't mean the model has learnt what you care about.** Remember that in chapter 05.
 
 ### Steps that are too big

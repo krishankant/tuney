@@ -4,9 +4,9 @@
 
 ---
 
-Chapter 04 ended with a tuned model that gets 50 of 98 messages completely right, almost level with a model five times its size. This chapter finds out what that number hides, tests the obvious explanation, and discovers that **our explanation was wrong**. Then it uses the sealed final test set, once.
+Chapter 04 ended with a tuned model that gets 50 of 98 messages completely right, almost level with a model five times its size. This chapter finds out what that number hides, tests the obvious explanation, and discovers that **our explanation was only part of the story**. Then it uses the sealed final test set, once.
 
-Every number here comes from saved replies, so you can check them on any computer.
+Every number here comes from saved replies, so you can check them on any computer. If you train the models yourself, put `RUNS=my-runs` in front of the Python scripts to use your own replies.
 
 ## Words you'll meet
 
@@ -99,6 +99,8 @@ Before training anything, we wrote these rules down:
 - “Fixed” means catching at least **18 of 23** urgent messages on average. That's what the 3B model with examples catches.
 - Among the fixed mixes, take the one with the highest average score. Then take its **middle** seed. The best seed would be the luckiest one, and luck won't repeat on new messages.
 
+The code also needs a rule for ties: it takes the lower seed number. We hadn't written that one down beforehand.
+
 ```python title="tuney/grade/seeds.py"
 def middle_seed(scores: list[Score]) -> int:
     """The seed with the middle score. Taking the best one would be taking the luckiest one."""
@@ -107,10 +109,10 @@ def middle_seed(scores: list[Score]) -> int:
     return min(i for i, s in enumerate(scores) if s.all_three == middle)
 ```
 
-### Step 3: the guess is wrong
+### Step 3: the guess doesn't hold up
 
 ```bash
-bash examples/ch05/nine_runs.sh            # about 45 minutes, Apple Silicon only
+bash examples/ch05/nine_runs.sh            # about 45 minutes, Apple Silicon only; replies go to my-runs/
 uv run python examples/ch05/compare_mixes.py
 ```
 
@@ -131,7 +133,7 @@ urgency fixed (18 or more caught on average): v1 yes, v2-same yes, v2-urgent yes
 our rule picks: v2-urgent, seed 1
 ```
 
-**All three are fixed, including the original 102 messages.** The share of urgent messages wasn't the cause, and neither was the amount of data. With the same examples as chapter 04, the model now catches 18 to 23 of the 23.
+**All three are fixed, including the original 102 messages.** So at this length, neither a higher share of urgent messages nor more data was needed. With the same examples as chapter 04, the model now catches 18 to 23 of the 23.
 
 So what changed? Chapter 04 trained for 300 steps. These runs took 600.
 
@@ -164,7 +166,7 @@ ch05-v2-urgent-300-s2        69/98    61%-79%      78      95      92   21/23   
 
 Read the `urgent caught` column from top to bottom.
 
-**A single short run is a lottery.** The same 102 messages caught 16, 5 or 20, depending on the seed. The chapter 04 run caught 0, and it had the same data, steps *and* seed as the first row here. The only difference was that it used 12 validation messages instead of 40. The model never trains on those. But they use up random numbers, and that changed the order of the training messages. If we'd happened to get the first row in chapter 04, we might never have noticed a problem.
+**A single short run is a lottery.** The same 102 messages caught 16, 5 or 20, depending on the seed. The chapter 04 run caught 0, and it had the same data, steps *and* seed as the first row here. The only difference was that it used 12 validation messages instead of 40. The model never trains on those. But shuffling them uses up random numbers, which changed the order of the training messages from the second pass on. You can see it in the training records: the two runs have identical training losses at steps 50 and 100, and part ways by step 150. If we'd happened to get the first row in chapter 04, we might never have noticed a problem.
 
 **Now the mix matters.** Here are the averages:
 
@@ -186,7 +188,9 @@ message by message, right in at least two of three seeds
   v1 against v2-urgent: all three 13 to 13 (p = 1.0000), urgent caught 0 to 4 (p = 0.1250)
 ```
 
-At 300 steps, `v2-same` catches 5 on average and `v2-urgent` catches 20. Compared message by message, that's 0 to 16. So our guess wasn't foolish. It was incomplete.
+At 300 steps, `v2-same` catches 5 on average and `v2-urgent` catches 20. Compared message by message, that's 0 to 16. So our guess wasn't foolish. It was incomplete: the share matters a lot when training is short.
+
+And look at `v2-same` against `v1`. **More data with the same share did worse** on urgent messages, 1 to 13. In 300 steps the model saw each of the 270 messages about once, and each of the 102 about three times.
 
 ### What we think is going on
 
@@ -208,7 +212,9 @@ We tested the effect of the mix and the length directly. The explanation of *why
 
 ### Step 5: open the final test, once
 
-Our rule picks `v2-urgent`, seed 1, with 78 of 98. Not `v2-same` seed 2, which got the highest score of all, 82. Now for the 150 sealed messages:
+Our rule picks `v2-urgent`, seed 1, with 78 of 98. It was close: the two larger mixes average 78.3 and 77.7, and seeds 1 and 2 are tied. It did not pick `v2-same` seed 2, which got the highest score of all, 82.
+
+Now for the 150 sealed messages:
 
 ```bash
 bash examples/ch05/final.sh
@@ -245,9 +251,42 @@ How far to trust it:
 - The same AI model wrote the training messages and the test messages, and could see the test messages while writing the larger mixes. Real customers will write in ways neither set covers.
 - A person checked 8 of the 150 labels. The other 142 were accepted unchecked.
 
-### Step 6: read what it still gets wrong
+### Step 6: take the final score apart too
 
-42 of 47 sounds good. Which five did it miss?
+We learnt in step 1 not to stop at the total, so:
+
+```bash
+uv run tuney score --by-intent runs/ch05-final-tuned.jsonl runs/ch05-final-big-few.jsonl
+```
+
+```text
+set: final
+                         all three  95% range  intent      id urgency  urgent  false  cut   sec/
+                             right                                     caught alarms  off    msg
+always the same answer      14/150     6%-15%      25      60     103    0/47      0    0       
+ch05-final-tuned           105/150    62%-77%     118     148     132   42/47     13    0   0.40
+  order_status               16/25    45%-80%      19      25      21     9/9      4    0       
+  return_request             19/25    57%-89%      19      25      24     7/7      1    0       
+  damaged_item               15/25    41%-77%      21      25      18    6/10      3    0       
+  wrong_item                 21/25    65%-94%      22      24      25     7/7      0    0       
+  product_question           16/25    45%-80%      17      24      22     5/6      2    0       
+  cancel_order               18/25    52%-86%      20      25      22     8/8      3    0       
+ch05-final-big-few          85/150    49%-64%     108     147     123   42/47     22    0   1.15
+  order_status               10/25    23%-59%      16      23      19     7/9      4    0       
+  return_request             19/25    57%-89%      20      25      24     7/7      1    0       
+  damaged_item               11/25    27%-63%      15      25      20   10/10      5    0       
+  wrong_item                 13/25    33%-70%      19      25      19     7/7      6    0       
+  product_question           22/25    70%-96%      25      25      22     3/6      0    0       
+  cancel_order               10/25    23%-59%      13      24      19     8/8      6    0       
+```
+
+**The tuned model is worse at product questions.** It recognised 17 of 25, and the 3B model recognised all 25. On 8 messages only the 3B model got the intent right, and there were none the other way round (p = 0.0078). For example, it took “Can I put the socks from 6009 in the dryer?” for a return. It's ahead on four of the other kinds and level on returns.
+
+One warning about that p-value: we looked at six kinds of message, and the more places you look, the more likely one of them stands out by chance. But the dev set showed a hint of it too. There the three `v2-urgent` models recognised 12, 13 and 15 of 16 product questions, and the `v2-same` ones all 16.
+
+### Step 7: read what it still gets wrong
+
+42 of 47 urgent messages sounds good. Which five did it miss?
 
 > “6097 smells strongly of petrol. I haven't used it, it came like that.”
 > “Smoke came out of the battery pack from 6011 while it was charging.”
@@ -275,9 +314,14 @@ final, 3B              day or time: missed 5 of 39
 
 The tuned model never missed a deadline in the final test, and missed **5 of the 8** dangers. It seems to have learnt that urgent means “tomorrow”, “tonight” or “Saturday”. The 3B model does the opposite: it catches every danger, and its five misses all name a time.
 
-By our own numbers the two are level at 42 of 47. For the customer with the smoking battery they're not. A missed deadline is a spoiled trip, and a missed danger could be a house fire.
+By the totals the two are level at 42 of 47. For the customer with the smoking battery they're not. A missed deadline is a spoiled trip, and a missed danger could be a house fire.
 
-**So did it work?** For routing ordinary messages, yes, and better than a model five times its size. For spotting danger, no. We wouldn't let it decide that alone. The next things to try are more danger examples in the training data, or a separate check for danger that doesn't depend on this model.
+Our training data explains some of this. Even in `v2-urgent`, only 14 of the 108 urgent messages describe a danger without a day or time. We balanced urgent against normal, and never noticed that nearly all our urgent examples were the same kind of urgent.
+
+**So did it work?**
+- **Overall, yes.** It gets more messages right than a model five times its size.
+- **For product questions, no.** The 3B model is better.
+- **For spotting danger, no.** We wouldn't let it decide that alone. The next things to try are more danger examples in the training data, or a separate check for danger that doesn't depend on this model.
 
 We haven't done that here, because the final test set is now used up. If we fixed this and tested on the same 150 messages, we'd be marking our own homework.
 

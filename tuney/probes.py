@@ -59,6 +59,8 @@ def one_check(name: str, want, text: str) -> bool:
     if name == "exact":
         said = text.strip().strip(".!\"'*")
         return said == want if want.isupper() else said.lower() == want
+    if name == "lacks":
+        return not any(says(text, w) for w in want)
     if name == "lines":
         return sum(bool(x.strip()) for x in text.split("\n")) == want
     if name == "words":

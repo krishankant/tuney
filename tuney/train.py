@@ -55,14 +55,19 @@ def adapter_sha(folder: Path | str) -> str:
 
 def train_adapter(name: str, spec: Spec, examples: list[Example], valid: list[Example], *,
                   adapters: Path, records: Path, backend=None) -> dict:
-    """Train in a hidden folder, and give it its real name only once the run has finished."""
+    """Train in a hidden folder, and give it its real name only once the run has finished.
+
+    If a record exists but its adapter doesn't, as in a fresh copy of the course, the adapter is trained
+    again. The record is left as it is, and `same_as_record` says whether the weights came out identical.
+    """
     if not re.fullmatch(r"\w[\w.-]*", name):
         raise TrainError(f"a run needs a plain name, not {name!r}")
     if spec.steps < 1:
         raise TrainError("--steps must be 1 or more")
     home, record = adapters / name, records / f"{name}.json"
-    if home.exists() or record.exists():
+    if home.exists():
         raise TrainError(f"there is already a run called {name!r}. Use a new name.")
+    old = json.loads(record.read_text(encoding="utf-8")) if record.exists() else None
     adapters.mkdir(parents=True, exist_ok=True)
     records.mkdir(parents=True, exist_ok=True)
     losses: list[list] = []
@@ -81,16 +86,19 @@ def train_adapter(name: str, spec: Spec, examples: list[Example], valid: list[Ex
             text = "".join(json.dumps(r, ensure_ascii=False) + "\n" for r in rows)
             (data / f"{part}.jsonl").write_text(text, encoding="utf-8")
             hashes[part] = hashlib.sha256(text.encode()).hexdigest()[:16]
+        want = {"settings": asdict(spec), "data_sha": hashes["train"], "valid_sha": hashes["valid"]}
+        if old and (differs := [k for k in want if old.get(k) != want[k]]):
+            raise TrainError(f"{record} describes a run with a different {differs[0]}. Use a new name.")
         start = time.perf_counter()
         extra = (backend or mlx_backend)(spec, data, made, report)
-        result = {"settings": asdict(spec), "messages": len(examples), "valid_messages": len(valid),
-                  "data_sha": hashes["train"], "valid_sha": hashes["valid"], "adapter_sha": adapter_sha(made),
+        result = {**want, "messages": len(examples), "valid_messages": len(valid), "adapter_sha": adapter_sha(made),
                   "seconds": round(time.perf_counter() - start, 1), **(extra or {}), "losses": losses}
+        if old is None:  # the record comes first, so there is never an adapter without one
+            record.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
         os.replace(made, home)
     finally:
         shutil.rmtree(work)
-    record.write_text(json.dumps(result, indent=1) + "\n", encoding="utf-8")
-    return result
+    return result if old is None else {**result, "same_as_record": result["adapter_sha"] == old["adapter_sha"]}
 
 
 def loss_table(losses: list) -> list[tuple[int, float | None, float | None]]:

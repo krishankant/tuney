@@ -15,7 +15,8 @@ Every message gets three labels. When a message is unclear, follow the rules her
 
 Some cases that are easy to get wrong:
 - **Where is my refund, or did my return arrive?** `return_request`.
-- **Part of an order hasn't come:** `order_status`.
+- **Part of an order hasn't come:** `order_status`. The wrong pack size came: `wrong_item`.
+- **Can I change the delivery day?** `order_status`.
 - **What does the warranty cover?** `product_question`.
 - **It isn't like the picture, but it is the item they ordered:** `return_request`.
 - **Someone else's name or order number is on the parcel:** `wrong_item`.
@@ -37,4 +38,5 @@ Everything else is `normal`:
 - **Time already waited isn't urgent:** "it's been nine days" · "I ordered on Monday".
 - **Tone isn't urgent:** "This is ridiculous!!!" · "Please help ASAP" with no date or danger.
 - **A danger you have to imagine isn't urgent:** "the kettle handle came off" · "can I use this stove in a tent porch?"
+- **Handy kit isn't safety kit:** a whistle, torch or compass that doesn't work is `normal`, unless a date makes it urgent.
 - **A far-off date isn't urgent:** "our trip is in three months" · "I need it for next summer".

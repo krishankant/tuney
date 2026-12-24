@@ -1,8 +1,9 @@
 """Nine runs, three mixes: averages over the seeds, and the choice our rule makes.
 
-Add 300 to compare the runs that stopped at 300 steps.
+Add 300 to compare the runs that stopped at 300 steps. RUNS=my-runs in front uses your own replies.
 """
 
+import os
 import sys
 from statistics import mean
 
@@ -12,9 +13,10 @@ from tuney.grade.seeds import choose, usually
 from tuney.runs import load_run
 
 LENGTH = "-300" if sys.argv[1:] == ["300"] else ""
+RUNS = os.environ.get("RUNS", "runs")
 MIXES = ("v1", "v2-same", "v2-urgent")
 dev = load_set("dev")
-replies = {m: [load_run(f"runs/ch05-{m}{LENGTH}-s{seed}.jsonl")[1] for seed in range(3)] for m in MIXES}
+replies = {m: [load_run(f"{RUNS}/ch05-{m}{LENGTH}-s{seed}.jsonl")[1] for seed in range(3)] for m in MIXES}
 scores = {m: [score(dev, r) for r in rs] for m, rs in replies.items()}
 
 
