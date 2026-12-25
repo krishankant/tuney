@@ -144,3 +144,39 @@ def test_the_canary_rule(right, urgent, ok):
 def test_canary_says_when_nothing_is_running(capsys):
     assert cli.main(["canary", "--url", "http://127.0.0.1:1"]) == 1
     assert "tuney serve" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("text", [
+    said()[0] + said(urgency="high")[0], "Example: " + said()[0] + " Answer: " + said("cancel_order")[0], "Sure! " + said()[0],
+])
+def test_a_reply_with_anything_around_the_record_is_not_passed_on(start, text):
+    r = post(start({"v1": [(text, "stop")]}))
+    assert r.status_code == 422 and "record" not in r.json()
+
+
+def test_the_same_version_name_with_other_weights_is_loaded_again(versions, tmp_path):
+    service = Service(versions, open_it=lambda m, adapter: FakeModel([said("cancel_order" if adapter.endswith("v2") else "order_status")]))
+    assert service.label("hi")[1]["record"]["intent"] == "order_status"
+    versions.path.unlink()
+    versions.add("v1", tmp_path / "v2")
+    versions.go_live("v1")
+    assert service.label("hi")[1]["record"]["intent"] == "cancel_order"
+
+
+@pytest.mark.parametrize("length,body,status", [("9" * 5000, b"{}", b" 413 "), ("60", b'{"message": "hi"}', b" 400 ")])
+def test_a_huge_or_untrue_length_gets_an_answer(start, length, body, status):
+    url = start({"v1": [said()]})
+    with socket.create_connection(("127.0.0.1", int(url.rsplit(":", 1)[1])), timeout=5) as s:
+        s.sendall(b"POST /label HTTP/1.1\r\nHost: x\r\nContent-Type: application/json\r\nContent-Length: " + length.encode() + b"\r\n\r\n" + body)
+        s.shutdown(socket.SHUT_WR)
+        assert status in s.recv(200)
+    assert post(url).status_code == 200
+
+
+def test_the_canary_fails_if_the_live_version_could_not_be_loaded(start, versions, capsys):
+    url = start({"v1": answers()})
+    post_ok = httpx.get(f"{url}/health").json()
+    assert post_ok["serving"] == "v1"
+    versions.go_live("v2")  # there is no script for v2, so opening it fails and v1 keeps serving
+    assert cli.main(["canary", "--url", url]) == 1
+    assert "could not be loaded" in capsys.readouterr().out

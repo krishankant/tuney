@@ -58,9 +58,11 @@ Their student learnt from the teacher's probabilities (“70% this, 25% that”)
 ### Step 1: ask twice
 
 ```bash
-uv run tuney teach          # about 14 minutes, needs Ollama and llama3.2:3b
-uv run tuney teach-report   # works anywhere, from the saved answers
+uv run tuney teach --runs my-runs/teacher   # about 14 minutes, needs Ollama and llama3.2:3b
+uv run tuney teach-report                   # works anywhere, from our saved answers
 ```
+
+To see the report on your own teacher's answers, add `--runs my-runs/teacher`. To train on them, use `tuney train` with `--data teacher --teacher my-runs/teacher` and a new name.
 
 The first time, the teacher gets the course's usual prompt with six examples. **That answer is its label.** The second time it gets the full labelling rules and no examples. That answer is only used to spot doubtful labels.
 
@@ -181,9 +183,9 @@ There, our labels lead by 78 to 67. That isn't a clear difference either (p = 0.
 
 ### Two surprises
 
-**The student can end up better than its teacher.** With examples in its prompt, the 3B teacher gets 58 of 100 on the fresh test. The student trained on its repaired labels averages 67.
+**The student may even pass its teacher.** With examples in its prompt, the 3B teacher gets 58 of 100 on the fresh test. The three students trained on its repaired labels get 64, 72 and 66. Only the 72 is clearly better by our test (p = 0.034, against 0.33 and 0.29 for the others). And they had help: 109 of their labels are ours.
 
-**Wrong labels hurt less than you'd expect.** In the repaired set, 53 of 270 labels are still wrong, about one in five, and the student still does well. A small model can't memorise every odd label in a few passes, so it tends to learn the common pattern. That helps with random slips. It doesn't help with systematic mistakes, because there the mistake *is* the common pattern: on the fresh test the unchecked student raises 10.7 false alarms, against 3.7 for ours.
+**Wrong labels hurt less than you'd expect.** In the repaired set, 53 of 270 labels are still wrong, about one in five, and the student still does well. A likely reason, which we didn't test, is that a small model can't memorise every odd label in a few passes, so it learns the common pattern. That helps with random slips. It doesn't help with systematic mistakes, because there the mistake *is* the common pattern: on the fresh test the unchecked student raises 10.7 false alarms, against 3.7 for ours.
 
 ### How far to trust this
 

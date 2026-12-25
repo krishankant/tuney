@@ -44,9 +44,11 @@ flowchart TD
 
 ## 4. Two real examples
 
-**One that kept it.** Checkr runs background checks on job applicants, and has to sort each record it finds into a category. Computerworld reported in 2024 that GPT-4 got 88% right overall, and 82% on the messiest 2% of records. Checkr's engineers then fine-tuned a small model with about 8 billion parameters on data collected over years. That gave 97% overall and 85% on the messy ones, and cut the response time from 15 seconds to half a second. They looked at the hard cases separately, and they had years of examples.
+**One that kept it.** Checkr runs background checks on job applicants, and has to sort each record it finds into a category. Computerworld reported in 2024 that GPT-4 got 88% right overall, and 82% on the messiest 2% of records. Checkr's engineers then fine-tuned a small model with about 8 billion parameters on data collected over years. Before training anything, they also tried GPT-4 with RAG, which looks up similar past cases first. That reached 96% overall, but only 79% on the messy records. The tuned model got 97% overall and 85% on the messy ones. It answered in half a second, where the two GPT-4 setups took 15 and 7 seconds.
 
-**One that was overtaken.** In 2023 Bloomberg described BloombergGPT, a 50-billion-parameter model trained on a huge collection of financial text. Within weeks, other researchers compared it with general models on financial tests. They found it "interesting to observe that both models perform better on financial NLP tasks than BloombergGPT , which was specifically trained on financial corpora". “Both models” are ChatGPT and GPT-4. The same study found that small fine-tuned models still won on some tasks, such as finding names in text.
+So against their best prompted setup the overall score rose by a single point. The gain was in the hard cases and the speed, and they only knew that because they measured the hard cases separately.
+
+**One that was overtaken.** In 2023 Bloomberg described BloombergGPT, a 50-billion-parameter model trained on a huge collection of financial text. Within weeks, other researchers compared it with general models on financial tests. They found it "interesting to observe that both models perform better on financial NLP tasks than BloombergGPT , which was specifically trained on financial corpora". “Both models” are ChatGPT and GPT-4. The picture wasn't one-sided. On finding names in text, BloombergGPT still beat GPT-4, and smaller models fine-tuned for a single task held their own on many of the tests.
 
 BloombergGPT was trained largely from scratch, which costs vastly more than our adapter. But the risk is the same: the general model you're comparing with keeps getting better, and yours doesn't.
 
@@ -101,16 +103,20 @@ tuned + word check against 3B with examples: 29 to 20, p = 0.2529
 
 | | 3B with examples | Tuned 0.6B |
 | --- | --- | --- |
-| **80 ordinary messages** | 42 right | **63 right** (p = 0.0008) |
+| **80 messages without a danger** | 42 right | **63 right** (p = 0.0008) |
 | **20 danger messages** | **16 right** | 3 right |
 
-On ordinary messages the tuned model is clearly better. On danger it collapses: it marked 5 of 20 as urgent, and the 3B model marked 17. “One of the crampon points sheared off on the ice and I slid about ten metres” is exactly the kind of message that mustn't wait in a queue.
+We planned to report dangers separately, but thought of testing the other 80 only after seeing the results. Fifteen of those 80 are urgent because of a deadline. The tuned model caught all 15, and the 3B model missed 4.
 
-Chapter 05 explained why. Only 14 of our 108 urgent training messages describe a danger with no date. The 3B model has read far more of the world than our 270 examples, and seems to know a danger when it sees one. **Training made the small model better at what we showed it, and what we didn't show it, it doesn't know.**
+On everything except danger, the tuned model is clearly better. On danger it collapses: it marked 5 of 20 as urgent, and the 3B model marked 17. “One of the crampon points sheared off on the ice and I slid about ten metres” is exactly the kind of message that mustn't wait in a queue.
+
+Chapter 05 explained why. Only 14 of our 108 urgent training messages describe a danger with no date. The 3B model has read far more of the world than our 270 examples, and seems to know a danger when it sees one.
+
+**Now look at the untuned small model: it caught 13 of the 20.** Some of those are lucky hits, because it calls a lot of things urgent, including 24 of the 65 messages that aren't. But the tuned model catches fewer dangers with every seed: 9, 5 and 6. For the one we chose, the difference is 10 messages to 2 (p = 0.039). For the other two it could be chance. So training may not only have failed to teach danger. It seems to have pushed out some of what the model already had, by teaching it that urgent means a date. That's chapter 06's lesson, inside the very job we trained for.
 
 ### Step 3: try a safety net
 
-Before writing the fresh test set, we wrote a simple word check to stand beside the model (`tuney/danger.py`). It looks for words such as “smoke”, “burnt” and “swallowed”, and for safety kit near a word like “cracked”. On the training messages it looked good: it heard 10 of the 14 dangers that come without a date, and raised no false alarms.
+Before writing the fresh test set, we wrote a simple word check to stand beside the model (`tuney/danger.py`). It looks for words such as “smoke”, “burnt” and “swallowed”, and for safety kit in the same message as a word like “cracked”. On the training messages it looked good: it heard 10 of the 14 dangers that come without a date, and raised no false alarms.
 
 **On fresh messages it heard 3 of 20.** Look at the list it missed. “Went up like a torch”. “My eyebrows are gone”. “Six stitches”. “Blistered my palm”. People describe danger in far more ways than our list allowed for.
 
@@ -125,34 +131,35 @@ We didn't go back to improve the list. With the test messages in view, we'd only
 | | 3B with examples | Tuned 0.6B |
 | --- | --- | --- |
 | Time per message | 1.26 s | **0.36 s** |
-| Memory while running | 2.3 GB | **about 0.6 GB** |
+| Memory while running | 2.3 GB, as shown by `ollama ps` | **about 0.6 GB** |
 | Labelled messages needed | 6 examples, and a test set | 270 for training, 40 for validation, and a test set |
 | When a rule changes | edit the prompt, test again | relabel, retrain, test again |
 | When a better model appears | swap it in, test again | retrain on the new one, test again |
 | Extra machinery | none | adapter versions, canary, roll back |
 
-Is the speed worth it? Suppose the shop gets 500 messages a day (*illustrative*). The 3B model needs 500 × 1.26 s = 630 s, about ten minutes a day. The tuned model needs three. Nobody would notice. With a million messages a day it would be another story.
+The two models run in different programs, so the times compare whole setups, not only the models. Is the speed worth it? Suppose the shop gets 500 messages a day (*illustrative*). The 3B model needs 500 × 1.26 s = 630 s, about ten minutes a day. The tuned model needs three. Nobody would notice. With a million messages a day it would be another story.
 
 ### Step 5: decide, and write it down
 
 > **Decision: drop the tuned model for now. Use the 3B model with examples.**
 >
-> **Why:** the tuned model misses 15 of 20 danger messages, and we can't accept that. It's clearly better on ordinary messages, but our volume is too small for its speed to matter.
+> **Why:** the tuned model misses 15 of 20 danger messages, and we can't accept that. It's clearly better on the rest, but our volume is too small for its speed to matter.
 >
-> **Known weaknesses of what we chose:** it gets only 58 of 100 completely right, and raises 13 false alarms. It still misses 3 of 20 dangers, one of them a drowsy husband after a stove was lit inside a tent, so nobody should rely on it alone to spot danger. A person should confirm what it does with cancellations, where it got just 3 of 15 right.
+> **Known weaknesses of what we chose:** it gets only 58 of 100 completely right, and raises 13 false alarms. It still misses 3 of 20 dangers, one of them a drowsy husband after a stove was lit inside a tent, so nobody should rely on it alone to spot danger. And it misses 4 of 15 deadlines, where the tuned model misses none. A person should confirm what it does with cancellations, where it got just 3 of 15 right.
 >
-> **What would change our minds:** a version trained with many more kinds of danger message that catches at least 17 of 20 on a *new* test set and stays ahead on ordinary messages. Or a volume so high that speed matters.
+> **What would change our minds:** a version trained with many more kinds of danger message that catches at least 17 of 20 on a *new* test set and stays ahead on the rest. Or a volume so high that speed matters.
 >
 > **Look again:** when either happens, or in six months.
 
-The deal-breaker is a judgement, and we made it after seeing the results. A reader with different priorities might keep the tuned model for ordinary messages and have a person scan everything for danger. What matters is that the reason is written down, where someone can disagree with it.
+The deal-breaker is a judgement, and we made it after seeing the results. A reader with different priorities might keep the tuned model and have a person scan every message for danger. What matters is that the reason is written down, where someone can disagree with it.
 
 **Was the work wasted?** No. The labelling rules, the test sets and the canary are just as useful with the model we kept, and so is what we now know about it. Most of the value was in the measuring.
 
 ### What this course can't tell you
 
 - **All the messages were written by an AI model**, and nearly all the labels were never checked by a person. Real customers will surprise both models.
-- **One small model, one job, one laptop.** A stronger student might not forget danger.
+- **One small model, one job, one laptop.** A stronger student might not lose sight of danger.
+- **One label is debatable.** “The gas cartridge won't stop hissing… How do I make it safe?” is labelled a product question, and our reviewer would call it a damaged item. We don't change a sealed test after scoring it. It would move the 3B model from 58 to 57, and the tuned model not at all.
 - **We never retrained to fix danger.** We expect more varied examples to help, but we haven't shown it. It's the best next exercise, and you have everything you need for it.
 
 ## If you fine-tune for real: other tools

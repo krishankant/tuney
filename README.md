@@ -19,7 +19,7 @@ uv run tuney data check    # the labelled messages: balance, and leaks between s
 | `uv run tuney train NAME` | train an adapter and record what went into it; `--data`, `--steps`, `--seed` | 04 |
 | `uv run tuney score --by-intent FILE…` | the same scores, for each kind of message | 05 |
 | `uv run tuney probe --out NAME` | ask 40 questions outside the job; `tuney probe-score` scores them | 06 |
-| `uv run tuney teach` | have a bigger model label the training messages; `tuney teach-report` checks its work | 07 |
+| `uv run tuney teach --runs DIR` | have a bigger model label the training messages; `tuney teach-report` checks its work | 07 |
 | `uv run tuney merge` | merge an adapter into its model | 08 |
 | `uv run tuney versions` | name versions, make one live, go back | 08 |
 | `uv run tuney serve` | run the live version as a local service; `tuney canary` checks it | 08 |

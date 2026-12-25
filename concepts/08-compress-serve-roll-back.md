@@ -79,7 +79,7 @@ So which should you use?
 - **Keep it separate** when you'll have several versions, or several jobs for one base model. A new version is a 5.8 MB file, and going back means loading the old one.
 - **Merge** when you'll ship one finished model, or when the tool that runs it can't load adapters.
 
-We keep it separate, at 4 bits.
+We keep it separate, at 4 bits. (Our own size and memory readings are saved in `runs/ch08-sizes.txt`.)
 
 **What about Ollama?** It runs models in a format called GGUF. The export built into `mlx-lm` can write that, but its documentation says support is "limited to Mistral, Mixtral, and Llama style models". Ours is a Qwen model. Converting it would take other tools, so we serve it from Python.
 
@@ -91,8 +91,8 @@ Every reply is checked before it goes out. The intent must be one of our six, th
 
 | What happened | Answer |
 | --- | --- |
-| A usable record | `200` and the record |
-| The model's reply was cut off, or isn't a usable record | `422` and the reason |
+| Exactly one usable record | `200` and the record |
+| The model's reply was cut off, has extra text in it, or isn't a usable record | `422` and the reason |
 | The request was wrong: no message, too long, not JSON | `400`, `413` or `415` |
 | No version is live | `503` |
 
@@ -101,6 +101,8 @@ A `422` isn't a fault. It's how the service says “a person should read this on
 **What the check can't do:** see whether a usable record is *right*. “Normal” is a valid urgency, even for a fire.
 
 ### Step 3: name your versions
+
+Steps 3 and 4 need an Apple Silicon Mac and two adapters from earlier chapters. If you haven't trained them, run `bash examples/ch04/first_run.sh` and `bash examples/ch05/nine_runs.sh` first. Without them you can still read the output below.
 
 ```bash
 uv run tuney versions add v1 --adapter adapters/ch05-v2-urgent-s1 --note "270 messages, 40% urgent"
@@ -123,7 +125,7 @@ curl -s localhost:8017/label -H 'Content-Type: application/json' \
 
 ### Step 4: a bad release
 
-Now imagine a colleague retrains the model with half the steps. It's quicker to train and the overall score looked fine, so it goes live. That model exists: it's the one from chapter 04 that called every message in the dev set `normal`.
+Now imagine a colleague retrains with the old set of 102 messages and half the steps. It's quicker, the overall score looks fine, and it goes live. That model exists: it's the one from chapter 04 that called every message in the dev set `normal`.
 
 Ten canary messages are ready in `data/canaries.jsonl`, 4 of them urgent. We set the rule before trying it: at least 8 of 10 completely right, and at least 3 of the 4 urgent ones caught.
 
@@ -135,13 +137,13 @@ bash examples/ch08/bad_release.sh
 $ tuney versions add v1 --adapter adapters/ch05-v2-urgent-s1 --note 270 messages, 40% urgent
      v1    adapters/ch05-v2-urgent-s1      270 messages, 40% urgent
 
-$ tuney versions add v2 --adapter adapters/ch04-v1 --note faster to train
+$ tuney versions add v2 --adapter adapters/ch04-v1 --note old data, quick to train
      v1    adapters/ch05-v2-urgent-s1      270 messages, 40% urgent
-     v2    adapters/ch04-v1                faster to train
+     v2    adapters/ch04-v1                old data, quick to train
 
 $ tuney versions live v1
 LIVE v1    adapters/ch05-v2-urgent-s1      270 messages, 40% urgent
-     v2    adapters/ch04-v1                faster to train
+     v2    adapters/ch04-v1                old data, quick to train
 
 serving v1 on http://127.0.0.1:8017 (this computer only). Ctrl-C stops it.
 
@@ -153,7 +155,7 @@ PASS
 
 $ tuney versions live v2
      v1    adapters/ch05-v2-urgent-s1      270 messages, 40% urgent
-LIVE v2    adapters/ch04-v1                faster to train
+LIVE v2    adapters/ch04-v1                old data, quick to train
 
 $ tuney canary
 version v2: 6/10 right, 2/4 urgent caught
@@ -170,7 +172,7 @@ FAIL: roll back with: uv run tuney versions back
 $ tuney versions back
 rolled back to v1
 LIVE v1    adapters/ch05-v2-urgent-s1      270 messages, 40% urgent
-     v2    adapters/ch04-v1                faster to train
+     v2    adapters/ch04-v1                old data, quick to train
 
 $ tuney canary
 version v1: 9/10 right, 3/4 urgent caught
@@ -209,6 +211,7 @@ It checks that the good version still exists *before* it changes anything. A rol
 
 - **Run the canary before going live, too.** We put the bad version live to show the roll back. Normally you'd point the canary at a second copy of the service first.
 - **Keep the old version's files.** You can't go back to an adapter you've deleted.
+- **Know which version will come back.** `back` returns to whatever was live before, good or bad. To choose one yourself, use `versions live NAME`.
 - **Ten messages only catch large faults.** They are a smoke test, and don't replace the full test set.
 - **Be careful with logs.** Customers' messages are personal, so our service doesn't log them.
 

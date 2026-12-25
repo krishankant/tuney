@@ -133,7 +133,7 @@ def evaluate(args) -> int:
 
 def train(args) -> int:
     spec = training.Spec(data=args.data, steps=args.steps, seed=args.seed, learning_rate=args.learning_rate)
-    examples = load_mix(args.data)
+    examples = load_mix(args.data, Path(args.teacher))
     names = args.valid.split(",")
     if not set(names) <= {"valid", "valid-v2"}:
         raise ValueError("--valid takes valid, valid-v2 or both, never a test set")
@@ -199,8 +199,12 @@ def probe_score(args) -> int:
 
 
 def teach(args) -> int:
-    teaching.ask_twice(open_model(args.model), load_mix("v2-urgent"), Path(args.runs))
-    print(f"saved both sets of answers in {args.runs}. Next: uv run tuney teach-report")
+    ours, folder = load_mix("v2-urgent"), Path(args.runs)
+    if teaching.finished(ours, folder):
+        print(f"{folder} already has every answer, so nothing was asked. To ask again: --runs my-runs/teacher")
+        return 0
+    teaching.ask_twice(open_model(args.model), ours, folder)
+    print(f"saved both sets of answers in {folder}. Next: uv run tuney teach-report --runs {folder}")
     return 0
 
 
@@ -228,7 +232,7 @@ def versions(args) -> int:
         print(f"rolled back to {known.roll_back()}")
     state, live = known.read(), known.live()
     for name, v in state["versions"].items():
-        print(f"{'LIVE' if live and live['name'] == name else '':5}{name:6}{v['adapter']:32}{v['note']}".rstrip())
+        print(f"{'LIVE' if live and live['name'] == name else '':5}{name:6}{v['adapter']:32}{v.get('note', '')}".rstrip())
     return 0
 
 
@@ -251,7 +255,7 @@ def serve(args) -> int:
 
 def canary(args) -> int:
     examples = load_set("canaries")
-    text, ok = canaries.report(examples, canaries.ask_all(args.url, examples))
+    text, ok = canaries.report(examples, *canaries.ask_all(args.url, examples))
     print(text)
     return 0 if ok else 1
 
@@ -305,6 +309,7 @@ def parser() -> argparse.ArgumentParser:
     q.add_argument("name", help="a new name for this run")
     q.add_argument("--data", default="v1", help="which training mix to use")
     q.add_argument("--valid", default="valid", help="validation sets, separated by commas")
+    q.add_argument("--teacher", default=str(teaching.SAVED), help="folder with the teacher's answers, for --data teacher")
     q.add_argument("--steps", type=int, default=300)
     q.add_argument("--seed", type=int, default=0)
     q.add_argument("--learning-rate", type=float, default=1e-4)

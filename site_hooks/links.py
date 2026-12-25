@@ -37,5 +37,10 @@ def rewrite_outside_links(markdown: str, page_src: str, repo_url: str) -> str:
     return _LINK.sub(fix, markdown)
 
 
+def answers_as_markdown(markdown: str) -> str:
+    """GitHub formats Markdown inside <details>; the site builder only does so when the block asks for it."""
+    return markdown.replace("<details>", '<details markdown="1">')
+
+
 def on_page_markdown(markdown, page, config, files):  # MkDocs hook signature
-    return rewrite_outside_links(markdown, page.file.src_uri, REPO_URL)
+    return answers_as_markdown(rewrite_outside_links(markdown, page.file.src_uri, REPO_URL))

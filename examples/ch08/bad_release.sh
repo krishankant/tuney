@@ -8,7 +8,7 @@ file=$(mktemp -d)/versions.json
 v() { echo "\$ tuney versions $*"; uv run tuney versions --file "$file" "$@"; echo; }
 check() { echo "\$ tuney canary"; uv run tuney canary || true; echo; }
 v add v1 --adapter adapters/ch05-v2-urgent-s1 --note "270 messages, 40% urgent"
-v add v2 --adapter adapters/ch04-v1 --note "faster to train"
+v add v2 --adapter adapters/ch04-v1 --note "old data, quick to train"
 v live v1
 uv run tuney serve --file "$file" & server=$!
 trap 'kill $server 2>/dev/null' EXIT

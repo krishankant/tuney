@@ -1,0 +1,6 @@
+Qwen3-0.6B-4bit + adapter       351 + 5.8 MB on disk   0.62 GB peak memory
+tuned-4bit                            347 MB on disk   0.57 GB peak memory
+
+Qwen3-0.6B-bf16 + adapter      1208 + 5.8 MB on disk   1.44 GB peak memory
+tuned-bf16                           1204 MB on disk   1.41 GB peak memory
+llama3.2:3b in Ollama, 2,048-token context: 2.3 GB, as shown by `ollama ps`

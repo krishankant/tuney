@@ -73,3 +73,37 @@ def test_teach_command_saves_both_answers_and_carries_on(tmp_path, monkeypatch, 
     capsys.readouterr()
     assert cli.main(["teach-report", "--runs", str(tmp_path)]) == 0
     assert "264" in capsys.readouterr().out
+
+
+def own_answers(folder, junk=()):
+    """A reader's own teacher answers: every message called a cancellation, and some unusable."""
+    from tuney.runs import run
+    from tuney.teach import by_the_rules
+    xs = load_mix("v2-urgent")
+    script = [("junk" if e.id in junk else said("cancel_order"), "stop") for e in xs]
+    run(FakeModel(script), xs, teach.fixed_shots(), folder / "first.jsonl", set_name="train:v2-urgent")
+    run(FakeModel(script), xs, [], folder / "second.jsonl", set_name="train:v2-urgent", to_messages=by_the_rules)
+    return xs
+
+
+def test_training_can_use_the_readers_own_teacher(tmp_path, monkeypatch, capsys):
+    own_answers(tmp_path / "t")
+    seen = {}
+    monkeypatch.setattr(cli.training, "train_adapter", lambda name, spec, examples, *a, **k: seen.update(xs=examples) or {
+        "messages": len(examples), "seconds": 1, "peak_memory_gb": 0, "losses": []})
+    assert cli.main(["train", "x", "--data", "teacher", "--teacher", str(tmp_path / "t")]) == 0
+    assert {e.intent for e in seen["xs"]} == {"cancel_order"}
+
+
+def test_messages_left_out_for_want_of_a_label_are_named(tmp_path, capsys):
+    xs = own_answers(tmp_path, junk=(load_mix("v2-urgent")[3].id,))
+    assert len(load_mix("teacher", tmp_path)) == len(xs) - 1
+    assert xs[3].id in capsys.readouterr().err
+
+
+def test_teach_says_when_there_was_nothing_left_to_ask(tmp_path, monkeypatch, capsys):
+    own_answers(tmp_path)
+    monkeypatch.setattr(cli, "open_model", lambda *a: FakeModel([]))
+    assert cli.main(["teach", "--runs", str(tmp_path)]) == 0
+    out = capsys.readouterr().out
+    assert "already" in out and "--runs" in out

@@ -1,4 +1,5 @@
 import json
+from pathlib import Path
 
 import pytest
 
@@ -99,3 +100,33 @@ def test_merging_needs_an_adapter_and_a_new_folder(tmp_path, monkeypatch):
     (tmp_path / "adapters.safetensors").write_bytes(b"x")
     with pytest.raises(ValueError, match="already exists"):
         merge.merge("m", str(tmp_path), tmp_path)
+
+
+def test_a_version_without_a_note_can_be_listed(two, capsys):
+    from tuney import cli
+    state = json.loads(two.path.read_text())
+    del state["versions"]["v1"]["note"]
+    two.path.write_text(json.dumps(state))
+    assert cli.main(["versions", "--file", str(two.path)]) == 0
+
+
+def test_a_merge_that_fails_leaves_nothing_behind(tmp_path, monkeypatch):
+    from types import SimpleNamespace
+
+    from tuney import merge
+    (tmp_path / "adapters.safetensors").write_bytes(b"x")
+
+    def half(command, **k):
+        folder = Path(command[command.index("--save-path") + 1])
+        folder.mkdir(parents=True)
+        (folder / "model.safetensors").write_bytes(b"half")
+        return SimpleNamespace(returncode=code, stderr="disk full")
+
+    monkeypatch.setattr(merge.subprocess, "run", half)
+    code = 1
+    with pytest.raises(ValueError, match="disk full"):
+        merge.merge("m", str(tmp_path), tmp_path / "models" / "out")
+    assert list((tmp_path / "models").iterdir()) == []
+    code = 0
+    merge.merge("m", str(tmp_path), tmp_path / "models" / "out")
+    assert [p.name for p in (tmp_path / "models").iterdir()] == ["out"]

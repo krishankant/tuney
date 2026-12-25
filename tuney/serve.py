@@ -20,6 +20,7 @@ class Service:
     def __init__(self, versions: Versions, open_it=open_model):
         self.versions, self.open_it = versions, open_it
         self.model, self.serving, self.problem = None, None, None
+        self.loaded = None  # the exact version in memory, not only its name
 
     def refresh(self) -> None:
         """Follow the live version. If the new one can't be loaded, keep serving the old one."""
@@ -27,9 +28,11 @@ class Service:
             live = self.versions.live()
             if live is None:
                 raise VersionError("no version is live: uv run tuney versions live NAME")
-            if live["name"] != self.serving:
+            wanted = (live["name"], live["model"], live["adapter_sha"])
+            if wanted != self.loaded:
                 check_unchanged(live["name"], live)
                 self.model, self.serving = self.open_it(f"mlx:{live['model']}", live["adapter"]), live["name"]
+                self.loaded = wanted
             self.problem = None
         except Exception as e:  # whatever went wrong, a version that works must keep working
             self.problem = str(e) or type(e).__name__
@@ -39,8 +42,11 @@ class Service:
         if self.model is None:
             return 503, {"ok": False, "why": self.problem}
         text, finish = self.model.reply(messages(message, []), MAX_TOKENS)
-        record = parse_reply(text).label
+        parsed = parse_reply(text)
+        record = parsed.label
         why = "the reply was cut off" if finish == "length" else why_unusable(message, record)
+        if why is None and not parsed.clean:  # there may be a second record in it, saying something else
+            why = "the reply had more in it than one record"
         if why:
             return 422, {"ok": False, "why": why, "version": self.serving}
         return 200, {"ok": True, "record": record, "version": self.serving}
@@ -99,9 +105,12 @@ def make_server(service: Service, port: int) -> HTTPServer:
             size = self.headers.get("Content-Length", "")
             if not (size.isascii() and size.isdigit()):
                 return self.refuse(400, "Content-Length is missing or wrong")
-            if int(size) > LONGEST_BODY:
+            if len(size) > 9 or int(size) > LONGEST_BODY:
                 return self.refuse(413, f"at most {LONGEST_BODY} bytes")
-            message = read_message(self.rfile.read(int(size)))
+            body = self.rfile.read(int(size))
+            if len(body) != int(size):
+                return self.refuse(400, "the request was cut short")
+            message = read_message(body)
             if message is None:
                 return self.refuse(400, f'send {{"message": "..."}} with 1 to {LONGEST_MESSAGE} characters')
             try:

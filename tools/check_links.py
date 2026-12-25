@@ -2,7 +2,7 @@
 
 External links: fetched with curl (redirects followed); anything but 200 is reported.
 Relative links: the target file must exist (anchors are not checked).
-Usage: uv run python scripts/check_links.py FILE... [--allow-missing PREFIX ...]
+Usage: uv run python tools/check_links.py FILE... [--allow-missing PREFIX ...]
 """
 import pathlib
 import re

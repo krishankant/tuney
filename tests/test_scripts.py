@@ -33,3 +33,12 @@ def test_command_output_matches_the_chapter(command, chapter, capsys, monkeypatc
 def test_every_page_is_in_the_site_menu():
     menu = (ROOT / "mkdocs.yml").read_text()
     assert [p.name for p in sorted((ROOT / "concepts").glob("*.md")) if f"concepts/{p.name}" not in menu] == []
+
+
+def test_self_check_answers_are_turned_into_a_list_on_the_site():
+    """Markdown inside an HTML block is left raw by the site builder unless the block asks for it."""
+    sys.path.insert(0, str(ROOT / "site_hooks"))
+    import links
+    for page in (ROOT / "concepts").glob("*.md"):
+        made = links.answers_as_markdown(page.read_text())
+        assert made.count('<details markdown="1">') == page.read_text().count("<details>") >= 1

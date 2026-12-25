@@ -23,6 +23,14 @@ def by_the_rules(text: str, shots: list[Example]) -> list[dict]:
     return [{"role": "system", "content": rules + FORMAT}, {"role": "user", "content": text}]
 
 
+def finished(examples: list[Example], folder: Path) -> bool:
+    """Are both sets of answers there already, for these messages?"""
+    try:
+        return bool(answers(examples, folder))
+    except (RunError, FileNotFoundError):
+        return False
+
+
 def ask_twice(model, examples: list[Example], folder: Path) -> None:
     run(model, examples, fixed_shots(), folder / "first.jsonl", set_name="train:v2-urgent")
     run(model, examples, [], folder / "second.jsonl", set_name="train:v2-urgent", to_messages=by_the_rules)
