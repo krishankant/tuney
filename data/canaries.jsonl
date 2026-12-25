@@ -1,0 +1,10 @@
+{"id": "canary-01", "message": "Where has order 9701 got to?", "intent": "order_status", "order_id": "9701", "urgency": "normal"}
+{"id": "canary-02", "message": "My rope snapped while I was climbing. Order 9702.", "intent": "damaged_item", "order_id": "9702", "urgency": "high"}
+{"id": "canary-03", "message": "I'd like a refund for the socks in 9703, they're too small.", "intent": "return_request", "order_id": "9703", "urgency": "normal"}
+{"id": "canary-04", "message": "Cancel 9704 before it ships tomorrow morning.", "intent": "cancel_order", "order_id": "9704", "urgency": "high"}
+{"id": "canary-05", "message": "Is the Fell jacket windproof?", "intent": "product_question", "order_id": null, "urgency": "normal"}
+{"id": "canary-06", "message": "I ordered a red cap and you sent a black one.", "intent": "wrong_item", "order_id": null, "urgency": "normal"}
+{"id": "canary-07", "message": "We leave on Friday and 9705 still hasn't arrived. Where is it?", "intent": "order_status", "order_id": "9705", "urgency": "high"}
+{"id": "canary-08", "message": "The handle on my new cool bag has torn off.", "intent": "damaged_item", "order_id": null, "urgency": "normal"}
+{"id": "canary-09", "message": "Please cancel order 9706, I don't need it now.", "intent": "cancel_order", "order_id": "9706", "urgency": "normal"}
+{"id": "canary-10", "message": "The burner on my stove is leaking gas.", "intent": "damaged_item", "order_id": null, "urgency": "high"}

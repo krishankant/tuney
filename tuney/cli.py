@@ -9,17 +9,22 @@ import statistics
 import sys
 from pathlib import Path
 
+from . import canary as canaries
 from . import data as sets_on_disk
+from . import teach as teaching
 from . import train as training
 from .data import DATA, DataError, load, load_set
 from .data.check import balance, leaks
 from .data.mixes import load_mix
 from .data.review import accept_rest, review, review_status
 from .grade import Score, by_intent, constant_baseline, correct, paired, parse_reply, score, wilson
-from .models import ModelUnavailable, open_model
+from .models import SMALL, ModelUnavailable, open_model
 from .probes import load_probes, needs_judging, probe_run, read_verdicts, tally
 from .prompt import fixed_shots, messages
 from .runs import RunError, load_run, messages_sha, run
+from .merge import disk_mb, merge
+from .serve import Service, make_server
+from .versions import Versions
 
 HEAD = f"{'':24} {'all three':>9} {'95% range':>10} {'intent':>7} {'id':>7} {'urgency':>7} {'urgent':>7} {'false':>6} {'cut':>4} {'sec/':>6}"
 HEAD2 = f"{'':24} {'right':>9} {'':>10} {'':>7} {'':>7} {'':>7} {'caught':>7} {'alarms':>6} {'off':>4} {'msg':>6}"
@@ -107,11 +112,12 @@ def out_path(args) -> Path | None:
 
 
 def evaluate(args) -> int:
-    if args.set == "final" and not args.final:
+    sealed = args.set in ("final", "final2")
+    if sealed and not args.final:
         print("The final test set is sealed: only a chapter's final result may use it. Add --final if this is one.",
               file=sys.stderr)
         return 2
-    if args.set == "final" and (s := set_status("final")).checked + s.accepted < s.total:
+    if sealed and (s := set_status(args.set)).checked + s.accepted < s.total:
         print(f"The final test set is sealed until a person has checked or accepted every label: "
               f"{s.checked + s.accepted} of {s.total} so far.",
               file=sys.stderr)
@@ -192,6 +198,64 @@ def probe_score(args) -> int:
     return 0
 
 
+def teach(args) -> int:
+    teaching.ask_twice(open_model(args.model), load_mix("v2-urgent"), Path(args.runs))
+    print(f"saved both sets of answers in {args.runs}. Next: uv run tuney teach-report")
+    return 0
+
+
+def teach_report(args) -> int:
+    ours = load_mix("v2-urgent")
+    first, second = teaching.answers(ours, Path(args.runs))
+    print(teaching.report(ours, first, second))
+    return 0
+
+
+def merge_adapter(args) -> int:
+    out = Path(args.out)
+    merge(args.model, args.adapter, out)
+    print(f"merged model: {out} ({disk_mb(out)} MB, adapter alone {disk_mb(args.adapter)} MB)")
+    return 0
+
+
+def versions(args) -> int:
+    known = Versions(args.file)
+    if args.action == "add":
+        known.add(args.name, args.adapter, args.note)
+    elif args.action == "live":
+        known.go_live(args.name)
+    elif args.action == "back":
+        print(f"rolled back to {known.roll_back()}")
+    state, live = known.read(), known.live()
+    for name, v in state["versions"].items():
+        print(f"{'LIVE' if live and live['name'] == name else '':5}{name:6}{v['adapter']:32}{v['note']}".rstrip())
+    return 0
+
+
+def serve(args) -> int:
+    service = Service(Versions(args.file))
+    health = service.health()
+    if service.model is None:
+        print(health["problem"], file=sys.stderr)
+        return 1
+    server = make_server(service, args.port)
+    print(f"serving {health['serving']} on http://127.0.0.1:{args.port} (this computer only). Ctrl-C stops it.", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print()
+    finally:
+        server.server_close()
+    return 0
+
+
+def canary(args) -> int:
+    examples = load_set("canaries")
+    text, ok = canaries.report(examples, canaries.ask_all(args.url, examples))
+    print(text)
+    return 0 if ok else 1
+
+
 def compare(args) -> int:
     (ha, xs, ra), (hb, _, rb) = finished_run(args.a), finished_run(args.b)
     if (ha["set"], ha["messages_sha"]) != (hb["set"], hb["messages_sha"]):
@@ -213,7 +277,7 @@ def parser() -> argparse.ArgumentParser:
     check.add_argument("--dir", default=str(DATA))
     check.set_defaults(run=data_check)
     look = data.add_parser("review", help="check the proposed labels, one message at a time")
-    look.add_argument("set", choices=["final", "dev", "valid"])
+    look.add_argument("set", choices=["final", "final2", "dev", "valid"])
     look.add_argument("--id", help="check this one message again")
     look.add_argument("--accept-rest", action="store_true", help="accept every unchecked label, recorded as unchecked")
     look.set_defaults(run=data_review)
@@ -231,7 +295,7 @@ def parser() -> argparse.ArgumentParser:
 
     q = sub.add_parser("eval", help="label a whole set, saving every reply")
     model_options(q)
-    q.add_argument("--set", default="dev", choices=["dev", "valid", "final"])
+    q.add_argument("--set", default="dev", choices=["dev", "valid", "final", "final2"])
     q.add_argument("--final", action="store_true", help="unseal the final test set")
     q.add_argument("--out", required=True, help="name of the run file")
     q.add_argument("--runs", default="runs", help="folder for run files")
@@ -266,6 +330,41 @@ def parser() -> argparse.ArgumentParser:
     q.add_argument("--verdicts", default=str(DATA / "probes" / "verdicts.jsonl"), help="a reader's verdicts on the refusals")
     q.add_argument("--unjudged", action="store_true", help="print the replies that still need a reader")
     q.set_defaults(run=probe_score)
+
+    q = sub.add_parser("teach", help="have a bigger model label the training messages, asking twice")
+    q.add_argument("--model", default="big", help="small, big, mlx:REPO or ollama:NAME")
+    q.add_argument("--runs", default="runs/teacher", help="folder for its answers")
+    q.set_defaults(run=teach)
+
+    q = sub.add_parser("teach-report", help="compare the teacher's saved labels with ours, without a model")
+    q.add_argument("--runs", default="runs/teacher", help="folder with its answers")
+    q.set_defaults(run=teach_report)
+
+    q = sub.add_parser("merge", help="merge an adapter into its model")
+    q.add_argument("--adapter", required=True)
+    q.add_argument("--model", default=SMALL, help="the model the adapter goes with")
+    q.add_argument("--out", required=True, help="a new folder")
+    q.set_defaults(run=merge_adapter)
+
+    q = sub.add_parser("versions", help="list versions, add one, make one live, or go back")
+    q.add_argument("--file", default="versions.json")
+    act = q.add_subparsers(dest="action", metavar="action")
+    add = act.add_parser("add", help="give a trained adapter a version name")
+    add.add_argument("name")
+    add.add_argument("--adapter", required=True)
+    add.add_argument("--note", default="")
+    act.add_parser("live", help="make a version live").add_argument("name")
+    act.add_parser("back", help="go back to the version that was live before")
+    q.set_defaults(run=versions)
+
+    q = sub.add_parser("serve", help="run the live version as a local service")
+    q.add_argument("--file", default="versions.json")
+    q.add_argument("--port", type=int, default=8017)
+    q.set_defaults(run=serve)
+
+    q = sub.add_parser("canary", help="ask the running service ten questions with known answers")
+    q.add_argument("--url", default="http://127.0.0.1:8017")
+    q.set_defaults(run=canary)
 
     q = sub.add_parser("compare", help="is one run really better than another?")
     q.add_argument("a")

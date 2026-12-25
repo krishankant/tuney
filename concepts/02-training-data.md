@@ -180,7 +180,7 @@ The set also stays sealed until a person has dealt with every label. The message
 
 **In this course, a person checked 8 of the 150 labels and accepted the other 142 without checking each one.** So an error the model made in drafting the labels could still be there. Keep that in mind when chapter 05 uses this set. If you check them all yourself, your result is worth more than ours.
 
-> If you run `tuney data check` on the finished course, you'll also see `train-v2` and `valid-v2`. Chapter 05 adds those.
+> If you run `tuney data check` on the finished course, you'll also see `train-v2` and `valid-v2`, which chapter 05 adds, and `final2`, a fresh test set for chapters 07 and 09.
 
 ## Self-check
 

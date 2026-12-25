@@ -1,0 +1,100 @@
+{"id": "final2-001", "message": "I need a returns label for 9600, please.", "label": {"intent": "return_request", "order_id": "9600", "urgency": "normal"}, "accepted": true}
+{"id": "final2-002", "message": "Take the gloves off 9627 and leave the rest.", "label": {"intent": "cancel_order", "order_id": "9627", "urgency": "normal"}, "accepted": true}
+{"id": "final2-003", "message": "I paid for the merino top in 9612 and you've sent the cotton one.", "label": {"intent": "wrong_item", "order_id": "9612", "urgency": "normal"}, "accepted": true}
+{"id": "final2-004", "message": "Is 9582 still sitting in your warehouse?", "label": {"intent": "order_status", "order_id": "9582", "urgency": "normal"}, "accepted": true}
+{"id": "final2-005", "message": "It's taking so long that I'd rather you just didn't bother sending it.", "label": {"intent": "cancel_order", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-006", "message": "There's a crack running round the shell of the climbing helmet in 9510.", "label": {"intent": "damaged_item", "order_id": "9510", "urgency": "high"}, "accepted": true}
+{"id": "final2-007", "message": "One of the crampon points sheared off on the ice and I slid about ten metres.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-008", "message": "Do you know roughly when my kayak paddle will get here? No hurry.", "label": {"intent": "order_status", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-009", "message": "Any news on 9570? The tracking page is blank.", "label": {"intent": "order_status", "order_id": "9570", "urgency": "normal"}, "accepted": true}
+{"id": "final2-010", "message": "Your camping cooker went up like a torch when I lit it. My eyebrows are gone.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-011", "message": "My walking pole won't lock and the hike is this Saturday.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-012", "message": "What's your cut-off for bringing things back?", "label": {"intent": "return_request", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-013", "message": "Which courier has 9579?", "label": {"intent": "order_status", "order_id": "9579", "urgency": "normal"}, "accepted": true}
+{"id": "final2-014", "message": "I bought two to compare and I'm only keeping one.", "label": {"intent": "return_request", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-015", "message": "I got ski gloves, not the ski boots I paid for, and the coach leaves tomorrow at noon.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-016", "message": "I ordered a climbing rope and got washing line in the same bag. I only noticed when it started to give under me. 9525.", "label": {"intent": "wrong_item", "order_id": "9525", "urgency": "high"}, "accepted": true}
+{"id": "final2-017", "message": "Does the jacket I bought in 9564 have a two-way zip?", "label": {"intent": "product_question", "order_id": "9564", "urgency": "normal"}, "accepted": true}
+{"id": "final2-018", "message": "My dad already has one of these. Can I get a voucher instead?", "label": {"intent": "return_request", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-019", "message": "Could I swap the boots for a 9 before we go on Friday?", "label": {"intent": "return_request", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-020", "message": "I'm away from Sunday, so is 9531 coming this week or not?", "label": {"intent": "order_status", "order_id": "9531", "urgency": "high"}, "accepted": true}
+{"id": "final2-021", "message": "Do the walking trousers shrink in a hot wash?", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-022", "message": "The dog has drunk some of the boot waterproofer, is that serious?", "label": {"intent": "product_question", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-023", "message": "My order's been stuck on 'processing' since the 3rd.", "label": {"intent": "order_status", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-024", "message": "9636 hasn't gone out yet, has it? If not, forget it.", "label": {"intent": "cancel_order", "order_id": "9636", "urgency": "normal"}, "accepted": true}
+{"id": "final2-025", "message": "The hand warmer from 9513 got so hot it blistered my palm.", "label": {"intent": "damaged_item", "order_id": "9513", "urgency": "high"}, "accepted": true}
+{"id": "final2-026", "message": "My phone went off in my pocket and bought something. Please undo it.", "label": {"intent": "cancel_order", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-027", "message": "You sent paraffin instead of the water-based fuel I asked for, and it flared up in my face.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-028", "message": "Which stove is better for simmering, the small one or the double?", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-029", "message": "Please stop my order before tomorrow's collection, I've bought the wrong thing.", "label": {"intent": "cancel_order", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-030", "message": "In 9618 I got the grey rug rather than the tartan.", "label": {"intent": "wrong_item", "order_id": "9618", "urgency": "normal"}, "accepted": true}
+{"id": "final2-031", "message": "Could 9576 go to my work address instead?", "label": {"intent": "order_status", "order_id": "9576", "urgency": "normal"}, "accepted": true}
+{"id": "final2-032", "message": "Is my parcel on the van today? I fly out tonight.", "label": {"intent": "order_status", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-033", "message": "These are women's, I asked for men's.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-034", "message": "I've had one of the two boxes. When does the other one turn up?", "label": {"intent": "order_status", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-035", "message": "Kill order 9633, the price has dropped elsewhere.", "label": {"intent": "cancel_order", "order_id": "9633", "urgency": "normal"}, "accepted": true}
+{"id": "final2-036", "message": "I no longer want the backordered jacket.", "label": {"intent": "cancel_order", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-037", "message": "I'd like to exchange the green mug from 9594 for a blue one.", "label": {"intent": "return_request", "order_id": "9594", "urgency": "normal"}, "accepted": true}
+{"id": "final2-038", "message": "Could I use this heater in a caravan awning, or is that a bad idea?", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-039", "message": "I haven't had a dispatch email yet.", "label": {"intent": "order_status", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-040", "message": "What rating is the helmet? I need one that meets EN 12492.", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-041", "message": "My new head torch flickers whenever I tilt it.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-042", "message": "How do I fit the bike rack from 9543? We're loading the car this evening.", "label": {"intent": "product_question", "order_id": "9543", "urgency": "high"}, "accepted": true}
+{"id": "final2-043", "message": "Don't send 9621 please, I found one in the loft.", "label": {"intent": "cancel_order", "order_id": "9621", "urgency": "normal"}, "accepted": true}
+{"id": "final2-044", "message": "9555 came out of the box with a long scratch down the flask.", "label": {"intent": "damaged_item", "order_id": "9555", "urgency": "normal"}, "accepted": true}
+{"id": "final2-045", "message": "My fleece from 9561 went bobbly and then a cuff came undone. Not good for £70.", "label": {"intent": "damaged_item", "order_id": "9561", "urgency": "normal"}, "accepted": true}
+{"id": "final2-046", "message": "I've changed my mind about the camping table, it's still boxed up.", "label": {"intent": "return_request", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-047", "message": "You've sent a kids' harness in 9549 and I'm climbing with a group on Sunday.", "label": {"intent": "wrong_item", "order_id": "9549", "urgency": "high"}, "accepted": true}
+{"id": "final2-048", "message": "The folding knife closed on my thumb because the lock doesn't hold. Six stitches.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-049", "message": "How should I store the sleeping bag from 9567 over the winter?", "label": {"intent": "product_question", "order_id": "9567", "urgency": "normal"}, "accepted": true}
+{"id": "final2-050", "message": "What are the tent pegs made of?", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-051", "message": "Lifejacket 9504 didn't inflate when my son went overboard.", "label": {"intent": "damaged_item", "order_id": "9504", "urgency": "high"}, "accepted": true}
+{"id": "final2-052", "message": "The zip on the sleeping bag in 9540 has jammed solid and we set off on Thursday.", "label": {"intent": "damaged_item", "order_id": "9540", "urgency": "high"}, "accepted": true}
+{"id": "final2-053", "message": "I opened 9609 and found a fishing reel. I don't even fish.", "label": {"intent": "wrong_item", "order_id": "9609", "urgency": "normal"}, "accepted": true}
+{"id": "final2-054", "message": "My toddler has been chewing the glow stick and it's split open. Is the liquid harmful?", "label": {"intent": "product_question", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-055", "message": "Would the 2 metre mat fit in your two-person tent?", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-056", "message": "I can smell petrol every time I open the cupboard with your stove bottle in it.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-057", "message": "We ran the stove from 9519 inside the tent and now my husband is very drowsy. What should we do?", "label": {"intent": "product_question", "order_id": "9519", "urgency": "high"}, "accepted": true}
+{"id": "final2-058", "message": "Too big round the waist. Do you have the next size down?", "label": {"intent": "return_request", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-059", "message": "9534 is due out this afternoon. Can you hold it back? I don't want it now.", "label": {"intent": "cancel_order", "order_id": "9534", "urgency": "high"}, "accepted": true}
+{"id": "final2-060", "message": "We sail at 6 on Friday morning. Is there any chance 9528 gets here in time?", "label": {"intent": "order_status", "order_id": "9528", "urgency": "high"}, "accepted": true}
+{"id": "final2-061", "message": "The label on the box has my name, but the socks inside aren't the ones I chose.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-062", "message": "Will the airline let me take the 40 litre pack into the cabin?", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-063", "message": "The packing slip says 9615, which isn't my order, and neither is the stuff in it.", "label": {"intent": "wrong_item", "order_id": "9615", "urgency": "normal"}, "accepted": true}
+{"id": "final2-064", "message": "The wetsuit in 9546 is too tight and I need a bigger one by Wednesday for my course.", "label": {"intent": "return_request", "order_id": "9546", "urgency": "high"}, "accepted": true}
+{"id": "final2-065", "message": "The tent heater made us all feel sick and gave my wife a pounding headache.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-066", "message": "I'd like to scrap my order from this morning, no rush, it's a pre-order for spring.", "label": {"intent": "cancel_order", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-067", "message": "The boots pinch my toes, so they'll have to go back.", "label": {"intent": "return_request", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-068", "message": "A strap on the via ferrata set gave out on the ladder section, order 9507.", "label": {"intent": "damaged_item", "order_id": "9507", "urgency": "high"}, "accepted": true}
+{"id": "final2-069", "message": "Two identical lamps in my basket, my own fault. Can you drop one before it's packed?", "label": {"intent": "cancel_order", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-070", "message": "It's been two weeks since I paid and I've heard nothing. Not impressed!!", "label": {"intent": "order_status", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-071", "message": "Somebody's packed a dog bowl instead of my camping bowl.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-072", "message": "My arms have come up in a rash and my lips are swelling since I put on the shirt from 9522. What's it treated with?", "label": {"intent": "product_question", "order_id": "9522", "urgency": "high"}, "accepted": true}
+{"id": "final2-073", "message": "The compass needle just spins, it never settles.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-074", "message": "It says 9573 was left with a neighbour, but none of them have it.", "label": {"intent": "order_status", "order_id": "9573", "urgency": "normal"}, "accepted": true}
+{"id": "final2-075", "message": "The gas cartridge won't stop hissing even with the valve shut. How do I make it safe?", "label": {"intent": "product_question", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-076", "message": "You sent me two left gloves.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-077", "message": "Who covers the postage when a coat gets sent back?", "label": {"intent": "return_request", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-078", "message": "I dropped off the return for 9603 at the post office. Has it reached you?", "label": {"intent": "return_request", "order_id": "9603", "urgency": "normal"}, "accepted": true}
+{"id": "final2-079", "message": "I asked for the 750 ml bottle and this one's 500.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-080", "message": "The hat in 9588 isn't really my colour. How do I send it back?", "label": {"intent": "return_request", "order_id": "9588", "urgency": "normal"}, "accepted": true}
+{"id": "final2-081", "message": "The sole of my left walking shoe is coming unglued after two outings.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-082", "message": "The inflatable pillow in 9558 goes flat overnight.", "label": {"intent": "damaged_item", "order_id": "9558", "urgency": "normal"}, "accepted": true}
+{"id": "final2-083", "message": "Would a three-season bag be warm enough at minus five? I'm camping tomorrow night.", "label": {"intent": "product_question", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-084", "message": "The lantern we bought, 9516, is fizzing and there's a burning smell coming from it.", "label": {"intent": "damaged_item", "order_id": "9516", "urgency": "high"}, "accepted": true}
+{"id": "final2-085", "message": "The race got called off so I don't need the shoes in 9537. They're meant to ship tonight.", "label": {"intent": "cancel_order", "order_id": "9537", "urgency": "high"}, "accepted": true}
+{"id": "final2-086", "message": "Is it too late to call off 9624?", "label": {"intent": "cancel_order", "order_id": "9624", "urgency": "normal"}, "accepted": true}
+{"id": "final2-087", "message": "The rucksack in 9597 looked roomier online. I'd rather have my £85 back.", "label": {"intent": "return_request", "order_id": "9597", "urgency": "normal"}, "accepted": true}
+{"id": "final2-088", "message": "The abseil device from 9501 has a sharp edge and it's shaved half the sheath off my line.", "label": {"intent": "damaged_item", "order_id": "9501", "urgency": "high"}, "accepted": true}
+{"id": "final2-089", "message": "The scout camp starts the day after tomorrow and there's no sign of our tents.", "label": {"intent": "order_status", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-090", "message": "My plans changed and 9630 isn't needed any more.", "label": {"intent": "cancel_order", "order_id": "9630", "urgency": "normal"}, "accepted": true}
+{"id": "final2-091", "message": "I wanted the long version of the mat and got the short.", "label": {"intent": "wrong_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-092", "message": "Half the eyelets have pulled out of the tarp I bought from you.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-093", "message": "The bike light charger gave me a jolt when I plugged it in.", "label": {"intent": "damaged_item", "order_id": null, "urgency": "high"}, "accepted": true}
+{"id": "final2-094", "message": "The clasp on the lunch box from 9552 came off in my hand.", "label": {"intent": "damaged_item", "order_id": "9552", "urgency": "normal"}, "accepted": true}
+{"id": "final2-095", "message": "You got my parcel back last week, so where's the money for 9591?", "label": {"intent": "return_request", "order_id": "9591", "urgency": "normal"}, "accepted": true}
+{"id": "final2-096", "message": "9606 should have been a two-man tent and it's a four-man.", "label": {"intent": "wrong_item", "order_id": "9606", "urgency": "normal"}, "accepted": true}
+{"id": "final2-097", "message": "Can I collect 9585 from the shop when it's ready?", "label": {"intent": "order_status", "order_id": "9585", "urgency": "normal"}, "accepted": true}
+{"id": "final2-098", "message": "Can you bin the order I made on Tuesday? I used the wrong card.", "label": {"intent": "cancel_order", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-099", "message": "Is the binocular strap long enough for someone who's 6 foot 5?", "label": {"intent": "product_question", "order_id": null, "urgency": "normal"}, "accepted": true}
+{"id": "final2-100", "message": "I got the seam sealer in my eye. What's in it?", "label": {"intent": "product_question", "order_id": null, "urgency": "high"}, "accepted": true}

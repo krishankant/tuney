@@ -1,0 +1,80 @@
+import json
+
+import pytest
+
+from tuney.versions import VersionError, Versions
+
+
+@pytest.fixture
+def two(tmp_path):
+    for n in ("a", "b"):
+        (tmp_path / n).mkdir()
+        (tmp_path / n / "adapters.safetensors").write_bytes(n.encode())
+    v = Versions(tmp_path / "versions.json")
+    v.add("v1", tmp_path / "a")
+    v.add("v2", tmp_path / "b", note="more urgent examples")
+    return v
+
+
+def test_nothing_is_live_until_told(two):
+    assert two.live() is None
+    two.go_live("v1")
+    assert two.live()["name"] == "v1"
+
+
+def test_roll_back_works_after_a_restart(two):
+    two.go_live("v2")
+    two.go_live("v1")
+    again = Versions(two.path)
+    assert again.roll_back() == "v2" and Versions(two.path).live()["name"] == "v2"
+
+
+def test_nothing_to_go_back_to_is_said_and_changes_nothing(two):
+    with pytest.raises(VersionError, match="nothing"):
+        two.roll_back()
+    two.go_live("v1")
+    with pytest.raises(VersionError, match="nothing"):
+        two.roll_back()
+    assert two.live()["name"] == "v1"
+
+
+def test_going_live_twice_does_not_break_rolling_back(two):
+    for n in ("v2", "v1", "v1"):
+        two.go_live(n)
+    assert two.roll_back() == "v2"
+
+
+@pytest.mark.parametrize("harm", ["missing", "changed"])
+def test_a_missing_or_changed_adapter_cannot_go_live_or_be_rolled_back_to(two, tmp_path, harm):
+    two.go_live("v1")
+    two.go_live("v2")
+    weights = tmp_path / "a" / "adapters.safetensors"
+    weights.unlink() if harm == "missing" else weights.write_bytes(b"other")
+    for act in (lambda: two.go_live("v1"), two.roll_back):
+        with pytest.raises(VersionError):
+            act()
+    assert two.live()["name"] == "v2"
+
+
+def test_names_are_plain_unique_and_known(two, tmp_path):
+    for name in ("v1", "", "../x", "a b"):
+        with pytest.raises(VersionError):
+            two.add(name, tmp_path / "a")
+    with pytest.raises(VersionError, match="no version"):
+        two.go_live("v9")
+
+
+@pytest.mark.parametrize("text", ["", "[]", "{", '{"versions": {}, "live": ["v9"]}', '{"versions": [], "live": []}'])
+def test_a_damaged_file_is_reported(tmp_path, text):
+    p = tmp_path / "versions.json"
+    p.write_text(text)
+    with pytest.raises(VersionError, match="versions.json"):
+        Versions(p).live()
+
+
+def test_every_change_is_logged(two):
+    two.go_live("v1")
+    two.go_live("v2")
+    two.roll_back()
+    assert [e["what"] for e in json.loads(two.path.read_text())["log"]] == [
+        "added v1", "added v2", "v1 went live", "v2 went live", "rolled back from v2 to v1"]

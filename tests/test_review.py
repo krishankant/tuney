@@ -231,3 +231,12 @@ def test_an_accepted_row_needs_a_label(tmp_path):
     p.write_text('{"id": "f-0", "message": "message 0", "label": null, "accepted": true}\n')
     with pytest.raises(DataError):
         read_decisions(p)
+
+
+def test_the_fresh_final_set_is_sealed_too(tmp_path, monkeypatch, capsys):
+    monkeypatch.setattr(data, "DATA", tmp_path)
+    monkeypatch.setattr(cli, "open_model", lambda *a: pytest.fail("the model must not be opened"))
+    (tmp_path / "final2.jsonl").write_text("".join(e.to_json() + "\n" for e in XS))
+    args = ["eval", "--set", "final2", "--out", "x", "--runs", str(tmp_path / "runs")]
+    assert cli.main(args) == 2 and "--final" in capsys.readouterr().err
+    assert cli.main([*args, "--final"]) == 2 and "0 of 3" in capsys.readouterr().err

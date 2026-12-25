@@ -6,3 +6,5 @@ __pycache__/
 .DS_Store
 /adapters/
 /my-runs/
+/models/
+/versions.json

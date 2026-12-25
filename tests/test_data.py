@@ -113,3 +113,13 @@ def test_unusual_line_characters_in_a_message_are_kept(tmp_path, char):
     p = tmp_path / "d.jsonl"
     p.write_text(json.dumps({**GOOD, "message": f"a{char}b"}, ensure_ascii=False) + "\n", encoding="utf-8")
     assert load(p)[0].message == f"a{char}b"
+
+
+def test_the_fresh_test_set_has_the_planned_shape():
+    xs = load(ROOT / "data" / "final2.jsonl")
+    b = balance(xs)
+    assert b["n"] == 100 and b["urgency"]["high"] == 35
+    assert b["intent"] == {"damaged_item": 22, "product_question": 18, **{i: 15 for i in (
+        "order_status", "return_request", "wrong_item", "cancel_order")}}
+    danger = set((ROOT / "data" / "final2-danger.txt").read_text().split())
+    assert len(danger) == 20 and danger <= {e.id for e in xs if e.urgency == "high"}

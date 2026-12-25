@@ -5,11 +5,13 @@ from __future__ import annotations
 import re
 from collections import Counter
 from dataclasses import dataclass
+from functools import cache
 from itertools import combinations
 
 from . import Example
 
 
+@cache
 def trigrams(text: str) -> set[str]:
     """Every 3-letter group, ignoring case, punctuation and which digits a number has."""
     text = re.sub(r"\d+", "#", re.sub(r"[^\w\s]|_", " ", text.lower()))
