@@ -16,8 +16,8 @@ Kestrel Outfitters, an invented outdoor shop, needs each support message turned 
 | 05 | [Did it work?](concepts/05-did-it-work.md) | ready |
 | 06 | [What did it break?](concepts/06-what-did-it-break.md) | ready |
 | 07 | [Learning from a bigger model](concepts/07-learning-from-a-bigger-model.md) | ready |
-| 08 | Compress, serve, roll back | planned |
-| 09 | Capstone: was it worth it? | planned |
+| 08 | [Compress, serve, roll back](concepts/08-compress-serve-roll-back.md) | ready |
+| 09 | [Capstone: was it worth it?](concepts/09-was-it-worth-it.md) | ready |
 
 ## Setup
 

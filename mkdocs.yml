@@ -1,0 +1,69 @@
+site_name: tuney
+site_description: "Fine-tune a small language model on your laptop, and find out honestly whether it was worth it."
+site_url: https://krishankant.github.io/tuney/
+repo_url: https://github.com/krishankant/tuney
+repo_name: krishankant/tuney
+edit_uri: edit/main/
+docs_dir: site
+site_dir: _site
+strict: true
+# site/ is symlinks; watch the real folders so `mkdocs serve` rebuilds on edits
+watch: [README.md, COURSE_PLAN.md, concepts]
+# planning notes for the course's own development, not course content
+exclude_docs: |
+  superpowers/
+
+theme:
+  name: material
+  palette:
+    - media: "(prefers-color-scheme: light)"
+      scheme: default
+      primary: teal
+      accent: amber
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - media: "(prefers-color-scheme: dark)"
+      scheme: slate
+      primary: teal
+      accent: amber
+      toggle: {icon: material/weather-sunny, name: Light mode}
+  features:
+    - navigation.sections
+    - navigation.footer
+    - navigation.top
+    - search.highlight
+    - content.code.copy
+
+extra_css: [stylesheets/extra.css]
+hooks: [site_hooks/links.py]
+
+markdown_extensions:
+  - admonition
+  - attr_list
+  - md_in_html
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+
+nav:
+  - Home: README.md
+  - Course plan: COURSE_PLAN.md
+  - "Part 1: before you train":
+      - "00 · Prompt, RAG or fine-tune?": concepts/00-prompt-rag-or-fine-tune.md
+      - "01 · Baseline first": concepts/01-baseline-first.md
+      - "02 · Training data": concepts/02-training-data.md
+  - "Part 2: train and judge":
+      - "03 · How training works": concepts/03-how-training-works.md
+      - "04 · LoRA and QLoRA": concepts/04-lora-and-qlora.md
+      - "05 · Did it work?": concepts/05-did-it-work.md
+      - "06 · What did it break?": concepts/06-what-did-it-break.md
+  - "Part 3: make it useful":
+      - "07 · Learning from a bigger model": concepts/07-learning-from-a-bigger-model.md
+      - "08 · Compress, serve, roll back": concepts/08-compress-serve-roll-back.md
+      - "09 · Capstone: was it worth it?": concepts/09-was-it-worth-it.md
