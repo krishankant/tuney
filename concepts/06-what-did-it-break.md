@@ -1,6 +1,6 @@
 # 06 · What did it break?
 
-**[← Course plan](../COURSE_PLAN.md)** · **Previous: [05 Did it work?](05-did-it-work.md)** · **Next: 07 Learning from a bigger model (planned)**
+**[← Course plan](../COURSE_PLAN.md)** · **Previous: [05 Did it work?](05-did-it-work.md)** · **Next: [07 Learning from a bigger model →](07-learning-from-a-bigger-model.md)**
 
 ---
 

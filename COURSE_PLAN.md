@@ -15,7 +15,7 @@ Kestrel Outfitters, an invented outdoor shop, needs each support message turned 
 | 04 | [LoRA and QLoRA](concepts/04-lora-and-qlora.md) | ready |
 | 05 | [Did it work?](concepts/05-did-it-work.md) | ready |
 | 06 | [What did it break?](concepts/06-what-did-it-break.md) | ready |
-| 07 | Learning from a bigger model | planned |
+| 07 | [Learning from a bigger model](concepts/07-learning-from-a-bigger-model.md) | ready |
 | 08 | Compress, serve, roll back | planned |
 | 09 | Capstone: was it worth it? | planned |
 
