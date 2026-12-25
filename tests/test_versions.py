@@ -78,3 +78,24 @@ def test_every_change_is_logged(two):
     two.roll_back()
     assert [e["what"] for e in json.loads(two.path.read_text())["log"]] == [
         "added v1", "added v2", "v1 went live", "v2 went live", "rolled back from v2 to v1"]
+
+
+def test_a_merged_model_is_identified_by_its_weights(tmp_path):
+    from tuney.train import weights_sha
+    (tmp_path / "m").mkdir()
+    (tmp_path / "m" / "model.safetensors").write_bytes(b"one")
+    first = weights_sha(tmp_path / "m")
+    (tmp_path / "m" / "model.safetensors").write_bytes(b"two")
+    assert weights_sha(tmp_path / "m") != first
+    with pytest.raises(ValueError, match="no trained"):
+        weights_sha(tmp_path)
+
+
+def test_merging_needs_an_adapter_and_a_new_folder(tmp_path, monkeypatch):
+    from tuney import merge
+    monkeypatch.setattr(merge.subprocess, "run", lambda *a, **k: pytest.fail("should not start"))
+    with pytest.raises(ValueError, match="no trained adapter"):
+        merge.merge("m", str(tmp_path), tmp_path / "out")
+    (tmp_path / "adapters.safetensors").write_bytes(b"x")
+    with pytest.raises(ValueError, match="already exists"):
+        merge.merge("m", str(tmp_path), tmp_path)

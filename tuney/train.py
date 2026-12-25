@@ -53,6 +53,19 @@ def adapter_sha(folder: Path | str) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
 
 
+def weights_sha(model: Path | str) -> str:
+    """The same for a whole model on disk, such as a merged one. Read in pieces, as it can be over a gigabyte."""
+    files = sorted(Path(model).glob("model*.safetensors"))
+    if not files:
+        raise TrainError(f"no trained model in {model}")
+    digest = hashlib.sha256()
+    for path in files:
+        with path.open("rb") as f:
+            while piece := f.read(1 << 20):
+                digest.update(piece)
+    return digest.hexdigest()[:16]
+
+
 def train_adapter(name: str, spec: Spec, examples: list[Example], valid: list[Example], *,
                   adapters: Path, records: Path, backend=None) -> dict:
     """Train in a hidden folder, and give it its real name only once the run has finished.

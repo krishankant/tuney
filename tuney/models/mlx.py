@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from pathlib import Path
+
 from . import ModelUnavailable
 
 
@@ -15,6 +17,9 @@ class MlxModel:
         if adapter:
             from ..train import adapter_sha
             self.adapter_sha = adapter_sha(adapter)
+        elif Path(name).is_dir():  # a merged model: its name alone doesn't say which weights it has
+            from ..train import weights_sha
+            self.adapter_sha = weights_sha(name)
         self._model, self._tokenizer = load(name, adapter_path=adapter)
 
     def reply(self, messages: list[dict], max_tokens: int) -> tuple[str, str]:
